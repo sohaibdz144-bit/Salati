@@ -11,12 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare and Fix Gradle Config
+      - name: Prepare and Guarantee App Files
         run: |
           cp -rn .github/workflows/* . || true
           mkdir -p app/src/main/java/com/salati/app/ui/theme
-          if [ ! -f "app/src/main/AndroidManifest.xml" ]; then
-            cat << 'EOF' > app/src/main/AndroidManifest.xml
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <application
@@ -25,20 +25,44 @@ jobs:
                   android:label="صلاتي"
                   android:supportsRtl="true"
                   android:theme="@android:style/Theme.Material.NoActionBar">
-                  <activity android:name=".MainActivity" android:exported="true" />
-                  <activity-alias android:name=".IconEmerald" android:enabled="true" android:exported="true" android:icon="@android:drawable/ic_dialog_info" android:label="صلاتي" android:targetActivity=".MainActivity">
+
+                  <activity
+                      android:name="com.salati.app.MainActivity"
+                      android:exported="true" />
+
+                  <activity-alias
+                      android:name="com.salati.app.IconEmerald"
+                      android:enabled="true"
+                      android:exported="true"
+                      android:icon="@android:drawable/ic_dialog_info"
+                      android:label="صلاتي"
+                      android:targetActivity="com.salati.app.MainActivity">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity-alias>
-                  <activity-alias android:name=".IconGold" android:enabled="false" android:exported="true" android:icon="@android:drawable/btn_star_big_on" android:label="صلاتي" android:targetActivity=".MainActivity">
+
+                  <activity-alias
+                      android:name="com.salati.app.IconGold"
+                      android:enabled="false"
+                      android:exported="true"
+                      android:icon="@android:drawable/btn_star_big_on"
+                      android:label="صلاتي"
+                      android:targetActivity="com.salati.app.MainActivity">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity-alias>
-                  <activity-alias android:name=".IconMinimal" android:enabled="false" android:exported="true" android:icon="@android:drawable/ic_menu_compass" android:label="صلاتي" android:targetActivity=".MainActivity">
+
+                  <activity-alias
+                      android:name="com.salati.app.IconMinimal"
+                      android:enabled="false"
+                      android:exported="true"
+                      android:icon="@android:drawable/ic_menu_compass"
+                      android:label="صلاتي"
+                      android:targetActivity="com.salati.app.MainActivity">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
@@ -47,7 +71,150 @@ jobs:
               </application>
           </manifest>
           EOF
+
+          if [ ! -f "app/src/main/java/com/salati/app/MainActivity.kt" ]; then
+            cat << 'EOF' > app/src/main/java/com/salati/app/MainActivity.kt
+          package com.salati.app
+
+          import android.content.ComponentName
+          import android.content.pm.PackageManager
+          import android.os.Bundle
+          import androidx.activity.ComponentActivity
+          import androidx.activity.compose.setContent
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.clickable
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.shape.CircleShape
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.material3.*
+          import androidx.compose.runtime.*
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.draw.clip
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.platform.LocalContext
+          import androidx.compose.ui.platform.LocalLayoutDirection
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.unit.LayoutDirection
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+
+          class MainActivity : ComponentActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContent {
+                      var selectedTheme by remember { mutableStateOf(0) }
+                      val primaryColor = when (selectedTheme) {
+                          0 -> Color(0xFF0F5132) // زمردي
+                          1 -> Color(0xFF1E3A8A) // أزرق ليلي
+                          else -> Color(0xFF854D0E) // ذهبي دافئ
+                      }
+                      val bgColor = when (selectedTheme) {
+                          0 -> Color(0xFFF4F7F5)
+                          1 -> Color(0xFF0F172A)
+                          else -> Color(0xFFFEFCE8)
+                      }
+                      val textColor = if (selectedTheme == 1) Color.White else Color(0xFF1B1F1D)
+
+                      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                          Surface(modifier = Modifier.fillMaxSize(), color = bgColor) {
+                              SalatiHomeScreen(
+                                  primaryColor = primaryColor,
+                                  textColor = textColor,
+                                  selectedTheme = selectedTheme,
+                                  onThemeChange = { selectedTheme = it }
+                              )
+                          }
+                      }
+                  }
+              }
+          }
+
+          @Composable
+          fun SalatiHomeScreen(
+              primaryColor: Color,
+              textColor: Color,
+              selectedTheme: Int,
+              onThemeChange: (Int) -> Unit
+          ) {
+              val context = LocalContext.current
+              var streak by remember { mutableIntStateOf(7) }
+
+              Column(
+                  modifier = Modifier
+                      .fillMaxSize()
+                      .padding(20.dp),
+                  horizontalAlignment = Alignment.CenterHorizontally,
+                  verticalArrangement = Arrangement.spacedBy(16.dp)
+              ) {
+                  Spacer(modifier = Modifier.height(16.dp))
+                  Text("صلاتي", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = primaryColor)
+                  Text("قسنطينة، الجزائر", fontSize = 16.sp, color = textColor.copy(alpha = 0.7f))
+
+                  Card(
+                      modifier = Modifier.fillMaxWidth(),
+                      shape = RoundedCornerShape(20.dp),
+                      colors = CardDefaults.cardColors(containerColor = primaryColor)
+                  ) {
+                      Column(
+                          modifier = Modifier.padding(24.dp),
+                          horizontalAlignment = Alignment.CenterHorizontally
+                      ) {
+                          Text("الصلاة القادمة: العشاء", color = Color.White.copy(alpha = 0.85f), fontSize = 16.sp)
+                          Spacer(modifier = Modifier.height(8.dp))
+                          Text("19:15", color = Color.White, fontSize = 42.sp, fontWeight = FontWeight.Bold)
+                          Spacer(modifier = Modifier.height(8.dp))
+                          Text("سلسلة الالتزام: $streak أيام 🔥", color = Color(0xFFD4AF37), fontWeight = FontWeight.Bold)
+                      }
+                  }
+
+                  Button(
+                      onClick = { streak++ },
+                      colors = ButtonDefaults.buttonColors(containerColor = primaryColor),
+                      shape = RoundedCornerShape(14.dp),
+                      modifier = Modifier.fillMaxWidth().height(52.dp)
+                  ) {
+                      Text("تمت الصلاة (+1 Streak)", fontSize = 16.sp, color = Color.White)
+                  }
+
+                  Spacer(modifier = Modifier.height(8.dp))
+                  Text("اختر لون التطبيق (الثيم):", fontWeight = FontWeight.SemiBold, color = textColor)
+                  Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                      listOf(Color(0xFF0F5132), Color(0xFF1E3A8A), Color(0xFF854D0E)).forEachIndexed { idx, color ->
+                          Box(
+                              modifier = Modifier
+                                  .size(44.dp)
+                                  .clip(CircleShape)
+                                  .background(color)
+                                  .clickable { onThemeChange(idx) }
+                          )
+                      }
+                  }
+
+                  Spacer(modifier = Modifier.height(8.dp))
+                  Text("تغيير أيقونة التطبيق على الشاشة:", fontWeight = FontWeight.SemiBold, color = textColor)
+                  Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                      listOf(
+                          "زمردي" to "com.salati.app.IconEmerald",
+                          "ذهبي" to "com.salati.app.IconGold",
+                          "بوصلة" to "com.salati.app.IconMinimal"
+                      ).forEach { (label, alias) ->
+                          OutlinedButton(onClick = {
+                              val pm = context.packageManager
+                              listOf("com.salati.app.IconEmerald", "com.salati.app.IconGold", "com.salati.app.IconMinimal").forEach { name ->
+                                  val state = if (name == alias) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                                  pm.setComponentEnabledSetting(ComponentName(context.packageName, name), state, PackageManager.DONT_KILL_APP)
+                              }
+                          }) {
+                              Text(label, color = textColor)
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
           fi
+
           sed -i 's/8.2.2/8.5.2/g' build.gradle.kts || true
           sed -i 's/versionName = "1.0"/versionName = "1.0"\n        multiDexEnabled = true/g' app/build.gradle.kts || true
           echo "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m" >> gradle.properties
