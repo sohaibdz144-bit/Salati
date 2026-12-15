@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare and Verify Android Structure
+      - name: Prepare and Fix Gradle Config
         run: |
           cp -rn .github/workflows/* . || true
           mkdir -p app/src/main/java/com/salati/app/ui/theme
@@ -48,17 +48,19 @@ jobs:
           </manifest>
           EOF
           fi
+          sed -i 's/8.2.2/8.5.2/g' build.gradle.kts || true
+          sed -i 's/versionName = "1.0"/versionName = "1.0"\n        multiDexEnabled = true/g' app/build.gradle.kts || true
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.5'
+          gradle-version: '8.7'
 
       - name: Build Debug APK
         run: gradle assembleDebug
