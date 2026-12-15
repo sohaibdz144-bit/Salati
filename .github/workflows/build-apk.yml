@@ -11,103 +11,272 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Salati Phase 1 (Constantine Prayer Times + Streak + 5 Icons + 5 Themes)
+      - name: Build Salati Super-App (12 Themes + 12 Unique Icons + Widget + Auto-Adhan + Adhkar + Blocker + Fajr Alarm)
         run: |
           cp -rn .github/workflows/* . || true
           mkdir -p app/src/main/java/com/salati/app
           mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/xml
+          mkdir -p app/src/main/res/values
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_emerald.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
+          # 1. توليد 12 أيقونة بأشكال هندسية متنوعة وألوان عصرية
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_01.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
               <path android:fillColor="#0F5132" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#D4AF37" android:pathData="M62,28A26,26 0 1,0 62,80A20,20 0 1,1 62,28Z"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M68,45l2.5,5l5.5,0.8l-4,3.9l0.9,5.5l-4.9,-2.6l-4.9,2.6l0.9,-5.5l-4,-3.9l5.5,-0.8z"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M59,28A25,25 0 1,0 59,80A19,19 0 1,1 59,28Z"/>
+              <path android:fillColor="#FBBF24" android:pathData="M67,46l2.2,4.4l4.8,0.7l-3.5,3.4l0.8,4.8l-4.3,-2.3l-4.3,2.3l0.8,-4.8l-3.5,-3.4l4.8,-0.7z"/>
           </vector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_gold.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#141414" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#D4AF37" android:pathData="M54,24C42,36 34,44 34,56h40C74,44 66,36 54,24zM30,60h48v20H30V60z"/>
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_02.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#18181B" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#FBBF24" android:pathData="M54,22C40,35 32,44 32,58h44C76,44 68,35 54,22zM28,62h52v18H28V62z"/>
           </vector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_midnight.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#0F172A" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#38BDF8" android:pathData="M54,24L62,46L84,54L62,62L54,84L46,62L24,54L46,46Z"/>
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_03.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#1D4ED8" android:pathData="M0,0h108v108h-108z"/>
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:fillColor="#00000000" android:pathData="M32,32h44v44H32z"/>
+              <path android:strokeColor="#93C5FD" android:strokeWidth="3.5" android:fillColor="#00000000" android:pathData="M54,23L85,54L54,85L23,54Z"/>
           </vector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_minimal.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_04.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
               <path android:fillColor="#F8FAFC" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#0F5132" android:pathData="M54,28A26,26 0 1,0 80,54A26,26 0 0,0 54,28ZM54,72A18,18 0 1,1 72,54A18,18 0 0,1 54,72Z"/>
+              <path android:fillColor="#0F5132" android:pathData="M59,28A25,25 0 1,0 59,80A19,19 0 1,1 59,28Z"/>
           </vector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_classic.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#451A03" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#F59E0B" android:pathData="M36,80V48c0,-10 8,-18 18,-18s18,8 18,18v32h-8V48c0,-5.5 -4.5,-10 -10,-10s-10,4.5 -10,10v32H36z"/>
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_05.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#4C1D95" android:pathData="M0,0h108v108h-108z"/>
+              <path android:strokeColor="#E9D5FF" android:strokeWidth="4" android:fillColor="#00000000" android:pathData="M54,24A28,28 0 1,0 82,52A28,28 0 0,0 54,24Z"/>
+              <path android:fillColor="#F472B6" android:pathData="M54,76L60,88H48Z"/>
           </vector>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_06.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#0E7490" android:pathData="M0,0h108v108h-108z"/>
+              <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:fillColor="#00000000" android:pathData="M54,20A34,34 0 1,0 88,54A34,34 0 0,0 54,20Z"/>
+              <path android:fillColor="#FBBF24" android:pathData="M54,28L62,54L54,48L46,54Z"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M54,80L62,54L54,60L46,54Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_07.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#C2410C" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#FEF3C7" android:pathData="M34,82V48c0,-12 9,-22 20,-22s20,10 20,22v34H34z"/>
+              <path android:fillColor="#C2410C" android:pathData="M45,82V50c0,-5 4,-9 9,-9s9,4 9,9v32H45z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_08.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#0F172A" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#38BDF8" android:pathData="M26,34c10,0 22,4 28,10c6,-6 18,-10 28,-10v42c-10,0 -22,4 -28,10c-6,-6 -18,-10 -28,-10V34z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_09.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#27272A" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#E4E4E7" android:pathData="M48,22h12v60H48zM44,34h20v6H44zM42,54h24v6H42z"/>
+              <path android:fillColor="#FBBF24" android:pathData="M54,14L60,22H48Z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_10.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#059669" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M54,24L78,36v20c0,16 -10,28 -24,32c-14,-4 -24,-16 -24,-32V36L54,24z"/>
+              <path android:fillColor="#059669" android:pathData="M50,62l-8,-8l3,-3l5,5l13,-13l3,3z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_11.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#881337" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#FDE68A" android:pathData="M42,32h24l6,14v24l-6,12H42l-6,-12V46L42,32z"/>
+              <path android:fillColor="#881337" android:pathData="M44,46h20v22H44z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_12.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#09090B" android:pathData="M0,0h108v108h-108z"/>
+              <path android:strokeColor="#10B981" android:strokeWidth="4" android:fillColor="#00000000" android:pathData="M54,26A28,28 0 1,0 82,54A28,28 0 0,0 54,26Z"/>
+              <path android:fillColor="#10B981" android:pathData="M54,44A10,10 0 1,0 64,54A10,10 0 0,0 54,44Z"/>
+          </vector>
+          EOF
+
+          # 2. موارد الويدجت للشاشة الرئيسية
+          cat << 'EOF' > app/src/main/res/drawable/widget_bg.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <gradient android:startColor="#061A12" android:endColor="#0F291E" android:angle="135" />
+              <corners android:radius="20dp" />
+              <stroke android:width="1.5dp" android:color="#10B981" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/layout/salati_widget.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg"
+              android:orientation="vertical"
+              android:padding="14dp"
+              android:gravity="center_vertical">
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="horizontal">
+                  <TextView
+                      android:id="@+id/widget_title"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:text="صَـلَاتِـي • قسنطينة"
+                      android:textColor="#34D399"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+                  <TextView
+                      android:id="@+id/widget_streak"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="🔥 1 يوم"
+                      android:textColor="#FBBF24"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <TextView
+                  android:id="@+id/widget_next_prayer"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="4dp"
+                  android:text="الصلاة القادمة: العصر"
+                  android:textColor="#FFFFFF"
+                  android:textSize="18sp"
+                  android:textStyle="bold" />
+
+              <TextView
+                  android:id="@+id/widget_next_time"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="موعد الأذان: 15:10"
+                  android:textColor="#D1FAE5"
+                  android:textSize="13sp" />
+          </LinearLayout>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/salati_widget_info.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="220dp"
+              android:minHeight="80dp"
+              android:updatePeriodMillis="1800000"
+              android:initialLayout="@layout/salati_widget"
+              android:resizeMode="horizontal|vertical"
+              android:widgetCategory="home_screen" />
+          EOF
+
+          cat << 'EOF' > app/src/main/res/xml/blocker_service_config.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+              android:accessibilityEventTypes="typeWindowStateChanged"
+              android:accessibilityFeedbackType="feedbackGeneric"
+              android:accessibilityFlags="flagDefault"
+              android:canRetrieveWindowContent="false"
+              android:notificationTimeout="100"
+              android:description="@string/blocker_desc" />
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <resources>
+              <string name="app_name">صلاتي</string>
+              <string name="blocker_desc">درع التركيز في تطبيق صلاتي لقفل التطبيقات المشتتة عند دخول وقت الصلاة</string>
+          </resources>
+          EOF
+
+          # 3. AndroidManifest.xml
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+              <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.WAKE_LOCK" />
+              <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
               <application
                   android:allowBackup="true"
-                  android:icon="@drawable/ic_salati_emerald"
+                  android:icon="@drawable/ic_salati_icon_01"
                   android:label="صلاتي"
                   android:supportsRtl="true"
                   android:theme="@android:style/Theme.Material.NoActionBar">
 
-                  <activity
-                      android:name="com.salati.app.MainActivity"
-                      android:exported="true" />
+                  <activity android:name="com.salati.app.MainActivity" android:exported="true" />
+                  <activity android:name="com.salati.app.BlockOverlayActivity" android:exported="false"
+                      android:excludeFromRecents="true" android:launchMode="singleTop" />
+                  <activity android:name="com.salati.app.FajrAlarmActivity" android:exported="false"
+                      android:showWhenLocked="true" android:turnScreenOn="true" android:launchMode="singleTop" />
 
-                  <activity-alias android:name="com.salati.app.IconEmerald" android:enabled="true" android:exported="true"
-                      android:icon="@drawable/ic_salati_emerald" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity">
-                      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-                  </activity-alias>
+                  <receiver android:name="com.salati.app.FajrAlarmReceiver" android:exported="false" />
+                  <receiver android:name="com.salati.app.AdhanNotificationReceiver" android:exported="false" />
 
-                  <activity-alias android:name="com.salati.app.IconGold" android:enabled="false" android:exported="true"
-                      android:icon="@drawable/ic_salati_gold" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity">
-                      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-                  </activity-alias>
+                  <receiver android:name="com.salati.app.SalatiWidgetProvider" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/salati_widget_info" />
+                  </receiver>
 
-                  <activity-alias android:name="com.salati.app.IconMidnight" android:enabled="false" android:exported="true"
-                      android:icon="@drawable/ic_salati_midnight" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity">
-                      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-                  </activity-alias>
+                  <service
+                      android:name="com.salati.app.SalatiBlockerService"
+                      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.accessibilityservice.AccessibilityService" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.accessibilityservice"
+                          android:resource="@xml/blocker_service_config" />
+                  </service>
 
-                  <activity-alias android:name="com.salati.app.IconMinimal" android:enabled="false" android:exported="true"
-                      android:icon="@drawable/ic_salati_minimal" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity">
-                      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-                  </activity-alias>
-
-                  <activity-alias android:name="com.salati.app.IconClassic" android:enabled="false" android:exported="true"
-                      android:icon="@drawable/ic_salati_classic" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity">
-                      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-                  </activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon01" android:enabled="true" android:exported="true" android:icon="@drawable/ic_salati_icon_01" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon02" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_02" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon03" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_03" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon04" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_04" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon05" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_05" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon06" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_06" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon07" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_07" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon08" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_08" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon09" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_09" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon10" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_10" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon11" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_11" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
+                  <activity-alias android:name="com.salati.app.Icon12" android:enabled="false" android:exported="true" android:icon="@drawable/ic_salati_icon_12" android:label="صلاتي" android:targetActivity="com.salati.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity-alias>
               </application>
           </manifest>
           EOF
 
+          # 4. الحساب الفلكي + التاريخ الهجري + القبلة
           cat << 'EOF' > app/src/main/java/com/salati/app/PrayerCalculator.kt
           package com.salati.app
 
+          import android.icu.util.IslamicCalendar
+          import android.os.Build
           import java.util.Calendar
           import java.util.TimeZone
           import kotlin.math.*
@@ -123,12 +292,34 @@ jobs:
           }
 
           object ConstantinePrayerCalculator {
-              // إحداثيات قسنطينة، الجزائر + زوايا وزارة الشؤون الدينية الجزائرية (الفجر 18، العشاء 17)
-              private const val LAT = 36.3650
-              private const val LNG = 6.6147
-              private const val TIMEZONE = 1.0 // CET (UTC+1)
+              const val LAT = 36.3650
+              const val LNG = 6.6147
+              private const val TIMEZONE = 1.0
               private const val FAJR_ANGLE = 18.0
               private const val ISHA_ANGLE = 17.0
+
+              fun getHijriDateString(): String {
+                  return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                      val islamic = IslamicCalendar()
+                      val months = listOf("محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة")
+                      val d = islamic.get(IslamicCalendar.DAY_OF_MONTH)
+                      val m = months[islamic.get(IslamicCalendar.MONTH).coerceIn(0, 11)]
+                      val y = islamic.get(IslamicCalendar.YEAR)
+                      "$d $m $y هـ"
+                  } else {
+                      "التقويم الهجري"
+                  }
+              }
+
+              fun getQiblaBearing(): Float {
+                  val kaabaLat = Math.toRadians(21.4225)
+                  val kaabaLng = Math.toRadians(39.8262)
+                  val latRad = Math.toRadians(LAT)
+                  val dLng = kaabaLng - Math.toRadians(LNG)
+                  val y = sin(dLng) * cos(kaabaLat)
+                  val x = cos(latRad) * sin(kaabaLat) - sin(latRad) * cos(kaabaLat) * cos(dLng)
+                  return ((Math.toDegrees(atan2(y, x)) + 360.0) % 360.0).toFloat()
+              }
 
               fun getTodayPrayers(cal: Calendar = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))): List<PrayerTimeItem> {
                   val year = cal.get(Calendar.YEAR)
@@ -145,7 +336,7 @@ jobs:
                   val decl = Math.toDegrees(asin(sin(Math.toRadians(e)) * sin(Math.toRadians(l))))
                   val eqt = q / 15.0 - fixHour(ra)
 
-                  val dhuhr = fixHour(12.0 + TIMEZONE - LNG / 15.0 - eqt) + 2.0 / 60.0 // احتياط دقيقتين
+                  val dhuhr = fixHour(12.0 + TIMEZONE - LNG / 15.0 - eqt) + 2.0 / 60.0
                   val sunrise = dhuhr - timeDiff(0.833, decl)
                   val sunset = dhuhr + timeDiff(0.833, decl)
                   val fajr = dhuhr - timeDiff(FAJR_ANGLE, decl)
@@ -195,15 +386,410 @@ jobs:
           }
           EOF
 
-          cat << 'EOF' > app/src/main/java/com/salati/app/MainActivity.kt
+          # 5. الويدجت + إشعارات الأذان التلقائية للصلوات الخمس
+          cat << 'EOF' > app/src/main/java/com/salati/app/WidgetAndAdhan.kt
           package com.salati.app
 
+          import android.app.*
+          import android.appwidget.AppWidgetManager
+          import android.appwidget.AppWidgetProvider
+          import android.content.BroadcastReceiver
           import android.content.ComponentName
           import android.content.Context
-          import android.content.pm.PackageManager
+          import android.content.Intent
+          import android.media.RingtoneManager
+          import android.os.Build
+          import android.widget.RemoteViews
+          import java.util.*
+
+          class SalatiWidgetProvider : AppWidgetProvider() {
+              override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+                  for (id in appWidgetIds) updateWidget(context, appWidgetManager, id)
+              }
+
+              companion object {
+                  fun updateAllWidgets(context: Context) {
+                      val mgr = AppWidgetManager.getInstance(context)
+                      val ids = mgr.getAppWidgetIds(ComponentName(context, SalatiWidgetProvider::class.java))
+                      for (id in ids) updateWidget(context, mgr, id)
+                  }
+
+                  private fun updateWidget(context: Context, mgr: AppWidgetManager, widgetId: Int) {
+                      val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                      val streak = prefs.getInt("streak_count", 1)
+                      val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))
+                      val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
+                      val fards = ConstantinePrayerCalculator.getTodayPrayers().filter { it.id != "sunrise" }
+                      val next = fards.firstOrNull { it.totalMinutes() > nowMin } ?: fards.first()
+
+                      val views = RemoteViews(context.packageName, R.layout.salati_widget).apply {
+                          setTextViewText(R.id.widget_streak, "🔥 $streak يوم")
+                          setTextViewText(R.id.widget_next_prayer, "الصلاة القادمة: ${next.arabicName}")
+                          setTextViewText(R.id.widget_next_time, "موعد الأذان: ${next.formatted()}")
+                          val pi = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+                          setOnClickPendingIntent(R.id.widget_next_prayer, pi)
+                      }
+                      mgr.updateAppWidget(widgetId, views)
+                  }
+              }
+          }
+
+          object AdhanScheduler {
+              fun scheduleDailyAdhans(context: Context) {
+                  val alarmMgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                  val fards = ConstantinePrayerCalculator.getTodayPrayers().filter { it.id != "sunrise" }
+                  fards.forEachIndexed { idx, prayer ->
+                      val intent = Intent(context, AdhanNotificationReceiver::class.java).apply {
+                          putExtra("prayer_name", prayer.arabicName)
+                          putExtra("prayer_time", prayer.formatted())
+                      }
+                      val pi = PendingIntent.getBroadcast(context, 800 + idx, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                      val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                          set(Calendar.HOUR_OF_DAY, prayer.hour)
+                          set(Calendar.MINUTE, prayer.minute)
+                          set(Calendar.SECOND, 0)
+                          if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
+                      }
+                      try {
+                          alarmMgr.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
+                      } catch (_: SecurityException) {
+                          alarmMgr.set(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
+                      }
+                  }
+              }
+          }
+
+          class AdhanNotificationReceiver : BroadcastReceiver() {
+              override fun onReceive(context: Context, intent: Intent?) {
+                  val name = intent?.getStringExtra("prayer_name") ?: "الصلاة"
+                  val time = intent?.getStringExtra("prayer_time") ?: ""
+                  SalatiWidgetProvider.updateAllWidgets(context)
+
+                  val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                  val channelId = "salati_adhan_channel"
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                      val ch = NotificationChannel(channelId, "تنبيهات الأذان", NotificationManager.IMPORTANCE_HIGH)
+                      nm.createNotificationChannel(ch)
+                  }
+
+                  val openPi = PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+                  val notif = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                      Notification.Builder(context, channelId)
+                  } else {
+                      @Suppress("DEPRECATION")
+                      Notification.Builder(context)
+                  }.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+                      .setContentTitle("حان الآن موعد صلاة $name ($time)")
+                      .setContentText("حيّ على الصلاة — افتح «صلاتي» لتأكيد صلاتك")
+                      .setContentIntent(openPi)
+                      .setAutoCancel(true)
+                      .build()
+
+                  nm.notify(name.hashCode(), notif)
+                  try {
+                      RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))?.play()
+                  } catch (_: Exception) {}
+              }
+          }
+          EOF
+
+          # 6. خدمة قفل التطبيقات الفعلي
+          cat << 'EOF' > app/src/main/java/com/salati/app/SalatiBlockerService.kt
+          package com.salati.app
+
+          import android.accessibilityservice.AccessibilityService
+          import android.content.Context
+          import android.content.Intent
+          import android.os.Bundle
+          import android.view.accessibility.AccessibilityEvent
+          import androidx.activity.ComponentActivity
+          import androidx.activity.compose.setContent
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.border
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.shape.CircleShape
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.material.icons.Icons
+          import androidx.compose.material.icons.filled.Lock
+          import androidx.compose.material3.*
+          import androidx.compose.runtime.*
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.draw.clip
+          import androidx.compose.ui.graphics.Brush
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.platform.LocalLayoutDirection
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.text.style.TextAlign
+          import androidx.compose.ui.unit.LayoutDirection
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import java.text.SimpleDateFormat
+          import java.util.*
+
+          class SalatiBlockerService : AccessibilityService() {
+              override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+                  if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+                  val pkg = event.packageName?.toString() ?: return
+                  if (pkg == packageName || pkg.contains("launcher") || pkg.contains("systemui")) return
+
+                  val prefs = getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  if (!prefs.getBoolean("blocker_active", true)) return
+                  if (System.currentTimeMillis() < prefs.getLong("snooze_until", 0L)) return
+
+                  val blockedApps = prefs.getStringSet("blocked_packages", emptySet()) ?: emptySet()
+                  val strictMode = prefs.getBoolean("strict_mode", true)
+                  val activePrayer = getDueUnprayedPrayer(prefs) ?: return
+
+                  if (blockedApps.contains(pkg) || (strictMode && pkg == "com.android.settings")) {
+                      val intent = Intent(this, BlockOverlayActivity::class.java).apply {
+                          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                          putExtra("prayer_id", activePrayer.id)
+                          putExtra("prayer_name", activePrayer.arabicName)
+                      }
+                      startActivity(intent)
+                  }
+              }
+
+              override fun onInterrupt() {}
+
+              companion object {
+                  fun getDueUnprayedPrayer(prefs: android.content.SharedPreferences): PrayerTimeItem? {
+                      val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+                      val completed = prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()
+                      val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))
+                      val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
+                      val fards = ConstantinePrayerCalculator.getTodayPrayers().filter { it.id != "sunrise" }
+                      return fards.lastOrNull { it.totalMinutes() <= nowMin && !completed.contains(it.id) }
+                  }
+              }
+          }
+
+          class BlockOverlayActivity : ComponentActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  val prayerId = intent.getStringExtra("prayer_id") ?: "dhuhr"
+                  val prayerName = intent.getStringExtra("prayer_name") ?: "الصلاة"
+                  val prefs = getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+
+                  setContent {
+                      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                          Box(
+                              modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF04130D), Color(0xFF091F16)))),
+                              contentAlignment = Alignment.Center
+                          ) {
+                              Column(
+                                  modifier = Modifier.padding(24.dp).clip(RoundedCornerShape(30.dp)).background(Color.White.copy(alpha = 0.08f)).border(1.dp, Color(0xFF10B981).copy(alpha = 0.5f), RoundedCornerShape(30.dp)).padding(28.dp),
+                                  horizontalAlignment = Alignment.CenterHorizontally,
+                                  verticalArrangement = Arrangement.spacedBy(16.dp)
+                              ) {
+                                  Box(modifier = Modifier.size(68.dp).clip(CircleShape).background(Color(0xFF10B981).copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
+                                      Icon(Icons.Default.Lock, contentDescription = null, tint = Color(0xFF34D399), modifier = Modifier.size(34.dp))
+                                  }
+                                  Text("حان وقت صلاة $prayerName", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
+                                  Text("«إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا»\nأغلق الملهيات وأدِّ صلاتك الآن لتُفتح لك التطبيقات.", color = Color.White.copy(alpha = 0.78f), textAlign = TextAlign.Center, fontSize = 14.sp)
+                                  Button(
+                                      onClick = {
+                                          val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+                                          val updated = (prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()).toMutableSet()
+                                          updated.add(prayerId)
+                                          prefs.edit().putStringSet("completed_$todayKey", updated).apply()
+                                          SalatiWidgetProvider.updateAllWidgets(this@BlockOverlayActivity)
+                                          finish()
+                                      },
+                                      colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
+                                      shape = CircleShape,
+                                      modifier = Modifier.fillMaxWidth().height(54.dp)
+                                  ) {
+                                      Text("أتممت صلاة $prayerName — فتح التطبيقات", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                                  }
+                                  TextButton(onClick = {
+                                      prefs.edit().putLong("snooze_until", System.currentTimeMillis() + 5 * 60 * 1000L).apply()
+                                      finish()
+                                  }) {
+                                      Text("مهلة 5 دقائق للوضوء والاستعداد", color = Color(0xFFFBBF24), fontSize = 13.sp)
+                                  }
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+
+          # 7. منبه الفجر الإلزامي
+          cat << 'EOF' > app/src/main/java/com/salati/app/FajrAlarmManager.kt
+          package com.salati.app
+
+          import android.app.AlarmManager
+          import android.app.PendingIntent
+          import android.content.BroadcastReceiver
+          import android.content.Context
+          import android.content.Intent
+          import android.hardware.Sensor
+          import android.hardware.SensorEvent
+          import android.hardware.SensorEventListener
+          import android.hardware.SensorManager
+          import android.media.AudioAttributes
+          import android.media.Ringtone
+          import android.media.RingtoneManager
           import android.os.Bundle
           import androidx.activity.ComponentActivity
           import androidx.activity.compose.setContent
+          import androidx.compose.foundation.background
+          import androidx.compose.foundation.border
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.foundation.shape.CircleShape
+          import androidx.compose.foundation.shape.RoundedCornerShape
+          import androidx.compose.material3.*
+          import androidx.compose.runtime.*
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.draw.clip
+          import androidx.compose.ui.graphics.Brush
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.platform.LocalLayoutDirection
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.text.style.TextAlign
+          import androidx.compose.ui.unit.LayoutDirection
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import java.util.*
+          import kotlin.math.sqrt
+
+          object FajrAlarmScheduler {
+              fun scheduleNextFajr(context: Context) {
+                  val alarmMgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                  val intent = Intent(context, FajrAlarmReceiver::class.java)
+                  val pi = PendingIntent.getBroadcast(context, 707, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+                  val fajr = ConstantinePrayerCalculator.getTodayPrayers().first()
+                  val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                      set(Calendar.HOUR_OF_DAY, fajr.hour)
+                      set(Calendar.MINUTE, fajr.minute)
+                      set(Calendar.SECOND, 0)
+                      if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
+                  }
+                  try {
+                      alarmMgr.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
+                  } catch (_: SecurityException) {
+                      alarmMgr.set(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
+                  }
+              }
+          }
+
+          class FajrAlarmReceiver : BroadcastReceiver() {
+              override fun onReceive(context: Context, intent: Intent?) {
+                  context.startActivity(Intent(context, FajrAlarmActivity::class.java).apply {
+                      addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                  })
+              }
+          }
+
+          class FajrAlarmActivity : ComponentActivity(), SensorEventListener {
+              private var ringtone: Ringtone? = null
+              private var sensorManager: SensorManager? = null
+              private var shakeProgressState = mutableFloatStateOf(0f)
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  val prefs = getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  val challengeMode = prefs.getInt("fajr_challenge", 0)
+
+                  ringtone = RingtoneManager.getRingtone(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))?.apply {
+                      audioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
+                      play()
+                  }
+
+                  sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+                  sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
+                      sensorManager?.registerListener(this, it, SensorManager.SENSOR_DELAY_UI)
+                  }
+
+                  val a = (14..29).random()
+                  val b = (3..7).random()
+                  val c = (11..25).random()
+                  val expectedAnswer = (a * b + c).toString()
+                  val targetPhrase = "أصبحنا وأصبح الملك لله"
+
+                  setContent {
+                      var input by remember { mutableStateOf("") }
+                      val shakeProgress by shakeProgressState
+                      LaunchedEffect(shakeProgress) { if (challengeMode == 2 && shakeProgress >= 1f) stopAndClose() }
+
+                      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                          Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF050816), Color(0xFF1E1035)))), contentAlignment = Alignment.Center) {
+                              Column(
+                                  modifier = Modifier.padding(22.dp).clip(RoundedCornerShape(30.dp)).background(Color.White.copy(alpha = 0.08f)).border(1.dp, Color(0xFFFBBF24), RoundedCornerShape(30.dp)).padding(24.dp),
+                                  horizontalAlignment = Alignment.CenterHorizontally,
+                                  verticalArrangement = Arrangement.spacedBy(16.dp)
+                              ) {
+                                  Text("الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color(0xFFFBBF24), textAlign = TextAlign.Center)
+                                  Text("حان الآن موعد صلاة الفجر في قسنطينة", color = Color.White, fontSize = 15.sp)
+
+                                  when (challengeMode) {
+                                      0 -> {
+                                          Text("حل المعادلة لإيقاف المنبه:\n$a × $b + $c = ?", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                                          OutlinedTextField(value = input, onValueChange = { input = it; if (it.trim() == expectedAnswer) stopAndClose() }, label = { Text("اكتب الناتج هنا") }, singleLine = true)
+                                      }
+                                      1 -> {
+                                          Text("اكتب الجملة التالية كاملة:\n«$targetPhrase»", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                                          OutlinedTextField(value = input, onValueChange = { input = it; if (it.trim() == targetPhrase) stopAndClose() }, label = { Text("اكتب الدعاء هنا") }, singleLine = true)
+                                      }
+                                      else -> {
+                                          Text("هزّ الهاتف بقوة متواصلة لإيقاف المنبه!", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                                          LinearProgressIndicator(progress = { shakeProgress }, modifier = Modifier.fillMaxWidth().height(14.dp).clip(CircleShape), color = Color(0xFF10B981))
+                                          Text("${(shakeProgress * 100).toInt()}%", color = Color(0xFF34D399), fontWeight = FontWeight.Bold)
+                                      }
+                                  }
+                              }
+                          }
+                      }
+                  }
+              }
+
+              private fun stopAndClose() {
+                  ringtone?.stop()
+                  sensorManager?.unregisterListener(this)
+                  FajrAlarmScheduler.scheduleNextFajr(this)
+                  finish()
+              }
+
+              override fun onSensorChanged(event: SensorEvent?) {
+                  val v = event?.values ?: return
+                  val gForce = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / SensorManager.GRAVITY_EARTH
+                  if (gForce > 1.8f) shakeProgressState.floatValue = (shakeProgressState.floatValue + 0.04f).coerceAtMost(1f)
+              }
+
+              override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+              override fun onDestroy() { ringtone?.stop(); sensorManager?.unregisterListener(this); super.onDestroy() }
+          }
+          EOF
+
+          # 8. الواجهة الرئيسية المتكاملة (6 تبويبات زجاجية: الرئيسية، الأذكار، الحجب، الفجر، القبلة، السمات)
+          cat << 'EOF' > app/src/main/java/com/salati/app/MainActivity.kt
+          package com.salati.app
+
+          import android.Manifest
+          import android.content.ComponentName
+          import android.content.Context
+          import android.content.Intent
+          import android.content.pm.ApplicationInfo
+          import android.content.pm.PackageManager
+          import android.hardware.Sensor
+          import android.hardware.SensorEvent
+          import android.hardware.SensorEventListener
+          import android.hardware.SensorManager
+          import android.os.Build
+          import android.os.Bundle
+          import android.os.VibrationEffect
+          import android.os.Vibrator
+          import android.provider.Settings
+          import androidx.activity.ComponentActivity
+          import androidx.activity.compose.setContent
+          import androidx.activity.result.contract.ActivityResultContracts
+          import androidx.compose.animation.core.*
+          import androidx.compose.foundation.Canvas
           import androidx.compose.foundation.background
           import androidx.compose.foundation.border
           import androidx.compose.foundation.clickable
@@ -219,11 +805,16 @@ jobs:
           import androidx.compose.ui.Alignment
           import androidx.compose.ui.Modifier
           import androidx.compose.ui.draw.clip
+          import androidx.compose.ui.draw.rotate
+          import androidx.compose.ui.geometry.Offset
           import androidx.compose.ui.graphics.Brush
           import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.graphics.StrokeCap
+          import androidx.compose.ui.graphics.drawscope.Stroke
           import androidx.compose.ui.platform.LocalContext
           import androidx.compose.ui.platform.LocalLayoutDirection
           import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.text.style.TextAlign
           import androidx.compose.ui.unit.LayoutDirection
           import androidx.compose.ui.unit.dp
           import androidx.compose.ui.unit.sp
@@ -231,53 +822,63 @@ jobs:
           import java.text.SimpleDateFormat
           import java.util.*
 
-          data class AppPalette(
+          data class CyberTheme(
               val name: String,
-              val primary: Color,
-              val secondary: Color,
-              val background: Color,
-              val surface: Color,
-              val textPrimary: Color,
-              val textSecondary: Color,
-              val isDark: Boolean
+              val bgTop: Color,
+              val bgBottom: Color,
+              val glow1: Color,
+              val glow2: Color,
+              val accent: Color,
+              val accentAlt: Color
           )
 
-          val SalatiPalettes = listOf(
-              AppPalette("الزمردي", Color(0xFF0F5132), Color(0xFFD4AF37), Color(0xFFF3F6F4), Color(0xFFFFFFFF), Color(0xFF111814), Color(0xFF526058), false),
-              AppPalette("الليلي", Color(0xFF38BDF8), Color(0xFFF59E0B), Color(0xFF0B1120), Color(0xFF1E293B), Color(0xFFF8FAFC), Color(0xFF94A3B8), true),
-              AppPalette("أسود OLED", Color(0xFF10B981), Color(0xFFD4AF37), Color(0xFF000000), Color(0xFF121212), Color(0xFFFFFFFF), Color(0xFFA1A1AA), true),
-              AppPalette("الذهبي الملكي", Color(0xFF92400E), Color(0xFFD97706), Color(0xFFFFFBEB), Color(0xFFFFFFFF), Color(0xFF271807), Color(0xFF785A3C), false),
-              AppPalette("الأزرق الأندلسي", Color(0xFF1E3A8A), Color(0xFF0EA5E9), Color(0xFFF0F9FF), Color(0xFFFFFFFF), Color(0xFF0F172A), Color(0xFF475569), false)
+          val All12Themes = listOf(
+              CyberTheme("1. الزمرد الكمي", Color(0xFF04130D), Color(0xFF091F16), Color(0xFF10B981), Color(0xFFFBBF24), Color(0xFF34D399), Color(0xFFFBBF24)),
+              CyberTheme("2. السديم السماوي", Color(0xFF050816), Color(0xFF0F172A), Color(0xFF38BDF8), Color(0xFF818CF8), Color(0xFF38BDF8), Color(0xFFC084FC)),
+              CyberTheme("3. الذهب الملكي", Color(0xFF09090B), Color(0xFF18181B), Color(0xFFF59E0B), Color(0xFFD97706), Color(0xFFFBBF24), Color(0xFFFDE68A)),
+              CyberTheme("4. الياقوت القرمزي", Color(0xFF13071E), Color(0xFF1E1035), Color(0xFFE879F9), Color(0xFF38BDF8), Color(0xFFF472B6), Color(0xFF38BDF8)),
+              CyberTheme("5. أسود OLED النقي", Color(0xFF000000), Color(0xFF070709), Color(0xFF10B981), Color(0xFF3B82F6), Color(0xFF10B981), Color(0xFF60A5FA)),
+              CyberTheme("6. الفجر الفيروزي", Color(0xFF061A23), Color(0xFF0D2B38), Color(0xFF2DD4BF), Color(0xFFFB923C), Color(0xFF2DD4BF), Color(0xFFFDBA74)),
+              CyberTheme("7. الزمرد الصحراوي", Color(0xFF0A1914), Color(0xFF132A22), Color(0xFF059669), Color(0xFFD97706), Color(0xFF6EE7B7), Color(0xFFFCD34D)),
+              CyberTheme("8. الياقوت الأزرق", Color(0xFF040D21), Color(0xFF0A193B), Color(0xFF2563EB), Color(0xFF06B6D4), Color(0xFF60A5FA), Color(0xFF22D3EE)),
+              CyberTheme("9. الغسق الناري", Color(0xFF1C0A05), Color(0xFF2E1209), Color(0xFFEA580C), Color(0xFFE11D48), Color(0xFFFB923C), Color(0xFFFDA4AF)),
+              CyberTheme("10. الفضة الكونية", Color(0xFF0F1115), Color(0xFF1C2026), Color(0xFF94A3B8), Color(0xFF38BDF8), Color(0xFFE2E8F0), Color(0xFF7DD3FC)),
+              CyberTheme("11. النعناع الجليدي", Color(0xFF041717), Color(0xFF0A2929), Color(0xFF14B8A6), Color(0xFFA7F3D0), Color(0xFF5EEAD4), Color(0xFFECFDF5)),
+              CyberTheme("12. الليل البنفسجي", Color(0xFF0E071B), Color(0xFF1A0F30), Color(0xFF7C3AED), Color(0xFFEC4899), Color(0xFFA78BFA), Color(0xFFF472B6))
           )
 
           class MainActivity : ComponentActivity() {
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                      registerForActivityResult(ActivityResultContracts.RequestPermission()) {}.launch(Manifest.permission.POST_NOTIFICATIONS)
+                  }
                   val prefs = getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
                   setContent {
-                      var themeIndex by remember { mutableIntStateOf(prefs.getInt("theme_idx", 0)) }
-                      val palette = SalatiPalettes[themeIndex.coerceIn(0, SalatiPalettes.lastIndex)]
+                      var themeIdx by remember { mutableIntStateOf(prefs.getInt("theme_idx", 0)) }
+                      var onboarded by remember { mutableStateOf(prefs.getBoolean("onboarded", false)) }
+                      val theme = All12Themes[themeIdx.coerceIn(0, All12Themes.lastIndex)]
 
                       CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                          MaterialTheme(
-                              colorScheme = if (palette.isDark) darkColorScheme(
-                                  primary = palette.primary,
-                                  background = palette.background,
-                                  surface = palette.surface
-                              ) else lightColorScheme(
-                                  primary = palette.primary,
-                                  background = palette.background,
-                                  surface = palette.surface
-                              )
-                          ) {
-                              SalatiMainApp(
-                                  palette = palette,
-                                  themeIndex = themeIndex,
-                                  onSelectTheme = { idx ->
-                                      themeIndex = idx
-                                      prefs.edit().putInt("theme_idx", idx).apply()
-                                  }
-                              )
+                          MaterialTheme(colorScheme = darkColorScheme(primary = theme.accent, background = theme.bgTop)) {
+                              if (!onboarded) {
+                                  OnboardingWizard(theme = theme, onFinish = { goal ->
+                                      prefs.edit().putBoolean("onboarded", true).putString("user_goal", goal).putInt("freeze_shields", 2).apply()
+                                      FajrAlarmScheduler.scheduleNextFajr(this)
+                                      AdhanScheduler.scheduleDailyAdhans(this)
+                                      SalatiWidgetProvider.updateAllWidgets(this)
+                                      onboarded = true
+                                  })
+                              } else {
+                                  SalatiSuperApp(
+                                      theme = theme,
+                                      themeIdx = themeIdx,
+                                      onThemeChange = { idx ->
+                                          themeIdx = idx
+                                          prefs.edit().putInt("theme_idx", idx).apply()
+                                      }
+                                  )
+                              }
                           }
                       }
                   }
@@ -285,438 +886,503 @@ jobs:
           }
 
           @Composable
-          fun SalatiMainApp(
-              palette: AppPalette,
-              themeIndex: Int,
-              onSelectTheme: (Int) -> Unit
-          ) {
+          fun OnboardingWizard(theme: CyberTheme, onFinish: (String) -> Unit) {
+              var selectedGoal by remember { mutableStateOf("الاستيقاظ لصلاة الفجر يومياً") }
+              val goals = listOf(
+                  "الاستيقاظ لصلاة الفجر يومياً",
+                  "قطع إدمان الهاتف وقت الصلاة",
+                  "بناء سلسلة التزام 30 يوماً متواصلة",
+                  "أداء كل الصلوات الخمس في وقتها"
+              )
+              Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom))).padding(24.dp), contentAlignment = Alignment.Center) {
+                  Column(
+                      modifier = Modifier.clip(RoundedCornerShape(30.dp)).background(Color.White.copy(alpha = 0.07f)).border(1.dp, theme.accent.copy(alpha = 0.45f), RoundedCornerShape(30.dp)).padding(24.dp),
+                      horizontalAlignment = Alignment.CenterHorizontally,
+                      verticalArrangement = Arrangement.spacedBy(16.dp)
+                  ) {
+                      Text("مرحباً بك في صَـلَاتِـي", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White)
+                      Text("تطبيقك المتكامل للالتزام بالصلاة في قسنطينة.\nحدّد هدفك الأساسي للبدء:", color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center, fontSize = 14.sp)
+                      goals.forEach { goal ->
+                          val active = selectedGoal == goal
+                          Row(
+                              modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (active) theme.accent.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.04f)).border(1.dp, if (active) theme.accent else Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).clickable { selectedGoal = goal }.padding(14.dp),
+                              verticalAlignment = Alignment.CenterVertically
+                          ) {
+                              Icon(if (active) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (active) theme.accent else Color.White.copy(alpha = 0.5f))
+                              Spacer(modifier = Modifier.width(10.dp))
+                              Text(goal, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                          }
+                      }
+                      Button(onClick = { onFinish(selectedGoal) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                          Text("انطلق الآن (مع درعين مجانيين للـ Streak)", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                      }
+                  }
+              }
+          }
+
+          @Composable
+          fun GlassCard(modifier: Modifier = Modifier, borderColor: Color = Color.White.copy(alpha = 0.15f), glowTint: Color = Color.White.copy(alpha = 0.06f), content: @Composable ColumnScope.() -> Unit) {
+              Column(
+                  modifier = modifier.clip(RoundedCornerShape(24.dp)).background(Brush.verticalGradient(listOf(glowTint, Color.White.copy(alpha = 0.03f)))).border(1.dp, Brush.linearGradient(listOf(borderColor, Color.White.copy(alpha = 0.04f))), RoundedCornerShape(24.dp)).padding(18.dp),
+                  content = content
+              )
+          }
+
+          @Composable
+          fun SalatiSuperApp(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit) {
               val context = LocalContext.current
               val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
-              var currentTab by remember { mutableIntStateOf(0) }
+              var selectedTab by remember { mutableIntStateOf(0) }
 
               val todayKey = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
               var streak by remember { mutableIntStateOf(prefs.getInt("streak_count", 1)) }
-              var completedSet by remember {
-                  mutableStateOf(prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet())
-              }
-              var tasbihCount by remember { mutableIntStateOf(prefs.getInt("tasbih_$todayKey", 0)) }
-              var activeAlias by remember { mutableStateOf(prefs.getString("active_icon", "com.salati.app.IconEmerald") ?: "com.salati.app.IconEmerald") }
+              var shields by remember { mutableIntStateOf(prefs.getInt("freeze_shields", 2)) }
+              var totalPrayed by remember { mutableIntStateOf(prefs.getInt("total_prayed", 5)) }
+              var completedSet by remember { mutableStateOf(prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()) }
+              var activeAlias by remember { mutableStateOf(prefs.getString("active_icon", "com.salati.app.Icon01") ?: "com.salati.app.Icon01") }
 
               val prayers = remember { ConstantinePrayerCalculator.getTodayPrayers() }
+              val hijriDate = remember { ConstantinePrayerCalculator.getHijriDateString() }
               val fardPrayers = remember { prayers.filter { it.id != "sunrise" } }
 
               var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
-              LaunchedEffect(Unit) {
-                  while (true) {
-                      delay(1000)
-                      nowMillis = System.currentTimeMillis()
-                  }
-              }
+              LaunchedEffect(Unit) { while (true) { delay(1000); nowMillis = System.currentTimeMillis() } }
 
               val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply { timeInMillis = nowMillis }
               val nowSec = cal.get(Calendar.HOUR_OF_DAY) * 3600 + cal.get(Calendar.MINUTE) * 60 + cal.get(Calendar.SECOND)
-
               val nextPrayer = fardPrayers.firstOrNull { it.totalMinutes() * 60 > nowSec } ?: fardPrayers.first()
-              val diffSec = if (nextPrayer.totalMinutes() * 60 > nowSec) {
-                  nextPrayer.totalMinutes() * 60 - nowSec
-              } else {
-                  (24 * 3600 - nowSec) + nextPrayer.totalMinutes() * 60
-              }
+              val diffSec = if (nextPrayer.totalMinutes() * 60 > nowSec) nextPrayer.totalMinutes() * 60 - nowSec else (24 * 3600 - nowSec) + nextPrayer.totalMinutes() * 60
               val countdownText = String.format("%02d:%02d:%02d", diffSec / 3600, (diffSec % 3600) / 60, diffSec % 60)
+              val ringProgress = (1f - (diffSec.coerceAtMost(14400) / 14400f)).coerceIn(0.08f, 1f)
 
-              Scaffold(
-                  containerColor = palette.background,
-                  bottomBar = {
-                      NavigationBar(containerColor = palette.surface) {
-                          val tabs = listOf(
-                              Triple("الرئيسية", Icons.Default.Home, 0),
-                              Triple("حجب التطبيقات", Icons.Default.Lock, 1),
-                              Triple("منبه الفجر", Icons.Default.Alarm, 2),
-                              Triple("المظهر", Icons.Default.Palette, 3)
-                          )
-                          tabs.forEach { (label, icon, index) ->
-                              NavigationBarItem(
-                                  selected = currentTab == index,
-                                  onClick = { currentTab = index },
-                                  icon = { Icon(icon, contentDescription = label) },
-                                  label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                                  colors = NavigationBarItemDefaults.colors(
-                                      selectedIconColor = palette.primary,
-                                      selectedTextColor = palette.primary,
-                                      unselectedIconColor = palette.textSecondary,
-                                      unselectedTextColor = palette.textSecondary
+              val infiniteTransition = rememberInfiniteTransition(label = "glow")
+              val pulseAlpha by infiniteTransition.animateFloat(initialValue = 0.16f, targetValue = 0.28f, animationSpec = infiniteRepeatable(tween(4000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "p")
+
+              Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom)))) {
+                  Canvas(modifier = Modifier.fillMaxSize()) {
+                      drawCircle(Brush.radialGradient(listOf(theme.glow1.copy(alpha = pulseAlpha), Color.Transparent), Offset(size.width * 0.85f, size.height * 0.12f), size.width * 0.75f), size.width * 0.75f, Offset(size.width * 0.85f, size.height * 0.12f))
+                      drawCircle(Brush.radialGradient(listOf(theme.glow2.copy(alpha = pulseAlpha * 0.8f), Color.Transparent), Offset(size.width * 0.15f, size.height * 0.8f), size.width * 0.8f), size.width * 0.8f, Offset(size.width * 0.15f, size.height * 0.8f))
+                  }
+
+                  Scaffold(
+                      containerColor = Color.Transparent,
+                      bottomBar = {
+                          Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp)) {
+                              Row(
+                                  modifier = Modifier.fillMaxWidth().clip(CircleShape).background(Color(0xFF0D1117).copy(alpha = 0.9f)).border(1.dp, theme.accent.copy(alpha = 0.35f), CircleShape).padding(horizontal = 6.dp, vertical = 7.dp),
+                                  horizontalArrangement = Arrangement.SpaceAround,
+                                  verticalAlignment = Alignment.CenterVertically
+                              ) {
+                                  val navs = listOf(
+                                      Triple("الرئيسية", Icons.Default.AutoAwesome, 0),
+                                      Triple("الأذكار", Icons.Default.MenuBook, 1),
+                                      Triple("الحجب", Icons.Default.Shield, 2),
+                                      Triple("الفجر", Icons.Default.AlarmOn, 3),
+                                      Triple("القبلة", Icons.Default.Explore, 4),
+                                      Triple("السمات", Icons.Default.Palette, 5)
                                   )
-                              )
+                                  navs.forEach { (label, icon, idx) ->
+                                      val active = selectedTab == idx
+                                      Row(
+                                          modifier = Modifier.clip(CircleShape).background(if (active) theme.accent.copy(alpha = 0.22f) else Color.Transparent).clickable { selectedTab = idx }.padding(horizontal = 8.dp, vertical = 7.dp),
+                                          verticalAlignment = Alignment.CenterVertically
+                                      ) {
+                                          Icon(icon, contentDescription = label, tint = if (active) theme.accent else Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+                                          if (active) {
+                                              Spacer(modifier = Modifier.width(4.dp))
+                                              Text(label, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                          }
+                                      }
+                                  }
+                              }
                           }
                       }
-                  }
-              ) { padding ->
-                  Column(
-                      modifier = Modifier
-                          .fillMaxSize()
-                          .padding(padding)
-                          .verticalScroll(rememberScrollState())
-                          .padding(16.dp),
-                      verticalArrangement = Arrangement.spacedBy(16.dp)
-                  ) {
-                      when (currentTab) {
-                          0 -> HomeDashboard(
-                              palette = palette,
-                              prayers = prayers,
-                              nextPrayer = nextPrayer,
-                              countdownText = countdownText,
-                              streak = streak,
-                              completedSet = completedSet,
-                              tasbihCount = tasbihCount,
-                              onTogglePrayer = { id ->
-                                  val updated = completedSet.toMutableSet()
-                                  val wasAllDone = updated.size == 5
-                                  if (updated.contains(id)) updated.remove(id) else updated.add(id)
-                                  completedSet = updated
-                                  prefs.edit().putStringSet("completed_$todayKey", updated).apply()
-                                  if (!wasAllDone && updated.size == 5) {
-                                      streak += 1
-                                      prefs.edit().putInt("streak_count", streak).apply()
+                  ) { padding ->
+                      Column(
+                          modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp),
+                          verticalArrangement = Arrangement.spacedBy(16.dp)
+                      ) {
+                          when (selectedTab) {
+                              0 -> HomeTab(
+                                  theme = theme,
+                                  hijriDate = hijriDate,
+                                  prayers = prayers,
+                                  nextPrayer = nextPrayer,
+                                  countdownText = countdownText,
+                                  ringProgress = ringProgress,
+                                  streak = streak,
+                                  shields = shields,
+                                  totalPrayed = totalPrayed,
+                                  completedSet = completedSet,
+                                  onTogglePrayer = { id ->
+                                      val updated = completedSet.toMutableSet()
+                                      val wasAllDone = updated.size == 5
+                                      if (updated.contains(id)) {
+                                          updated.remove(id)
+                                          totalPrayed = (totalPrayed - 1).coerceAtLeast(0)
+                                      } else {
+                                          updated.add(id)
+                                          totalPrayed += 1
+                                      }
+                                      completedSet = updated
+                                      prefs.edit().putStringSet("completed_$todayKey", updated).putInt("total_prayed", totalPrayed).apply()
+                                      if (!wasAllDone && updated.size == 5) {
+                                          streak += 1
+                                          if (streak % 7 == 0) shields += 1
+                                          prefs.edit().putInt("streak_count", streak).putInt("freeze_shields", shields).apply()
+                                      }
+                                      SalatiWidgetProvider.updateAllWidgets(context)
                                   }
-                              },
-                              onIncrementTasbih = {
-                                  tasbihCount += 1
-                                  prefs.edit().putInt("tasbih_$todayKey", tasbihCount).apply()
-                              }
-                          )
-                          1 -> AppBlockerPreviewTab(palette)
-                          2 -> FajrAlarmPreviewTab(palette, prayers.first())
-                          3 -> AppearanceTab(
-                              palette = palette,
-                              themeIndex = themeIndex,
-                              onSelectTheme = onSelectTheme,
-                              activeAlias = activeAlias,
-                              onSelectAlias = { alias ->
-                                  activeAlias = alias
-                                  prefs.edit().putString("active_icon", alias).apply()
-                                  val pm = context.packageManager
-                                  listOf(
-                                      "com.salati.app.IconEmerald",
-                                      "com.salati.app.IconGold",
-                                      "com.salati.app.IconMidnight",
-                                      "com.salati.app.IconMinimal",
-                                      "com.salati.app.IconClassic"
-                                  ).forEach { name ->
-                                      val st = if (name == alias) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-                                      pm.setComponentEnabledSetting(ComponentName(context.packageName, name), st, PackageManager.DONT_KILL_APP)
+                              )
+                              1 -> AdhkarAndTasbihTab(theme)
+                              2 -> RealBlockerTab(theme)
+                              3 -> RealFajrTab(theme, prayers.first())
+                              4 -> QiblaTab(theme)
+                              5 -> ThemesAnd12IconsTab(
+                                  theme = theme,
+                                  themeIdx = themeIdx,
+                                  onThemeChange = onThemeChange,
+                                  activeAlias = activeAlias,
+                                  onAliasChange = { alias ->
+                                      activeAlias = alias
+                                      prefs.edit().putString("active_icon", alias).apply()
+                                      val pm = context.packageManager
+                                      (1..12).map { String.format("com.salati.app.Icon%02d", it) }.forEach { name ->
+                                          val st = if (name == alias) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                                          pm.setComponentEnabledSetting(ComponentName(context.packageName, name), st, PackageManager.DONT_KILL_APP)
+                                      }
                                   }
-                              }
-                          )
+                              )
+                          }
+                          Spacer(modifier = Modifier.height(10.dp))
                       }
                   }
               }
           }
 
           @Composable
-          fun HomeDashboard(
-              palette: AppPalette,
+          fun HomeTab(
+              theme: CyberTheme,
+              hijriDate: String,
               prayers: List<PrayerTimeItem>,
               nextPrayer: PrayerTimeItem,
               countdownText: String,
+              ringProgress: Float,
               streak: Int,
+              shields: Int,
+              totalPrayed: Int,
               completedSet: Set<String>,
-              tasbihCount: Int,
-              onTogglePrayer: (String) -> Unit,
-              onIncrementTasbih: () -> Unit
+              onTogglePrayer: (String) -> Unit
           ) {
-              // الشريط العلوي
-              Row(
-                  modifier = Modifier.fillMaxWidth(),
-                  horizontalArrangement = Arrangement.SpaceBetween,
-                  verticalAlignment = Alignment.CenterVertically
-              ) {
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                   Column {
-                      Text("صلاتي", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = palette.primary)
-                      Text("📍 قسنطينة، الجزائر", fontSize = 13.sp, color = palette.textSecondary)
+                      Text("صَـلَاتِـي", fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
+                      Text("قسنطينة • $hijriDate", fontSize = 12.sp, color = theme.accent)
                   }
-                  Surface(
-                      shape = RoundedCornerShape(50),
-                      color = palette.primary.copy(alpha = 0.14f)
-                  ) {
-                      Row(
-                          modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
-                          Text("🔥 $streak يوم", fontWeight = FontWeight.Bold, color = palette.primary, fontSize = 15.sp)
+                  Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                      Box(modifier = Modifier.clip(CircleShape).background(Color(0xFF38BDF8).copy(alpha = 0.16f)).border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.5f), CircleShape).padding(horizontal = 10.dp, vertical = 7.dp)) {
+                          Text("🛡️ $shields", color = Color(0xFF7DD3FC), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                      }
+                      Box(modifier = Modifier.clip(CircleShape).background(theme.accentAlt.copy(alpha = 0.16f)).border(1.dp, theme.accentAlt.copy(alpha = 0.5f), CircleShape).padding(horizontal = 12.dp, vertical = 7.dp)) {
+                          Text("🔥 $streak", color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                       }
                   }
               }
 
-              // البطاقة الرئيسية للصلاة القادمة والعد التنازلي
-              Box(
-                  modifier = Modifier
-                      .fillMaxWidth()
-                      .clip(RoundedCornerShape(24.dp))
-                      .background(
-                          Brush.linearGradient(
-                              listOf(palette.primary, palette.primary.copy(alpha = 0.78f))
-                          )
-                      )
-                      .padding(22.dp)
-              ) {
-                  Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                      Text("الصلاة القادمة", color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
-                      Spacer(modifier = Modifier.height(4.dp))
-                      Text(nextPrayer.arabicName, color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                      Text("الأذان الساعة ${nextPrayer.formatted()}", color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp)
-                      Spacer(modifier = Modifier.height(12.dp))
-                      Surface(
-                          shape = RoundedCornerShape(14.dp),
-                          color = Color.Black.copy(alpha = 0.22f)
-                      ) {
-                          Text(
-                              text = "متبقي  $countdownText",
-                              modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-                              color = Color.White,
-                              fontSize = 20.sp,
-                              fontWeight = FontWeight.Bold
-                          )
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f), glowTint = theme.accent.copy(alpha = 0.10f)) {
+                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(200.dp)) {
+                          Canvas(modifier = Modifier.fillMaxSize().padding(10.dp)) {
+                              drawArc(Color.White.copy(alpha = 0.08f), -90f, 360f, false, style = Stroke(12.dp.toPx(), cap = StrokeCap.Round))
+                              drawArc(Brush.sweepGradient(listOf(theme.accent, theme.accentAlt, theme.accent)), -90f, 360f * ringProgress, false, style = Stroke(12.dp.toPx(), cap = StrokeCap.Round))
+                          }
+                          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                              Text("الصلاة القادمة", fontSize = 12.sp, color = Color.White.copy(alpha = 0.65f))
+                              Text(nextPrayer.arabicName, fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
+                              Text(countdownText, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = theme.accent)
+                              Text("الأذان ${nextPrayer.formatted()}", fontSize = 12.sp, color = theme.accentAlt)
+                          }
                       }
-                      Spacer(modifier = Modifier.height(14.dp))
-                      LinearProgressIndicator(
-                          progress = { completedSet.size / 5f },
-                          modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                          color = palette.secondary,
-                          trackColor = Color.White.copy(alpha = 0.25f)
-                      )
-                      Spacer(modifier = Modifier.height(6.dp))
-                      Text("إنجاز اليوم: ${completedSet.size} من 5 صلوات", color = Color.White, fontSize = 13.sp)
+                      Spacer(modifier = Modifier.height(10.dp))
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                          listOf("سبت", "أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة").forEachIndexed { i, dayName ->
+                              val lit = i < (streak % 7).let { if (it == 0 && streak > 0) 7 else it }
+                              Column(
+                                  horizontalAlignment = Alignment.CenterHorizontally,
+                                  modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(if (lit) theme.accent.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.05f)).border(1.dp, if (lit) theme.accent else Color.Transparent, RoundedCornerShape(12.dp)).padding(horizontal = 8.dp, vertical = 6.dp)
+                              ) {
+                                  Text(dayName, fontSize = 10.sp, color = Color.White.copy(alpha = 0.8f))
+                                  Text(if (lit) "✦" else "○", fontSize = 12.sp, color = if (lit) theme.accentAlt else Color.White.copy(alpha = 0.3f))
+                              }
+                          }
+                      }
                   }
               }
 
-              // قائمة الصلوات الخمس
-              Text("مواقيت اليوم (اضغط لتأكيد الصلاة)", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = palette.textPrimary)
+              val gardenStage = when {
+                  totalPrayed >= 150 -> "🌳 شجرة وارفة مثمرة ($totalPrayed صلاة)"
+                  totalPrayed >= 50 -> "🌿 شجيرة مزدهرة ($totalPrayed صلاة)"
+                  totalPrayed >= 15 -> "🌱 نبتة نامية ($totalPrayed صلاة)"
+                  else -> "🌰 بذرة الإيمان ($totalPrayed صلاة)"
+              }
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.4f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column {
+                          Text("حديقة الحسنات • كل 7 أيام تمنحك درع حماية", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                          Text(gardenStage, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                      }
+                      Text("✨", fontSize = 26.sp)
+                  }
+              }
+
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                  Text("مواقيت قسنطينة اليوم", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                  Text("${completedSet.size}/5 مكتملة", fontSize = 13.sp, color = theme.accent, fontWeight = FontWeight.Bold)
+              }
+
               prayers.forEach { prayer ->
                   val isFard = prayer.id != "sunrise"
                   val isDone = completedSet.contains(prayer.id)
-                  Card(
-                      modifier = Modifier
-                          .fillMaxWidth()
-                          .clickable(enabled = isFard) { onTogglePrayer(prayer.id) },
-                      shape = RoundedCornerShape(16.dp),
-                      colors = CardDefaults.cardColors(
-                          containerColor = if (isDone) palette.primary.copy(alpha = 0.14f) else palette.surface
-                      )
-                  ) {
-                      Row(
-                          modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp).fillMaxWidth(),
-                          horizontalArrangement = Arrangement.SpaceBetween,
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
-                          Row(verticalAlignment = Alignment.CenterVertically) {
-                              if (isFard) {
-                                  Icon(
-                                      imageVector = if (isDone) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
-                                      contentDescription = null,
-                                      tint = if (isDone) palette.primary else palette.textSecondary
-                                  )
-                              } else {
-                                  Icon(Icons.Default.WbSunny, contentDescription = null, tint = palette.secondary)
-                              }
-                              Spacer(modifier = Modifier.width(12.dp))
-                              Text(
-                                  text = prayer.arabicName,
-                                  fontSize = 17.sp,
-                                  fontWeight = if (prayer.id == nextPrayer.id) FontWeight.Bold else FontWeight.Medium,
-                                  color = palette.textPrimary
-                              )
-                          }
-                          Text(
-                              text = prayer.formatted(),
-                              fontSize = 17.sp,
-                              fontWeight = FontWeight.Bold,
-                              color = if (prayer.id == nextPrayer.id) palette.primary else palette.textPrimary
-                          )
-                      }
-                  }
-              }
-
-              // مسبحة الأذكار السريعة
-              Card(
-                  modifier = Modifier.fillMaxWidth(),
-                  shape = RoundedCornerShape(18.dp),
-                  colors = CardDefaults.cardColors(containerColor = palette.surface)
-              ) {
+                  val isNext = prayer.id == nextPrayer.id
                   Row(
-                      modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(if (isNext) theme.accent.copy(alpha = 0.16f) else Color.White.copy(alpha = if (isDone) 0.08f else 0.04f)).border(1.dp, if (isNext) theme.accent else if (isDone) theme.accentAlt.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.08f), RoundedCornerShape(18.dp)).clickable(enabled = isFard) { onTogglePrayer(prayer.id) }.padding(horizontal = 16.dp, vertical = 14.dp),
                       horizontalArrangement = Arrangement.SpaceBetween,
                       verticalAlignment = Alignment.CenterVertically
                   ) {
-                      Column {
-                          Text("أذكار ما بعد الصلاة", fontWeight = FontWeight.Bold, color = palette.textPrimary)
-                          Text("عدد التسبيحات اليوم: $tasbihCount", fontSize = 13.sp, color = palette.textSecondary)
+                      Row(verticalAlignment = Alignment.CenterVertically) {
+                          Icon(if (!isFard) Icons.Default.WbTwilight else if (isDone) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (!isFard) theme.accentAlt else if (isDone || isNext) theme.accent else Color.White.copy(alpha = 0.4f))
+                          Spacer(modifier = Modifier.width(12.dp))
+                          Text(prayer.arabicName, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                       }
-                      Button(
-                          onClick = onIncrementTasbih,
-                          colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
-                          shape = RoundedCornerShape(12.dp)
-                      ) {
-                          Text("سبّح (+1)", color = Color.White)
-                      }
+                      Text(prayer.formatted(), color = if (isNext) theme.accent else Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
                   }
               }
           }
 
           @Composable
-          fun AppBlockerPreviewTab(palette: AppPalette) {
-              Text("حجب التطبيقات وقت الصلاة", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = palette.textPrimary)
-              Text(
-                  "اختر التطبيقات المشتتة التي سيتم قفلها تلقائياً عند دخول وقت الصلاة حتى تؤكد أداء صلاتك:",
-                  fontSize = 14.sp,
-                  color = palette.textSecondary
+          fun AdhkarAndTasbihTab(theme: CyberTheme) {
+              val context = LocalContext.current
+              val adhkar = listOf(
+                  Triple("أَسْتَغْفِرُ اللَّهَ (ثلاثاً)", "يُقال مباشرة بعد السلام من الصلاة المفروضة", 3),
+                  Triple("سُبْحَانَ اللَّهِ", "تسبيح ما بعد الصلاة (33 مرة)", 33),
+                  Triple("الْحَمْدُ لِلَّهِ", "تحميد ما بعد الصلاة (33 مرة)", 33),
+                  Triple("اللَّهُ أَكْبَرُ", "تكبير ما بعد الصلاة (33 مرة)", 33),
+                  Triple("لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...", "تمام المائة — غُفرت خطاياه وإن كانت مثل زبد البحر", 1),
+                  Triple("آيَةُ الْكُرْسِيِّ", "من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا الموت", 1)
               )
-              val sampleApps = remember {
-                  mutableStateListOf(
-                      "Instagram - إنستغرام" to true,
-                      "TikTok - تيك توك" to true,
-                      "Facebook - فيسبوك" to true,
-                      "YouTube - يوتيوب" to false,
-                      "Snapchat - سناب شات" to false
-                  )
-              }
-              sampleApps.forEachIndexed { idx, (name, enabled) ->
-                  Card(
-                      modifier = Modifier.fillMaxWidth(),
-                      shape = RoundedCornerShape(14.dp),
-                      colors = CardDefaults.cardColors(containerColor = palette.surface)
-                  ) {
-                      Row(
-                          modifier = Modifier.padding(14.dp).fillMaxWidth(),
-                          horizontalArrangement = Arrangement.SpaceBetween,
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
-                          Text(name, fontWeight = FontWeight.Medium, color = palette.textPrimary)
-                          Switch(
-                              checked = enabled,
-                              onCheckedChange = { sampleApps[idx] = name to it }
-                          )
-                      }
-                  }
-              }
-          }
+              var idx by remember { mutableIntStateOf(0) }
+              var count by remember { mutableIntStateOf(0) }
+              val current = adhkar[idx]
 
-          @Composable
-          fun FajrAlarmPreviewTab(palette: AppPalette, fajr: PrayerTimeItem) {
-              var alarmEnabled by remember { mutableStateOf(true) }
-              var challengeType by remember { mutableIntStateOf(0) }
+              Text("حصن المسلم والمسبحة التفاعلية", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f), glowTint = theme.accent.copy(alpha = 0.12f)) {
+                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                      Text("الذكر ${idx + 1} من ${adhkar.size}", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                      Text(current.first, fontSize = 24.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
+                      Text(current.second, fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
 
-              Text("الاستيقاظ الإلزامي لصلاة الفجر", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = palette.textPrimary)
-              Card(
-                  modifier = Modifier.fillMaxWidth(),
-                  shape = RoundedCornerShape(20.dp),
-                  colors = CardDefaults.cardColors(containerColor = palette.surface)
-              ) {
-                  Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                      Row(
-                          modifier = Modifier.fillMaxWidth(),
-                          horizontalArrangement = Arrangement.SpaceBetween,
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
-                          Column {
-                              Text("موعد الفجر غداً في قسنطينة", fontSize = 13.sp, color = palette.textSecondary)
-                              Text(fajr.formatted(), fontSize = 30.sp, fontWeight = FontWeight.Bold, color = palette.primary)
-                          }
-                          Switch(checked = alarmEnabled, onCheckedChange = { alarmEnabled = it })
-                      }
-                      HorizontalDivider()
-                      Text("تحدي إغلاق المنبه (لمنع الرجوع للنوم):", fontWeight = FontWeight.SemiBold, color = palette.textPrimary)
-                      listOf(
-                          "حل معادلة رياضية (مثلاً: 27 × 4 + 19)",
-                          "كتابة دعاء الاستيقاظ كاملاً",
-                          "هز الهاتف بقوة لمدة 10 ثوانٍ"
-                      ).forEachIndexed { idx, title ->
-                          Row(
-                              modifier = Modifier.fillMaxWidth().clickable { challengeType = idx }.padding(vertical = 6.dp),
-                              verticalAlignment = Alignment.CenterVertically
-                          ) {
-                              RadioButton(selected = challengeType == idx, onClick = { challengeType = idx })
-                              Spacer(modifier = Modifier.width(8.dp))
-                              Text(title, color = palette.textPrimary, fontSize = 14.sp)
-                          }
-                      }
-                  }
-              }
-          }
-
-          @Composable
-          fun AppearanceTab(
-              palette: AppPalette,
-              themeIndex: Int,
-              onSelectTheme: (Int) -> Unit,
-              activeAlias: String,
-              onSelectAlias: (String) -> Unit
-          ) {
-              Text("تخصيص المظهر والأيقونة", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = palette.textPrimary)
-
-              Text("1. اختر لون التطبيق (5 ثيمات):", fontWeight = FontWeight.Bold, color = palette.textPrimary)
-              SalatiPalettes.forEachIndexed { idx, item ->
-                  Card(
-                      modifier = Modifier.fillMaxWidth().clickable { onSelectTheme(idx) },
-                      shape = RoundedCornerShape(14.dp),
-                      colors = CardDefaults.cardColors(containerColor = palette.surface)
-                  ) {
-                      Row(
-                          modifier = Modifier.padding(14.dp).fillMaxWidth(),
-                          horizontalArrangement = Arrangement.SpaceBetween,
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
-                          Row(verticalAlignment = Alignment.CenterVertically) {
-                              Box(
-                                  modifier = Modifier
-                                      .size(32.dp)
-                                      .clip(CircleShape)
-                                      .background(item.primary)
-                                      .border(2.dp, item.secondary, CircleShape)
-                              )
-                              Spacer(modifier = Modifier.width(12.dp))
-                              Text(item.name, fontWeight = FontWeight.SemiBold, color = palette.textPrimary)
-                          }
-                          if (idx == themeIndex) {
-                              Icon(Icons.Default.CheckCircle, contentDescription = null, tint = palette.primary)
-                          }
-                      }
-                  }
-              }
-
-              Spacer(modifier = Modifier.height(8.dp))
-              Text("2. اختر أيقونة التطبيق على شاشة الهاتف (5 أيقونات):", fontWeight = FontWeight.Bold, color = palette.textPrimary)
-              val iconsList = listOf(
-                  Triple("الهلال الزمردي", "com.salati.app.IconEmerald", Color(0xFF0F5132)),
-                  Triple("قبة المسجد الذهبية", "com.salati.app.IconGold", Color(0xFF141414)),
-                  Triple("النجمة الإسلامية الليلية", "com.salati.app.IconMidnight", Color(0xFF0F172A)),
-                  Triple("الدائرة البيضاء البسيطة", "com.salati.app.IconMinimal", Color(0xFF94A3B8)),
-                  Triple("المحراب الكلاسيكي", "com.salati.app.IconClassic", Color(0xFF451A03))
-              )
-              iconsList.forEach { (title, alias, badgeColor) ->
-                  Card(
-                      modifier = Modifier.fillMaxWidth().clickable { onSelectAlias(alias) },
-                      shape = RoundedCornerShape(14.dp),
-                      colors = CardDefaults.cardColors(containerColor = palette.surface)
-                  ) {
-                      Row(
-                          modifier = Modifier.padding(14.dp).fillMaxWidth(),
-                          horizontalArrangement = Arrangement.SpaceBetween,
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
-                          Row(verticalAlignment = Alignment.CenterVertically) {
-                              Box(
-                                  modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(badgeColor),
-                                  contentAlignment = Alignment.Center
-                              ) {
-                                  Icon(Icons.Default.Mosque, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                      Box(
+                          modifier = Modifier.size(130.dp).clip(CircleShape).background(theme.accent.copy(alpha = 0.2f)).border(2.dp, theme.accent, CircleShape).clickable {
+                              @Suppress("DEPRECATION")
+                              val vib = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) vib?.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE))
+                              if (count + 1 >= current.third) {
+                                  count = 0
+                                  idx = (idx + 1) % adhkar.size
+                              } else {
+                                  count += 1
                               }
-                              Spacer(modifier = Modifier.width(12.dp))
-                              Text(title, fontWeight = FontWeight.Medium, color = palette.textPrimary)
-                          }
-                          if (activeAlias == alias) {
-                              Icon(Icons.Default.CheckCircle, contentDescription = null, tint = palette.primary)
+                          },
+                          contentAlignment = Alignment.Center
+                      ) {
+                          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                              Text("$count / ${current.third}", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White)
+                              Text("اضغط للتسبيح", fontSize = 11.sp, color = theme.accent)
                           }
                       }
+                  }
+              }
+          }
+
+          @Composable
+          fun RealBlockerTab(theme: CyberTheme) {
+              val context = LocalContext.current
+              val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
+              var blockerActive by remember { mutableStateOf(prefs.getBoolean("blocker_active", true)) }
+              var strictMode by remember { mutableStateOf(prefs.getBoolean("strict_mode", true)) }
+              var blockedPkgs by remember { mutableStateOf(prefs.getStringSet("blocked_packages", emptySet()) ?: emptySet()) }
+
+              val installedApps = remember {
+                  val pm = context.packageManager
+                  pm.getInstalledApplications(PackageManager.GET_META_DATA)
+                      .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 && it.packageName != context.packageName }
+                      .map { pm.getApplicationLabel(it).toString() to it.packageName }
+                      .sortedBy { it.first }
+              }
+
+              Text("درع حجب التطبيقات الفعلي", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f)) {
+                  Text("1. تفعيل خدمة الحجب في النظام:", color = Color.White, fontWeight = FontWeight.Bold)
+                  Text("اختر «صلاتي» من خدمات إمكانية الوصول (Accessibility) ليقفل التطبيقات المشتتة عند الأذان.", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp)
+                  Spacer(modifier = Modifier.height(8.dp))
+                  Button(onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth()) {
+                      Text("فتح إعدادات إمكانية الوصول للتفعيل", color = Color.Black, fontWeight = FontWeight.Black)
+                  }
+              }
+
+              GlassCard(modifier = Modifier.fillMaxWidth()) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Text("تفعيل الحجب التلقائي عند الأذان", color = Color.White, fontWeight = FontWeight.Bold)
+                      Switch(checked = blockerActive, onCheckedChange = { blockerActive = it; prefs.edit().putBoolean("blocker_active", it).apply() })
+                  }
+                  HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = Color.White.copy(alpha = 0.1f))
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column(modifier = Modifier.weight(1f)) {
+                          Text("الوضع الصارم (Strict Mode)", color = Color.White, fontWeight = FontWeight.Bold)
+                          Text("يمنع فتح إعدادات الهاتف لإيقاف الحجب وقت الصلاة", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                      }
+                      Switch(checked = strictMode, onCheckedChange = { strictMode = it; prefs.edit().putBoolean("strict_mode", it).apply() })
+                  }
+              }
+
+              Text("2. تطبيقات هاتفك المثبتة (${blockedPkgs.size} محظور):", color = theme.accent, fontWeight = FontWeight.Bold)
+              installedApps.forEach { (appName, pkgName) ->
+                  val isBlocked = blockedPkgs.contains(pkgName)
+                  Row(
+                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (isBlocked) 0.12f else 0.04f)).border(1.dp, if (isBlocked) theme.accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp)).clickable {
+                          val next = blockedPkgs.toMutableSet(); if (isBlocked) next.remove(pkgName) else next.add(pkgName); blockedPkgs = next; prefs.edit().putStringSet("blocked_packages", next).apply()
+                      }.padding(14.dp),
+                      horizontalArrangement = Arrangement.SpaceBetween,
+                      verticalAlignment = Alignment.CenterVertically
+                  ) {
+                      Text(appName, color = Color.White, fontWeight = FontWeight.SemiBold)
+                      Switch(checked = isBlocked, onCheckedChange = { checked ->
+                          val next = blockedPkgs.toMutableSet(); if (checked) next.add(pkgName) else next.remove(pkgName); blockedPkgs = next; prefs.edit().putStringSet("blocked_packages", next).apply()
+                      })
+                  }
+              }
+          }
+
+          @Composable
+          fun RealFajrTab(theme: CyberTheme, fajr: PrayerTimeItem) {
+              val context = LocalContext.current
+              val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
+              var enabled by remember { mutableStateOf(prefs.getBoolean("fajr_enabled", true)) }
+              var challenge by remember { mutableIntStateOf(prefs.getInt("fajr_challenge", 0)) }
+
+              Text("منبه الفجر الإلزامي", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.5f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column {
+                          Text("موعد الفجر في قسنطينة", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
+                          Text(fajr.formatted(), color = theme.accentAlt, fontSize = 36.sp, fontWeight = FontWeight.Black)
+                      }
+                      Switch(checked = enabled, onCheckedChange = { enabled = it; prefs.edit().putBoolean("fajr_enabled", it).apply(); if (it) FajrAlarmScheduler.scheduleNextFajr(context) })
+                  }
+                  Spacer(modifier = Modifier.height(10.dp))
+                  Text("تحدي إيقاف المنبه:", color = Color.White, fontWeight = FontWeight.Bold)
+                  listOf("حل معادلة رياضية ذهنية", "كتابة دعاء «أصبحنا وأصبح الملك لله»", "هز الهاتف بقوة متواصلة").forEachIndexed { idx, label ->
+                      Row(
+                          modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(if (challenge == idx) theme.accent.copy(alpha = 0.2f) else Color.Transparent).clickable { challenge = idx; prefs.edit().putInt("fajr_challenge", idx).apply() }.padding(10.dp),
+                          verticalAlignment = Alignment.CenterVertically
+                      ) {
+                          Icon(if (challenge == idx) Icons.Default.RadioButtonChecked else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (challenge == idx) theme.accent else Color.White.copy(alpha = 0.5f))
+                          Spacer(modifier = Modifier.width(10.dp))
+                          Text(label, color = Color.White, fontSize = 13.sp)
+                      }
+                  }
+                  Spacer(modifier = Modifier.height(10.dp))
+                  OutlinedButton(onClick = { context.startActivity(Intent(context, FajrAlarmActivity::class.java)) }, modifier = Modifier.fillMaxWidth(), shape = CircleShape) {
+                      Text("تجربة شاشة منبه الفجر والتحدي الآن", color = theme.accentAlt, fontWeight = FontWeight.Bold)
+                  }
+              }
+          }
+
+          @Composable
+          fun QiblaTab(theme: CyberTheme) {
+              val context = LocalContext.current
+              val qiblaBearing = remember { ConstantinePrayerCalculator.getQiblaBearing() }
+              var azimuth by remember { mutableFloatStateOf(0f) }
+
+              DisposableEffect(Unit) {
+                  val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+                  @Suppress("DEPRECATION")
+                  val sensor = sm.getDefaultSensor(Sensor.TYPE_ORIENTATION)
+                  val listener = object : SensorEventListener {
+                      override fun onSensorChanged(event: SensorEvent?) { azimuth = event?.values?.get(0) ?: 0f }
+                      override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+                  }
+                  if (sensor != null) sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
+                  onDispose { sm.unregisterListener(listener) }
+              }
+
+              Text("بوصلة القبلة لقسنطينة", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
+                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                      Text("زاوية الكعبة المشرفة من قسنطينة: ${qiblaBearing.toInt()}°", color = theme.accent, fontWeight = FontWeight.Bold)
+                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(220.dp)) {
+                          Canvas(modifier = Modifier.fillMaxSize()) {
+                              drawCircle(Color.White.copy(alpha = 0.1f), style = Stroke(4.dp.toPx()))
+                              drawCircle(theme.accent.copy(alpha = 0.35f), radius = size.minDimension * 0.42f, style = Stroke(2.dp.toPx()))
+                          }
+                          Icon(Icons.Default.Navigation, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(84.dp).rotate(qiblaBearing - azimuth))
+                      }
+                      Text("حرّك الهاتف أفقياً حتى يتجه السهم الذهبي للأعلى", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
+                  }
+              }
+          }
+
+          @Composable
+          fun ThemesAnd12IconsTab(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit, activeAlias: String, onAliasChange: (String) -> Unit) {
+              Text("السمات (12) والأيقونات (12)", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+
+              Text("اختر السمة الزجاجية (12 سمة):", color = theme.accent, fontWeight = FontWeight.Bold)
+              All12Themes.forEachIndexed { idx, item ->
+                  Row(
+                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (idx == themeIdx) 0.15f else 0.05f)).border(1.dp, if (idx == themeIdx) item.accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp)).clickable { onThemeChange(idx) }.padding(13.dp),
+                      horizontalArrangement = Arrangement.SpaceBetween,
+                      verticalAlignment = Alignment.CenterVertically
+                  ) {
+                      Row(verticalAlignment = Alignment.CenterVertically) {
+                          Box(modifier = Modifier.size(32.dp).clip(CircleShape).background(Brush.linearGradient(listOf(item.accent, item.accentAlt))))
+                          Spacer(modifier = Modifier.width(12.dp))
+                          Text(item.name, color = Color.White, fontWeight = FontWeight.Bold)
+                      }
+                      if (idx == themeIdx) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = item.accent)
+                  }
+              }
+
+              Spacer(modifier = Modifier.height(6.dp))
+              Text("اختر أيقونة التطبيق (12 شكلاً مختلفاً):", color = theme.accentAlt, fontWeight = FontWeight.Bold)
+              val iconMeta = listOf(
+                  Triple("1. الهلال الزمردي", "com.salati.app.Icon01", Color(0xFF0F5132)),
+                  Triple("2. القبة الذهبية", "com.salati.app.Icon02", Color(0xFF18181B)),
+                  Triple("3. النجمة الثمانية", "com.salati.app.Icon03", Color(0xFF1D4ED8)),
+                  Triple("4. الهلال الأبيض النقي", "com.salati.app.Icon04", Color(0xFF94A3B8)),
+                  Triple("5. المسبحة البنفسجية", "com.salati.app.Icon05", Color(0xFF4C1D95)),
+                  Triple("6. بوصلة القبلة", "com.salati.app.Icon06", Color(0xFF0E7490)),
+                  Triple("7. المحراب الفجري", "com.salati.app.Icon07", Color(0xFFC2410C)),
+                  Triple("8. المصحف المفتوح", "com.salati.app.Icon08", Color(0xFF0F172A)),
+                  Triple("9. المئذنة الفضية", "com.salati.app.Icon09", Color(0xFF3F3F46)),
+                  Triple("10. درع الالتزام", "com.salati.app.Icon10", Color(0xFF059669)),
+                  Triple("11. الفانوس الياقوتي", "com.salati.app.Icon11", Color(0xFF881337)),
+                  Triple("12. الحلقة النيونية", "com.salati.app.Icon12", Color(0xFF09090B))
+              )
+              iconMeta.forEach { (title, alias, color) ->
+                  val selected = activeAlias == alias
+                  Row(
+                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (selected) 0.15f else 0.05f)).border(1.dp, if (selected) theme.accentAlt else Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp)).clickable { onAliasChange(alias) }.padding(13.dp),
+                      horizontalArrangement = Arrangement.SpaceBetween,
+                      verticalAlignment = Alignment.CenterVertically
+                  ) {
+                      Row(verticalAlignment = Alignment.CenterVertically) {
+                          Box(modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color), contentAlignment = Alignment.Center) {
+                              Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                          }
+                          Spacer(modifier = Modifier.width(12.dp))
+                          Text(title, color = Color.White, fontWeight = FontWeight.SemiBold)
+                      }
+                      if (selected) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = theme.accentAlt)
                   }
               }
           }
