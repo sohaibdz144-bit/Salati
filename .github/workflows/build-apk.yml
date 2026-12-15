@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Salati Super-App (12 Themes + 12 Unique Icons + Widget + Auto-Adhan + Adhkar + Blocker + Fajr Alarm)
+      - name: Build Salati Pro (Just Pray Inspired Home + 12 Snapchat+ Style Icons + 12 Glass Themes)
         run: |
           cp -rn .github/workflows/* . || true
           mkdir -p app/src/main/java/com/salati/app
@@ -20,100 +20,43 @@ jobs:
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
-          # 1. توليد 12 أيقونة بأشكال هندسية متنوعة وألوان عصرية
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_01.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#0F5132" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M59,28A25,25 0 1,0 59,80A19,19 0 1,1 59,28Z"/>
-              <path android:fillColor="#FBBF24" android:pathData="M67,46l2.2,4.4l4.8,0.7l-3.5,3.4l0.8,4.8l-4.3,-2.3l-4.3,2.3l0.8,-4.8l-3.5,-3.4l4.8,-0.7z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_02.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#18181B" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#FBBF24" android:pathData="M54,22C40,35 32,44 32,58h44C76,44 68,35 54,22zM28,62h52v18H28V62z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_03.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#1D4ED8" android:pathData="M0,0h108v108h-108z"/>
-              <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:fillColor="#00000000" android:pathData="M32,32h44v44H32z"/>
-              <path android:strokeColor="#93C5FD" android:strokeWidth="3.5" android:fillColor="#00000000" android:pathData="M54,23L85,54L54,85L23,54Z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_04.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#F8FAFC" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#0F5132" android:pathData="M59,28A25,25 0 1,0 59,80A19,19 0 1,1 59,28Z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_05.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#4C1D95" android:pathData="M0,0h108v108h-108z"/>
-              <path android:strokeColor="#E9D5FF" android:strokeWidth="4" android:fillColor="#00000000" android:pathData="M54,24A28,28 0 1,0 82,52A28,28 0 0,0 54,24Z"/>
-              <path android:fillColor="#F472B6" android:pathData="M54,76L60,88H48Z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_06.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#0E7490" android:pathData="M0,0h108v108h-108z"/>
-              <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:fillColor="#00000000" android:pathData="M54,20A34,34 0 1,0 88,54A34,34 0 0,0 54,20Z"/>
-              <path android:fillColor="#FBBF24" android:pathData="M54,28L62,54L54,48L46,54Z"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M54,80L62,54L54,60L46,54Z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_07.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#C2410C" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#FEF3C7" android:pathData="M34,82V48c0,-12 9,-22 20,-22s20,10 20,22v34H34z"/>
-              <path android:fillColor="#C2410C" android:pathData="M45,82V50c0,-5 4,-9 9,-9s9,4 9,9v32H45z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_08.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#0F172A" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#38BDF8" android:pathData="M26,34c10,0 22,4 28,10c6,-6 18,-10 28,-10v42c-10,0 -22,4 -28,10c-6,-6 -18,-10 -28,-10V34z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_09.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#27272A" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#E4E4E7" android:pathData="M48,22h12v60H48zM44,34h20v6H44zM42,54h24v6H42z"/>
-              <path android:fillColor="#FBBF24" android:pathData="M54,14L60,22H48Z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_10.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#059669" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#FFFFFF" android:pathData="M54,24L78,36v20c0,16 -10,28 -24,32c-14,-4 -24,-16 -24,-32V36L54,24z"/>
-              <path android:fillColor="#059669" android:pathData="M50,62l-8,-8l3,-3l5,5l13,-13l3,3z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_11.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#881337" android:pathData="M0,0h108v108h-108z"/>
-              <path android:fillColor="#FDE68A" android:pathData="M42,32h24l6,14v24l-6,12H42l-6,-12V46L42,32z"/>
-              <path android:fillColor="#881337" android:pathData="M44,46h20v22H44z"/>
-          </vector>
-          EOF
-
-          cat << 'EOF' > app/src/main/res/drawable/ic_salati_icon_12.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#09090B" android:pathData="M0,0h108v108h-108z"/>
-              <path android:strokeColor="#10B981" android:strokeWidth="4" android:fillColor="#00000000" android:pathData="M54,26A28,28 0 1,0 82,54A28,28 0 0,0 54,26Z"/>
-              <path android:fillColor="#10B981" android:pathData="M54,44A10,10 0 1,0 64,54A10,10 0 0,0 54,44Z"/>
-          </vector>
-          EOF
+          # 1. توليد 12 أيقونة فخمة بستايل Snapchat+ (تدرجات لونية + طبقات عمق + بريق)
+          python3 - << 'PYEOF'
+          icons = [
+              ("01", "#064E3B", "#10B981", "#FBBF24", "#FFFFFF"), # الزمرد الملكي
+              ("02", "#09090B", "#27272A", "#F59E0B", "#FDE68A"), # الذهب السائل Liquid Gold
+              ("03", "#1E1B4B", "#4F46E5", "#38BDF8", "#E0E7FF"), # السديم النيوني
+              ("04", "#F8FAFC", "#E2E8F0", "#0F5132", "#10B981"), # الأبيض الزجاجي Frosted
+              ("05", "#4C0519", "#BE123C", "#FDA4AF", "#FFF1F2"), # الياقوت القرمزي
+              ("06", "#083344", "#06B6D4", "#FBBF24", "#ECFEFF"), # الفيروزي المشع
+              ("07", "#431407", "#EA580C", "#FDE047", "#FFF7ED"), # الغروب الذهبي
+              ("08", "#0F172A", "#334155", "#94A3B8", "#F8FAFC"), # الكروم المعدني Chrome
+              ("09", "#2E1065", "#7E22CE", "#F472B6", "#FAF5FF"), # الأرجواني الفاخر
+              ("10", "#022C22", "#059669", "#A7F3D0", "#ECFDF5"), # النعناع المضيء
+              ("11", "#172554", "#2563EB", "#60A5FA", "#EFF6FF"), # الأزرق السماوي Pro
+              ("12", "#000000", "#18181B", "#10B981", "#34D399"), # الأسود الخفي Stealth OLED
+          ]
+          for idx, c1, c2, ring, star in icons:
+              xml = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:aapt="http://schemas.android.com/aapt"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:pathData="M0,0h108v108h-108z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient android:startX="0" android:startY="0" android:endX="108" android:endY="108" android:type="linear">
+                          <item android:offset="0.0" android:color="{c1}"/>
+                          <item android:offset="1.0" android:color="{c2}"/>
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path android:fillColor="#22FFFFFF" android:pathData="M54,18A36,36 0 1,0 90,54A36,36 0 0,0 54,18Z"/>
+              <path android:strokeColor="{ring}" android:strokeWidth="2.5" android:fillColor="#00000000" android:pathData="M54,20A34,34 0 1,0 88,54A34,34 0 0,0 54,20Z"/>
+              <path android:fillColor="{star}" android:pathData="M60,31A22,22 0 1,0 60,77A17,17 0 1,1 60,31Z"/>
+              <path android:fillColor="{ring}" android:pathData="M67,46l2.3,4.6l5.1,0.7l-3.7,3.6l0.9,5.1l-4.6,-2.4l-4.6,2.4l0.9,-5.1l-3.7,-3.6l5.1,-0.7z"/>
+          </vector>'''
+              with open(f"app/src/main/res/drawable/ic_salati_icon_{idx}.xml", "w") as f:
+                  f.write(xml)
+          PYEOF
 
           # 2. موارد الويدجت للشاشة الرئيسية
           cat << 'EOF' > app/src/main/res/drawable/widget_bg.xml
@@ -386,7 +329,7 @@ jobs:
           }
           EOF
 
-          # 5. الويدجت + إشعارات الأذان التلقائية للصلوات الخمس
+          # 5. الويدجت + إشعارات الأذان
           cat << 'EOF' > app/src/main/java/com/salati/app/WidgetAndAdhan.kt
           package com.salati.app
 
@@ -766,7 +709,7 @@ jobs:
           }
           EOF
 
-          # 8. الواجهة الرئيسية المتكاملة (6 تبويبات زجاجية: الرئيسية، الأذكار، الحجب، الفجر، القبلة، السمات)
+          # 8. الواجهة الرئيسية المتطورة المستلهمة من Just Pray + شبكة أيقونات Snapchat+
           cat << 'EOF' > app/src/main/java/com/salati/app/MainActivity.kt
           package com.salati.app
 
@@ -938,7 +881,9 @@ jobs:
               var streak by remember { mutableIntStateOf(prefs.getInt("streak_count", 1)) }
               var shields by remember { mutableIntStateOf(prefs.getInt("freeze_shields", 2)) }
               var totalPrayed by remember { mutableIntStateOf(prefs.getInt("total_prayed", 5)) }
+              var onTimeCount by remember { mutableIntStateOf(prefs.getInt("on_time_count", 4)) }
               var completedSet by remember { mutableStateOf(prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()) }
+              var lateSet by remember { mutableStateOf(prefs.getStringSet("late_$todayKey", emptySet()) ?: emptySet()) }
               var activeAlias by remember { mutableStateOf(prefs.getString("active_icon", "com.salati.app.Icon01") ?: "com.salati.app.Icon01") }
 
               val prayers = remember { ConstantinePrayerCalculator.getTodayPrayers() }
@@ -969,7 +914,7 @@ jobs:
                       bottomBar = {
                           Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp)) {
                               Row(
-                                  modifier = Modifier.fillMaxWidth().clip(CircleShape).background(Color(0xFF0D1117).copy(alpha = 0.9f)).border(1.dp, theme.accent.copy(alpha = 0.35f), CircleShape).padding(horizontal = 6.dp, vertical = 7.dp),
+                                  modifier = Modifier.fillMaxWidth().clip(CircleShape).background(Color(0xFF0D1117).copy(alpha = 0.92f)).border(1.dp, theme.accent.copy(alpha = 0.35f), CircleShape).padding(horizontal = 6.dp, vertical = 7.dp),
                                   horizontalArrangement = Arrangement.SpaceAround,
                                   verticalAlignment = Alignment.CenterVertically
                               ) {
@@ -979,7 +924,7 @@ jobs:
                                       Triple("الحجب", Icons.Default.Shield, 2),
                                       Triple("الفجر", Icons.Default.AlarmOn, 3),
                                       Triple("القبلة", Icons.Default.Explore, 4),
-                                      Triple("السمات", Icons.Default.Palette, 5)
+                                      Triple("السمات", Icons.Default.Diamond, 5)
                                   )
                                   navs.forEach { (label, icon, idx) ->
                                       val active = selectedTab == idx
@@ -1003,7 +948,7 @@ jobs:
                           verticalArrangement = Arrangement.spacedBy(16.dp)
                       ) {
                           when (selectedTab) {
-                              0 -> HomeTab(
+                              0 -> JustPrayStyleHomeTab(
                                   theme = theme,
                                   hijriDate = hijriDate,
                                   prayers = prayers,
@@ -1013,19 +958,30 @@ jobs:
                                   streak = streak,
                                   shields = shields,
                                   totalPrayed = totalPrayed,
+                                  onTimeCount = onTimeCount,
                                   completedSet = completedSet,
-                                  onTogglePrayer = { id ->
+                                  lateSet = lateSet,
+                                  onLogPrayer = { id, isOnTime ->
                                       val updated = completedSet.toMutableSet()
+                                      val updatedLate = lateSet.toMutableSet()
                                       val wasAllDone = updated.size == 5
                                       if (updated.contains(id)) {
                                           updated.remove(id)
+                                          if (updatedLate.remove(id)) Unit else onTimeCount = (onTimeCount - 1).coerceAtLeast(0)
                                           totalPrayed = (totalPrayed - 1).coerceAtLeast(0)
                                       } else {
                                           updated.add(id)
                                           totalPrayed += 1
+                                          if (isOnTime) onTimeCount += 1 else updatedLate.add(id)
                                       }
                                       completedSet = updated
-                                      prefs.edit().putStringSet("completed_$todayKey", updated).putInt("total_prayed", totalPrayed).apply()
+                                      lateSet = updatedLate
+                                      prefs.edit()
+                                          .putStringSet("completed_$todayKey", updated)
+                                          .putStringSet("late_$todayKey", updatedLate)
+                                          .putInt("total_prayed", totalPrayed)
+                                          .putInt("on_time_count", onTimeCount)
+                                          .apply()
                                       if (!wasAllDone && updated.size == 5) {
                                           streak += 1
                                           if (streak % 7 == 0) shields += 1
@@ -1038,7 +994,7 @@ jobs:
                               2 -> RealBlockerTab(theme)
                               3 -> RealFajrTab(theme, prayers.first())
                               4 -> QiblaTab(theme)
-                              5 -> ThemesAnd12IconsTab(
+                              5 -> SnapchatPlusIconsAndThemesTab(
                                   theme = theme,
                                   themeIdx = themeIdx,
                                   onThemeChange = onThemeChange,
@@ -1061,7 +1017,7 @@ jobs:
           }
 
           @Composable
-          fun HomeTab(
+          fun JustPrayStyleHomeTab(
               theme: CyberTheme,
               hijriDate: String,
               prayers: List<PrayerTimeItem>,
@@ -1071,9 +1027,37 @@ jobs:
               streak: Int,
               shields: Int,
               totalPrayed: Int,
+              onTimeCount: Int,
               completedSet: Set<String>,
-              onTogglePrayer: (String) -> Unit
+              lateSet: Set<String>,
+              onLogPrayer: (String, Boolean) -> Unit
           ) {
+              var dialogPrayer by remember { mutableStateOf<PrayerTimeItem?>(null) }
+
+              if (dialogPrayer != null) {
+                  val p = dialogPrayer!!
+                  AlertDialog(
+                      onDismissRequest = { dialogPrayer = null },
+                      containerColor = Color(0xFF0F172A),
+                      title = { Text("تسجيل صلاة ${p.arabicName}", color = Color.White, fontWeight = FontWeight.Black) },
+                      text = { Text("كيف أدّيت صلاة ${p.arabicName} اليوم؟ (يساعدك هذا في تتبع دقة التزامك في حديقة الحسنات)", color = Color.White.copy(alpha = 0.8f), fontSize = 14.sp) },
+                      confirmButton = {
+                          Button(
+                              onClick = { onLogPrayer(p.id, true); dialogPrayer = null },
+                              colors = ButtonDefaults.buttonColors(containerColor = theme.accent),
+                              shape = CircleShape
+                          ) { Text("في وقتها ✨", color = Color.Black, fontWeight = FontWeight.Black) }
+                      },
+                      dismissButton = {
+                          OutlinedButton(
+                              onClick = { onLogPrayer(p.id, false); dialogPrayer = null },
+                              shape = CircleShape
+                          ) { Text("قضاء / متأخراً", color = theme.accentAlt, fontWeight = FontWeight.Bold) }
+                      }
+                  )
+              }
+
+              // 1. الرأس العلوي + كبسولات السلسلة والدرع
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                   Column {
                       Text("صَـلَاتِـي", fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
@@ -1089,70 +1073,139 @@ jobs:
                   }
               }
 
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f), glowTint = theme.accent.copy(alpha = 0.10f)) {
-                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(200.dp)) {
-                          Canvas(modifier = Modifier.fillMaxSize().padding(10.dp)) {
-                              drawArc(Color.White.copy(alpha = 0.08f), -90f, 360f, false, style = Stroke(12.dp.toPx(), cap = StrokeCap.Round))
-                              drawArc(Brush.sweepGradient(listOf(theme.accent, theme.accentAlt, theme.accent)), -90f, 360f * ringProgress, false, style = Stroke(12.dp.toPx(), cap = StrokeCap.Round))
+              // 2. شريط أيام الأسبوع التفاعلي (Just Pray Top Week Strip)
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                  listOf("سبت", "أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة").forEachIndexed { i, dayName ->
+                      val lit = i < (streak % 7).let { if (it == 0 && streak > 0) 7 else it }
+                      Column(
+                          horizontalAlignment = Alignment.CenterHorizontally,
+                          modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(if (lit) theme.accent.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.05f)).border(1.dp, if (lit) theme.accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp)).padding(horizontal = 9.dp, vertical = 8.dp)
+                      ) {
+                          Text(dayName, fontSize = 11.sp, color = Color.White.copy(alpha = 0.85f), fontWeight = FontWeight.Bold)
+                          Spacer(modifier = Modifier.height(4.dp))
+                          Box(
+                              modifier = Modifier.size(22.dp).clip(CircleShape).background(if (lit) theme.accent else Color.White.copy(alpha = 0.1f)),
+                              contentAlignment = Alignment.Center
+                          ) {
+                              Text(if (lit) "✓" else "", fontSize = 12.sp, color = Color.Black, fontWeight = FontWeight.Black)
+                          }
+                      }
+                  }
+              }
+
+              // 3. بطاقة البطل: مفاعل الصلاة القادمة + زر التسجيل الفوري الضخم
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f), glowTint = theme.accent.copy(alpha = 0.12f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                          Text("الصلاة القادمة", fontSize = 12.sp, color = theme.accent, fontWeight = FontWeight.Bold)
+                          Text(nextPrayer.arabicName, fontSize = 32.sp, fontWeight = FontWeight.Black, color = Color.White)
+                          Text("موعد الأذان ${nextPrayer.formatted()}", fontSize = 14.sp, color = Color.White.copy(alpha = 0.8f))
+                          Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.35f)) {
+                              Text("⏳ $countdownText", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                          }
+                      }
+                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(122.dp)) {
+                          Canvas(modifier = Modifier.fillMaxSize().padding(6.dp)) {
+                              drawArc(Color.White.copy(alpha = 0.1f), -90f, 360f, false, style = Stroke(10.dp.toPx(), cap = StrokeCap.Round))
+                              drawArc(Brush.sweepGradient(listOf(theme.accent, theme.accentAlt, theme.accent)), -90f, 360f * ringProgress, false, style = Stroke(10.dp.toPx(), cap = StrokeCap.Round))
                           }
                           Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                              Text("الصلاة القادمة", fontSize = 12.sp, color = Color.White.copy(alpha = 0.65f))
-                              Text(nextPrayer.arabicName, fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
-                              Text(countdownText, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = theme.accent)
-                              Text("الأذان ${nextPrayer.formatted()}", fontSize = 12.sp, color = theme.accentAlt)
-                          }
-                      }
-                      Spacer(modifier = Modifier.height(10.dp))
-                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                          listOf("سبت", "أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة").forEachIndexed { i, dayName ->
-                              val lit = i < (streak % 7).let { if (it == 0 && streak > 0) 7 else it }
-                              Column(
-                                  horizontalAlignment = Alignment.CenterHorizontally,
-                                  modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(if (lit) theme.accent.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.05f)).border(1.dp, if (lit) theme.accent else Color.Transparent, RoundedCornerShape(12.dp)).padding(horizontal = 8.dp, vertical = 6.dp)
-                              ) {
-                                  Text(dayName, fontSize = 10.sp, color = Color.White.copy(alpha = 0.8f))
-                                  Text(if (lit) "✦" else "○", fontSize = 12.sp, color = if (lit) theme.accentAlt else Color.White.copy(alpha = 0.3f))
-                              }
+                              Text("${completedSet.size}/5", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+                              Text("اليوم", fontSize = 11.sp, color = Color.White.copy(alpha = 0.65f))
                           }
                       }
                   }
               }
 
-              val gardenStage = when {
-                  totalPrayed >= 150 -> "🌳 شجرة وارفة مثمرة ($totalPrayed صلاة)"
-                  totalPrayed >= 50 -> "🌿 شجيرة مزدهرة ($totalPrayed صلاة)"
-                  totalPrayed >= 15 -> "🌱 نبتة نامية ($totalPrayed صلاة)"
-                  else -> "🌰 بذرة الإيمان ($totalPrayed صلاة)"
-              }
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.4f)) {
+              // 4. بطاقة حديقة الحسنات البصرية الحية + إحصائيات الالتزام (Just Pray Garden & Stats)
+              val onTimePercent = if (totalPrayed > 0) ((onTimeCount * 100) / totalPrayed) else 100
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f), glowTint = theme.accentAlt.copy(alpha = 0.08f)) {
                   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                      Column {
-                          Text("حديقة الحسنات • كل 7 أيام تمنحك درع حماية", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                          Text(gardenStage, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                          Text("حديقة الحسنات الحية", color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                          val stageDesc = when {
+                              totalPrayed >= 150 -> "واحة مزهرة مكتملة ($totalPrayed صلاة)"
+                              totalPrayed >= 50 -> "شجرة وارفة تنمو ($totalPrayed صلاة)"
+                              totalPrayed >= 15 -> "شجيرة خضراء ($totalPrayed صلاة)"
+                              else -> "بذرة نور جديدة ($totalPrayed صلاة)"
+                          }
+                          Text(stageDesc, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                          Text("نسبة الصلاة في الوقت: $onTimePercent%", color = theme.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                       }
-                      Text("✨", fontSize = 26.sp)
+                      // رسم حديقة بصري تفاعلي
+                      Canvas(modifier = Modifier.size(68.dp)) {
+                          drawCircle(theme.accent.copy(alpha = 0.15f), radius = size.minDimension * 0.48f)
+                          drawCircle(theme.accent.copy(alpha = 0.45f), radius = size.minDimension * 0.30f, center = Offset(size.width * 0.5f, size.height * 0.42f))
+                          drawCircle(theme.accentAlt, radius = size.minDimension * 0.12f, center = Offset(size.width * 0.38f, size.height * 0.36f))
+                          drawCircle(theme.accentAlt, radius = size.minDimension * 0.10f, center = Offset(size.width * 0.62f, size.height * 0.46f))
+                      }
                   }
               }
 
-              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                  Text("مواقيت قسنطينة اليوم", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                  Text("${completedSet.size}/5 مكتملة", fontSize = 13.sp, color = theme.accent, fontWeight = FontWeight.Bold)
+              // 5. جدول صلوات اليوم التفاعلي (في وقتها / قضاء)
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                  Text("صلوات اليوم (اضغط للتسجيل)", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                  Text("قسنطينة", fontSize = 12.sp, color = theme.accent)
               }
 
               prayers.forEach { prayer ->
                   val isFard = prayer.id != "sunrise"
                   val isDone = completedSet.contains(prayer.id)
+                  val isLate = lateSet.contains(prayer.id)
                   val isNext = prayer.id == nextPrayer.id
+
                   Row(
-                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(if (isNext) theme.accent.copy(alpha = 0.16f) else Color.White.copy(alpha = if (isDone) 0.08f else 0.04f)).border(1.dp, if (isNext) theme.accent else if (isDone) theme.accentAlt.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.08f), RoundedCornerShape(18.dp)).clickable(enabled = isFard) { onTogglePrayer(prayer.id) }.padding(horizontal = 16.dp, vertical = 14.dp),
+                      modifier = Modifier
+                          .fillMaxWidth()
+                          .clip(RoundedCornerShape(20.dp))
+                          .background(
+                              when {
+                                  isNext -> theme.accent.copy(alpha = 0.18f)
+                                  isDone -> Color.White.copy(alpha = 0.09f)
+                                  else -> Color.White.copy(alpha = 0.04f)
+                              }
+                          )
+                          .border(
+                              1.dp,
+                              when {
+                                  isNext -> theme.accent
+                                  isDone && !isLate -> theme.accent.copy(alpha = 0.6f)
+                                  isDone && isLate -> theme.accentAlt.copy(alpha = 0.6f)
+                                  else -> Color.White.copy(alpha = 0.08f)
+                              },
+                              RoundedCornerShape(20.dp)
+                          )
+                          .clickable(enabled = isFard) {
+                              if (isDone) onLogPrayer(prayer.id, true) else dialogPrayer = prayer
+                          }
+                          .padding(horizontal = 16.dp, vertical = 14.dp),
                       horizontalArrangement = Arrangement.SpaceBetween,
                       verticalAlignment = Alignment.CenterVertically
                   ) {
                       Row(verticalAlignment = Alignment.CenterVertically) {
-                          Icon(if (!isFard) Icons.Default.WbTwilight else if (isDone) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (!isFard) theme.accentAlt else if (isDone || isNext) theme.accent else Color.White.copy(alpha = 0.4f))
+                          Icon(
+                              imageVector = when {
+                                  !isFard -> Icons.Default.WbTwilight
+                                  isDone -> Icons.Default.CheckCircle
+                                  else -> Icons.Default.RadioButtonUnchecked
+                              },
+                              contentDescription = null,
+                              tint = when {
+                                  !isFard -> theme.accentAlt
+                                  isDone && isLate -> theme.accentAlt
+                                  isDone || isNext -> theme.accent
+                                  else -> Color.White.copy(alpha = 0.4f)
+                              }
+                          )
                           Spacer(modifier = Modifier.width(12.dp))
-                          Text(prayer.arabicName, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                          Column {
+                              Text(prayer.arabicName, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                              if (isDone) {
+                                  Text(if (isLate) "تمت قضاءً" else "تمت في وقتها ✨", color = if (isLate) theme.accentAlt else theme.accent, fontSize = 11.sp)
+                              } else if (isNext) {
+                                  Text("الصلاة القادمة", color = theme.accent, fontSize = 11.sp)
+                              }
+                          }
                       }
                       Text(prayer.formatted(), color = if (isNext) theme.accent else Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
                   }
@@ -1333,10 +1386,61 @@ jobs:
           }
 
           @Composable
-          fun ThemesAnd12IconsTab(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit, activeAlias: String, onAliasChange: (String) -> Unit) {
-              Text("السمات (12) والأيقونات (12)", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+          fun SnapchatPlusIconsAndThemesTab(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit, activeAlias: String, onAliasChange: (String) -> Unit) {
+              Text("أيقونات Snapchat+ (12) والسمات", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
 
-              Text("اختر السمة الزجاجية (12 سمة):", color = theme.accent, fontWeight = FontWeight.Bold)
+              // شبكة أيقونات بستايل Snapchat+ (3 أعمدة × 4 صفوف بمعاينة حقيقية)
+              Text("1. اختر أيقونة التطبيق على شاشة هاتفك:", color = theme.accentAlt, fontWeight = FontWeight.Bold)
+              data class SnapIconMeta(val title: String, val alias: String, val c1: Color, val c2: Color, val ring: Color)
+              val snapIcons = listOf(
+                  SnapIconMeta("الزمرد الملكي", "com.salati.app.Icon01", Color(0xFF064E3B), Color(0xFF10B981), Color(0xFFFBBF24)),
+                  SnapIconMeta("الذهب السائل", "com.salati.app.Icon02", Color(0xFF09090B), Color(0xFF27272A), Color(0xFFF59E0B)),
+                  SnapIconMeta("السديم النيوني", "com.salati.app.Icon03", Color(0xFF1E1B4B), Color(0xFF4F46E5), Color(0xFF38BDF8)),
+                  SnapIconMeta("الأبيض الزجاجي", "com.salati.app.Icon04", Color(0xFFF8FAFC), Color(0xFFE2E8F0), Color(0xFF0F5132)),
+                  SnapIconMeta("الياقوت القرمزي", "com.salati.app.Icon05", Color(0xFF4C0519), Color(0xFFBE123C), Color(0xFFFDA4AF)),
+                  SnapIconMeta("الفيروزي المشع", "com.salati.app.Icon06", Color(0xFF083344), Color(0xFF06B6D4), Color(0xFFFBBF24)),
+                  SnapIconMeta("الغروب الذهبي", "com.salati.app.Icon07", Color(0xFF431407), Color(0xFFEA580C), Color(0xFFFDE047)),
+                  SnapIconMeta("الكروم المعدني", "com.salati.app.Icon08", Color(0xFF0F172A), Color(0xFF334155), Color(0xFF94A3B8)),
+                  SnapIconMeta("الأرجواني الفاخر", "com.salati.app.Icon09", Color(0xFF2E1065), Color(0xFF7E22CE), Color(0xFFF472B6)),
+                  SnapIconMeta("النعناع المضيء", "com.salati.app.Icon10", Color(0xFF022C22), Color(0xFF059669), Color(0xFFA7F3D0)),
+                  SnapIconMeta("الأزرق السماوي", "com.salati.app.Icon11", Color(0xFF172554), Color(0xFF2563EB), Color(0xFF60A5FA)),
+                  SnapIconMeta("الأسود الخفي", "com.salati.app.Icon12", Color(0xFF000000), Color(0xFF18181B), Color(0xFF10B981))
+              )
+
+              snapIcons.chunked(3).forEach { rowItems ->
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                      rowItems.forEach { item ->
+                          val selected = activeAlias == item.alias
+                          Column(
+                              modifier = Modifier
+                                  .weight(1f)
+                                  .clip(RoundedCornerShape(20.dp))
+                                  .background(Color.White.copy(alpha = if (selected) 0.16f else 0.05f))
+                                  .border(1.5.dp, if (selected) theme.accentAlt else Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
+                                  .clickable { onAliasChange(item.alias) }
+                                  .padding(12.dp),
+                              horizontalAlignment = Alignment.CenterHorizontally,
+                              verticalArrangement = Arrangement.spacedBy(8.dp)
+                          ) {
+                              // معاينة شكل أيقونة الآيفون / سناب بلس الحقيقية
+                              Box(
+                                  modifier = Modifier
+                                      .size(56.dp)
+                                      .clip(RoundedCornerShape(16.dp))
+                                      .background(Brush.linearGradient(listOf(item.c1, item.c2)))
+                                      .border(1.5.dp, item.ring, RoundedCornerShape(16.dp)),
+                                  contentAlignment = Alignment.Center
+                              ) {
+                                  Icon(Icons.Default.NightsStay, contentDescription = null, tint = item.ring, modifier = Modifier.size(28.dp))
+                              }
+                              Text(item.title, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1)
+                          }
+                      }
+                  }
+              }
+
+              Spacer(modifier = Modifier.height(6.dp))
+              Text("2. السمات الزجاجية الداخلية (12 سمة):", color = theme.accent, fontWeight = FontWeight.Bold)
               All12Themes.forEachIndexed { idx, item ->
                   Row(
                       modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (idx == themeIdx) 0.15f else 0.05f)).border(1.dp, if (idx == themeIdx) item.accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp)).clickable { onThemeChange(idx) }.padding(13.dp),
@@ -1349,40 +1453,6 @@ jobs:
                           Text(item.name, color = Color.White, fontWeight = FontWeight.Bold)
                       }
                       if (idx == themeIdx) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = item.accent)
-                  }
-              }
-
-              Spacer(modifier = Modifier.height(6.dp))
-              Text("اختر أيقونة التطبيق (12 شكلاً مختلفاً):", color = theme.accentAlt, fontWeight = FontWeight.Bold)
-              val iconMeta = listOf(
-                  Triple("1. الهلال الزمردي", "com.salati.app.Icon01", Color(0xFF0F5132)),
-                  Triple("2. القبة الذهبية", "com.salati.app.Icon02", Color(0xFF18181B)),
-                  Triple("3. النجمة الثمانية", "com.salati.app.Icon03", Color(0xFF1D4ED8)),
-                  Triple("4. الهلال الأبيض النقي", "com.salati.app.Icon04", Color(0xFF94A3B8)),
-                  Triple("5. المسبحة البنفسجية", "com.salati.app.Icon05", Color(0xFF4C1D95)),
-                  Triple("6. بوصلة القبلة", "com.salati.app.Icon06", Color(0xFF0E7490)),
-                  Triple("7. المحراب الفجري", "com.salati.app.Icon07", Color(0xFFC2410C)),
-                  Triple("8. المصحف المفتوح", "com.salati.app.Icon08", Color(0xFF0F172A)),
-                  Triple("9. المئذنة الفضية", "com.salati.app.Icon09", Color(0xFF3F3F46)),
-                  Triple("10. درع الالتزام", "com.salati.app.Icon10", Color(0xFF059669)),
-                  Triple("11. الفانوس الياقوتي", "com.salati.app.Icon11", Color(0xFF881337)),
-                  Triple("12. الحلقة النيونية", "com.salati.app.Icon12", Color(0xFF09090B))
-              )
-              iconMeta.forEach { (title, alias, color) ->
-                  val selected = activeAlias == alias
-                  Row(
-                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (selected) 0.15f else 0.05f)).border(1.dp, if (selected) theme.accentAlt else Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp)).clickable { onAliasChange(alias) }.padding(13.dp),
-                      horizontalArrangement = Arrangement.SpaceBetween,
-                      verticalAlignment = Alignment.CenterVertically
-                  ) {
-                      Row(verticalAlignment = Alignment.CenterVertically) {
-                          Box(modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color), contentAlignment = Alignment.Center) {
-                              Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-                          }
-                          Spacer(modifier = Modifier.width(12.dp))
-                          Text(title, color = Color.White, fontWeight = FontWeight.SemiBold)
-                      }
-                      if (selected) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = theme.accentAlt)
                   }
               }
           }
