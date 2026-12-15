@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Salati Pro (Just Pray Inspired Home + 12 Snapchat+ Style Icons + 12 Glass Themes)
+      - name: Build Salati Cosmic Super-App
         run: |
           cp -rn .github/workflows/* . || true
           mkdir -p app/src/main/java/com/salati/app
@@ -20,21 +20,21 @@ jobs:
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
-          # 1. توليد 12 أيقونة فخمة بستايل Snapchat+ (تدرجات لونية + طبقات عمق + بريق)
+          # 1. توليد 12 أيقونة فخمة بستايل Snapchat+ (تدرجات لونية + هالة + هلال ونجمة)
           python3 - << 'PYEOF'
           icons = [
-              ("01", "#064E3B", "#10B981", "#FBBF24", "#FFFFFF"), # الزمرد الملكي
-              ("02", "#09090B", "#27272A", "#F59E0B", "#FDE68A"), # الذهب السائل Liquid Gold
-              ("03", "#1E1B4B", "#4F46E5", "#38BDF8", "#E0E7FF"), # السديم النيوني
-              ("04", "#F8FAFC", "#E2E8F0", "#0F5132", "#10B981"), # الأبيض الزجاجي Frosted
-              ("05", "#4C0519", "#BE123C", "#FDA4AF", "#FFF1F2"), # الياقوت القرمزي
-              ("06", "#083344", "#06B6D4", "#FBBF24", "#ECFEFF"), # الفيروزي المشع
-              ("07", "#431407", "#EA580C", "#FDE047", "#FFF7ED"), # الغروب الذهبي
-              ("08", "#0F172A", "#334155", "#94A3B8", "#F8FAFC"), # الكروم المعدني Chrome
-              ("09", "#2E1065", "#7E22CE", "#F472B6", "#FAF5FF"), # الأرجواني الفاخر
-              ("10", "#022C22", "#059669", "#A7F3D0", "#ECFDF5"), # النعناع المضيء
-              ("11", "#172554", "#2563EB", "#60A5FA", "#EFF6FF"), # الأزرق السماوي Pro
-              ("12", "#000000", "#18181B", "#10B981", "#34D399"), # الأسود الخفي Stealth OLED
+              ("01", "#064E3B", "#10B981", "#FBBF24", "#FFFFFF"),
+              ("02", "#09090B", "#27272A", "#F59E0B", "#FDE68A"),
+              ("03", "#1E1B4B", "#4F46E5", "#38BDF8", "#E0E7FF"),
+              ("04", "#F8FAFC", "#E2E8F0", "#0F5132", "#10B981"),
+              ("05", "#4C0519", "#BE123C", "#FDA4AF", "#FFF1F2"),
+              ("06", "#083344", "#06B6D4", "#FBBF24", "#ECFEFF"),
+              ("07", "#431407", "#EA580C", "#FDE047", "#FFF7ED"),
+              ("08", "#0F172A", "#334155", "#94A3B8", "#F8FAFC"),
+              ("09", "#2E1065", "#7E22CE", "#F472B6", "#FAF5FF"),
+              ("10", "#022C22", "#059669", "#A7F3D0", "#ECFDF5"),
+              ("11", "#172554", "#2563EB", "#60A5FA", "#EFF6FF"),
+              ("12", "#000000", "#18181B", "#10B981", "#34D399"),
           ]
           for idx, c1, c2, ring, star in icons:
               xml = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -709,7 +709,7 @@ jobs:
           }
           EOF
 
-          # 8. الواجهة الرئيسية المتطورة المستلهمة من Just Pray + شبكة أيقونات Snapchat+
+          # 8. الواجهة الرئيسية الخارقة: محراب السماء الحية + بناء المسجد + متجر الألقاب والدروع + أصوات الخشوع + 12 سمة و12 أيقونة
           cat << 'EOF' > app/src/main/java/com/salati/app/MainActivity.kt
           package com.salati.app
 
@@ -723,6 +723,9 @@ jobs:
           import android.hardware.SensorEvent
           import android.hardware.SensorEventListener
           import android.hardware.SensorManager
+          import android.media.AudioFormat
+          import android.media.AudioManager
+          import android.media.AudioTrack
           import android.os.Build
           import android.os.Bundle
           import android.os.VibrationEffect
@@ -749,9 +752,12 @@ jobs:
           import androidx.compose.ui.Modifier
           import androidx.compose.ui.draw.clip
           import androidx.compose.ui.draw.rotate
+          import androidx.compose.ui.geometry.CornerRadius
           import androidx.compose.ui.geometry.Offset
+          import androidx.compose.ui.geometry.Size
           import androidx.compose.ui.graphics.Brush
           import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.graphics.Path
           import androidx.compose.ui.graphics.StrokeCap
           import androidx.compose.ui.graphics.drawscope.Stroke
           import androidx.compose.ui.platform.LocalContext
@@ -761,9 +767,13 @@ jobs:
           import androidx.compose.ui.unit.LayoutDirection
           import androidx.compose.ui.unit.dp
           import androidx.compose.ui.unit.sp
+          import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.delay
+          import kotlinx.coroutines.isActive
+          import kotlinx.coroutines.withContext
           import java.text.SimpleDateFormat
           import java.util.*
+          import kotlin.random.Random
 
           data class CyberTheme(
               val name: String,
@@ -806,14 +816,14 @@ jobs:
                           MaterialTheme(colorScheme = darkColorScheme(primary = theme.accent, background = theme.bgTop)) {
                               if (!onboarded) {
                                   OnboardingWizard(theme = theme, onFinish = { goal ->
-                                      prefs.edit().putBoolean("onboarded", true).putString("user_goal", goal).putInt("freeze_shields", 2).apply()
+                                      prefs.edit().putBoolean("onboarded", true).putString("user_goal", goal).putInt("freeze_shields", 2).putInt("noor_points", 120).apply()
                                       FajrAlarmScheduler.scheduleNextFajr(this)
                                       AdhanScheduler.scheduleDailyAdhans(this)
                                       SalatiWidgetProvider.updateAllWidgets(this)
                                       onboarded = true
                                   })
                               } else {
-                                  SalatiSuperApp(
+                                  SalatiCosmicApp(
                                       theme = theme,
                                       themeIdx = themeIdx,
                                       onThemeChange = { idx ->
@@ -834,7 +844,7 @@ jobs:
               val goals = listOf(
                   "الاستيقاظ لصلاة الفجر يومياً",
                   "قطع إدمان الهاتف وقت الصلاة",
-                  "بناء سلسلة التزام 30 يوماً متواصلة",
+                  "بناء مسجدي الخاص عبر الالتزام 30 يوماً",
                   "أداء كل الصلوات الخمس في وقتها"
               )
               Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom))).padding(24.dp), contentAlignment = Alignment.Center) {
@@ -844,7 +854,7 @@ jobs:
                       verticalArrangement = Arrangement.spacedBy(16.dp)
                   ) {
                       Text("مرحباً بك في صَـلَاتِـي", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White)
-                      Text("تطبيقك المتكامل للالتزام بالصلاة في قسنطينة.\nحدّد هدفك الأساسي للبدء:", color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center, fontSize = 14.sp)
+                      Text("تجربة روحانية ومستقبلية متكاملة في قسنطينة.\nما هو هدفك الأول؟", color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center, fontSize = 14.sp)
                       goals.forEach { goal ->
                           val active = selectedGoal == goal
                           Row(
@@ -857,7 +867,7 @@ jobs:
                           }
                       }
                       Button(onClick = { onFinish(selectedGoal) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                          Text("انطلق الآن (مع درعين مجانيين للـ Streak)", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                          Text("ابدأ الآن (+120 نقطة نور هدية ✨)", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 14.sp)
                       }
                   }
               }
@@ -872,7 +882,7 @@ jobs:
           }
 
           @Composable
-          fun SalatiSuperApp(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit) {
+          fun SalatiCosmicApp(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit) {
               val context = LocalContext.current
               val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
               var selectedTab by remember { mutableIntStateOf(0) }
@@ -880,6 +890,8 @@ jobs:
               val todayKey = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
               var streak by remember { mutableIntStateOf(prefs.getInt("streak_count", 1)) }
               var shields by remember { mutableIntStateOf(prefs.getInt("freeze_shields", 2)) }
+              var noorPoints by remember { mutableIntStateOf(prefs.getInt("noor_points", 120)) }
+              var activeRank by remember { mutableStateOf(prefs.getString("active_rank", "سالك طريق النور") ?: "سالك طريق النور") }
               var totalPrayed by remember { mutableIntStateOf(prefs.getInt("total_prayed", 5)) }
               var onTimeCount by remember { mutableIntStateOf(prefs.getInt("on_time_count", 4)) }
               var completedSet by remember { mutableStateOf(prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()) }
@@ -912,18 +924,18 @@ jobs:
                   Scaffold(
                       containerColor = Color.Transparent,
                       bottomBar = {
-                          Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp)) {
+                          Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp)) {
                               Row(
-                                  modifier = Modifier.fillMaxWidth().clip(CircleShape).background(Color(0xFF0D1117).copy(alpha = 0.92f)).border(1.dp, theme.accent.copy(alpha = 0.35f), CircleShape).padding(horizontal = 6.dp, vertical = 7.dp),
+                                  modifier = Modifier.fillMaxWidth().clip(CircleShape).background(Color(0xFF0D1117).copy(alpha = 0.94f)).border(1.dp, theme.accent.copy(alpha = 0.35f), CircleShape).padding(horizontal = 4.dp, vertical = 6.dp),
                                   horizontalArrangement = Arrangement.SpaceAround,
                                   verticalAlignment = Alignment.CenterVertically
                               ) {
                                   val navs = listOf(
                                       Triple("الرئيسية", Icons.Default.AutoAwesome, 0),
-                                      Triple("الأذكار", Icons.Default.MenuBook, 1),
+                                      Triple("الخشوع", Icons.Default.SelfImprovement, 1),
                                       Triple("الحجب", Icons.Default.Shield, 2),
                                       Triple("الفجر", Icons.Default.AlarmOn, 3),
-                                      Triple("القبلة", Icons.Default.Explore, 4),
+                                      Triple("المتجر", Icons.Default.EmojiEvents, 4),
                                       Triple("السمات", Icons.Default.Diamond, 5)
                                   )
                                   navs.forEach { (label, icon, idx) ->
@@ -948,31 +960,44 @@ jobs:
                           verticalArrangement = Arrangement.spacedBy(16.dp)
                       ) {
                           when (selectedTab) {
-                              0 -> JustPrayStyleHomeTab(
+                              0 -> CosmicSanctuaryHomeTab(
                                   theme = theme,
                                   hijriDate = hijriDate,
+                                  activeRank = activeRank,
                                   prayers = prayers,
                                   nextPrayer = nextPrayer,
                                   countdownText = countdownText,
                                   ringProgress = ringProgress,
                                   streak = streak,
                                   shields = shields,
+                                  noorPoints = noorPoints,
                                   totalPrayed = totalPrayed,
                                   onTimeCount = onTimeCount,
                                   completedSet = completedSet,
                                   lateSet = lateSet,
+                                  onGoodDeedDone = {
+                                      noorPoints += 30
+                                      prefs.edit().putInt("noor_points", noorPoints).apply()
+                                  },
                                   onLogPrayer = { id, isOnTime ->
                                       val updated = completedSet.toMutableSet()
                                       val updatedLate = lateSet.toMutableSet()
                                       val wasAllDone = updated.size == 5
                                       if (updated.contains(id)) {
                                           updated.remove(id)
-                                          if (updatedLate.remove(id)) Unit else onTimeCount = (onTimeCount - 1).coerceAtLeast(0)
+                                          if (!updatedLate.remove(id)) onTimeCount = (onTimeCount - 1).coerceAtLeast(0)
                                           totalPrayed = (totalPrayed - 1).coerceAtLeast(0)
+                                          noorPoints = (noorPoints - 20).coerceAtLeast(0)
                                       } else {
                                           updated.add(id)
                                           totalPrayed += 1
-                                          if (isOnTime) onTimeCount += 1 else updatedLate.add(id)
+                                          if (isOnTime) {
+                                              onTimeCount += 1
+                                              noorPoints += 50
+                                          } else {
+                                              updatedLate.add(id)
+                                              noorPoints += 20
+                                          }
                                       }
                                       completedSet = updated
                                       lateSet = updatedLate
@@ -981,19 +1006,40 @@ jobs:
                                           .putStringSet("late_$todayKey", updatedLate)
                                           .putInt("total_prayed", totalPrayed)
                                           .putInt("on_time_count", onTimeCount)
+                                          .putInt("noor_points", noorPoints)
                                           .apply()
                                       if (!wasAllDone && updated.size == 5) {
                                           streak += 1
+                                          noorPoints += 100
                                           if (streak % 7 == 0) shields += 1
-                                          prefs.edit().putInt("streak_count", streak).putInt("freeze_shields", shields).apply()
+                                          prefs.edit().putInt("streak_count", streak).putInt("noor_points", noorPoints).putInt("freeze_shields", shields).apply()
                                       }
                                       SalatiWidgetProvider.updateAllWidgets(context)
                                   }
                               )
-                              1 -> AdhkarAndTasbihTab(theme)
+                              1 -> KhushuAndAdhkarTab(theme)
                               2 -> RealBlockerTab(theme)
                               3 -> RealFajrTab(theme, prayers.first())
-                              4 -> QiblaTab(theme)
+                              4 -> NoorStoreAndQiblaTab(
+                                  theme = theme,
+                                  noorPoints = noorPoints,
+                                  shields = shields,
+                                  activeRank = activeRank,
+                                  onBuyShield = {
+                                      if (noorPoints >= 150) {
+                                          noorPoints -= 150
+                                          shields += 1
+                                          prefs.edit().putInt("noor_points", noorPoints).putInt("freeze_shields", shields).apply()
+                                      }
+                                  },
+                                  onEquipRank = { rankTitle, cost ->
+                                      if (noorPoints >= cost) {
+                                          noorPoints -= cost
+                                          activeRank = rankTitle
+                                          prefs.edit().putInt("noor_points", noorPoints).putString("active_rank", rankTitle).apply()
+                                      }
+                                  }
+                              )
                               5 -> SnapchatPlusIconsAndThemesTab(
                                   theme = theme,
                                   themeIdx = themeIdx,
@@ -1017,135 +1063,174 @@ jobs:
           }
 
           @Composable
-          fun JustPrayStyleHomeTab(
+          fun CosmicSanctuaryHomeTab(
               theme: CyberTheme,
               hijriDate: String,
+              activeRank: String,
               prayers: List<PrayerTimeItem>,
               nextPrayer: PrayerTimeItem,
               countdownText: String,
               ringProgress: Float,
               streak: Int,
               shields: Int,
+              noorPoints: Int,
               totalPrayed: Int,
               onTimeCount: Int,
               completedSet: Set<String>,
               lateSet: Set<String>,
+              onGoodDeedDone: () -> Unit,
               onLogPrayer: (String, Boolean) -> Unit
           ) {
               var dialogPrayer by remember { mutableStateOf<PrayerTimeItem?>(null) }
+              var deedClaimed by remember { mutableStateOf(false) }
 
               if (dialogPrayer != null) {
                   val p = dialogPrayer!!
                   AlertDialog(
                       onDismissRequest = { dialogPrayer = null },
                       containerColor = Color(0xFF0F172A),
-                      title = { Text("تسجيل صلاة ${p.arabicName}", color = Color.White, fontWeight = FontWeight.Black) },
-                      text = { Text("كيف أدّيت صلاة ${p.arabicName} اليوم؟ (يساعدك هذا في تتبع دقة التزامك في حديقة الحسنات)", color = Color.White.copy(alpha = 0.8f), fontSize = 14.sp) },
+                      title = { Text("تأكيد صلاة ${p.arabicName}", color = Color.White, fontWeight = FontWeight.Black) },
+                      text = { Text("صلاة ${p.arabicName} في وقتها تمنحك +50 نقطة نور وتبني مسجدك الخاص!", color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp) },
                       confirmButton = {
-                          Button(
-                              onClick = { onLogPrayer(p.id, true); dialogPrayer = null },
-                              colors = ButtonDefaults.buttonColors(containerColor = theme.accent),
-                              shape = CircleShape
-                          ) { Text("في وقتها ✨", color = Color.Black, fontWeight = FontWeight.Black) }
+                          Button(onClick = { onLogPrayer(p.id, true); dialogPrayer = null }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape) {
+                              Text("في وقتها (+50 ✨)", color = Color.Black, fontWeight = FontWeight.Black)
+                          }
                       },
                       dismissButton = {
-                          OutlinedButton(
-                              onClick = { onLogPrayer(p.id, false); dialogPrayer = null },
-                              shape = CircleShape
-                          ) { Text("قضاء / متأخراً", color = theme.accentAlt, fontWeight = FontWeight.Bold) }
+                          OutlinedButton(onClick = { onLogPrayer(p.id, false); dialogPrayer = null }, shape = CircleShape) {
+                              Text("قضاء (+20)", color = theme.accentAlt, fontWeight = FontWeight.Bold)
+                          }
                       }
                   )
               }
 
-              // 1. الرأس العلوي + كبسولات السلسلة والدرع
+              // 1. الرأس العلوي + اللقب + نقاط النور والـ Streak
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                   Column {
                       Text("صَـلَاتِـي", fontSize = 28.sp, fontWeight = FontWeight.Black, color = Color.White)
-                      Text("قسنطينة • $hijriDate", fontSize = 12.sp, color = theme.accent)
+                      Text("🏅 $activeRank • $hijriDate", fontSize = 11.sp, color = theme.accent, fontWeight = FontWeight.Bold)
                   }
-                  Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                      Box(modifier = Modifier.clip(CircleShape).background(Color(0xFF38BDF8).copy(alpha = 0.16f)).border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.5f), CircleShape).padding(horizontal = 10.dp, vertical = 7.dp)) {
-                          Text("🛡️ $shields", color = Color(0xFF7DD3FC), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                  Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                      Box(modifier = Modifier.clip(CircleShape).background(theme.accent.copy(alpha = 0.16f)).border(1.dp, theme.accent.copy(alpha = 0.5f), CircleShape).padding(horizontal = 10.dp, vertical = 6.dp)) {
+                          Text("✨ $noorPoints", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                       }
-                      Box(modifier = Modifier.clip(CircleShape).background(theme.accentAlt.copy(alpha = 0.16f)).border(1.dp, theme.accentAlt.copy(alpha = 0.5f), CircleShape).padding(horizontal = 12.dp, vertical = 7.dp)) {
-                          Text("🔥 $streak", color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                      Box(modifier = Modifier.clip(CircleShape).background(theme.accentAlt.copy(alpha = 0.16f)).border(1.dp, theme.accentAlt.copy(alpha = 0.5f), CircleShape).padding(horizontal = 10.dp, vertical = 6.dp)) {
+                          Text("🔥 $streak", color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
                       }
                   }
               }
 
-              // 2. شريط أيام الأسبوع التفاعلي (Just Pray Top Week Strip)
-              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                  listOf("سبت", "أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة").forEachIndexed { i, dayName ->
-                      val lit = i < (streak % 7).let { if (it == 0 && streak > 0) 7 else it }
-                      Column(
-                          horizontalAlignment = Alignment.CenterHorizontally,
-                          modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(if (lit) theme.accent.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.05f)).border(1.dp, if (lit) theme.accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp)).padding(horizontal = 9.dp, vertical = 8.dp)
+              // 2. مشهد المحراب الحي + بناء المسجد التفاعلي (Dynamic Live Sanctuary & Mosque Art)
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.55f), glowTint = theme.accent.copy(alpha = 0.12f)) {
+                  Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                      Box(
+                          modifier = Modifier.fillMaxWidth().height(155.dp).clip(RoundedCornerShape(20.dp)).background(Brush.verticalGradient(listOf(theme.bgTop, theme.accent.copy(alpha = 0.25f)))),
+                          contentAlignment = Alignment.Center
                       ) {
-                          Text(dayName, fontSize = 11.sp, color = Color.White.copy(alpha = 0.85f), fontWeight = FontWeight.Bold)
-                          Spacer(modifier = Modifier.height(4.dp))
-                          Box(
-                              modifier = Modifier.size(22.dp).clip(CircleShape).background(if (lit) theme.accent else Color.White.copy(alpha = 0.1f)),
-                              contentAlignment = Alignment.Center
+                          // رسم مشهد ليلي/نهاري حي مع مسجد يتطور بصلواتك
+                          Canvas(modifier = Modifier.fillMaxSize()) {
+                              // نجوم متلألئة في السماء
+                              val starPositions = listOf(Offset(0.15f, 0.2f), Offset(0.3f, 0.12f), Offset(0.75f, 0.18f), Offset(0.88f, 0.28f), Offset(0.5f, 0.1f))
+                              starPositions.forEach { pos ->
+                                  drawCircle(Color.White.copy(alpha = 0.65f), radius = 2.5.dp.toPx(), center = Offset(size.width * pos.x, size.height * pos.y))
+                              }
+                              // هلال مضيء في الأعلى
+                              drawCircle(theme.accentAlt, radius = 16.dp.toPx(), center = Offset(size.width * 0.2f, size.height * 0.25f))
+                              drawCircle(theme.bgTop, radius = 13.dp.toPx(), center = Offset(size.width * 0.22f, size.height * 0.23f))
+
+                              // أرضية أفقية متوهجة
+                              drawRect(
+                                  brush = Brush.horizontalGradient(listOf(Color.Transparent, theme.accent.copy(alpha = 0.4f), Color.Transparent)),
+                                  topLeft = Offset(0f, size.height * 0.82f),
+                                  size = Size(size.width, size.height * 0.18f)
+                              )
+
+                              // بناء المسجد التدريجي حسب إجمالي الصلوات
+                              val cx = size.width * 0.5f
+                              val groundY = size.height * 0.82f
+
+                              // 1. القاعدة والجدران (تظهر دائماً)
+                              drawRoundRect(
+                                  color = Color.White.copy(alpha = 0.18f),
+                                  topLeft = Offset(cx - 55.dp.toPx(), groundY - 38.dp.toPx()),
+                                  size = Size(110.dp.toPx(), 38.dp.toPx()),
+                                  cornerRadius = CornerRadius(8.dp.toPx())
+                              )
+                              // 2. القبة الذهبية (تكتمل عند 10 صلوات)
+                              if (totalPrayed >= 5) {
+                                  drawArc(
+                                      brush = Brush.verticalGradient(listOf(theme.accentAlt, theme.accent)),
+                                      startAngle = 180f,
+                                      sweepAngle = 180f,
+                                      useCenter = true,
+                                      topLeft = Offset(cx - 34.dp.toPx(), groundY - 72.dp.toPx()),
+                                      size = Size(68.dp.toPx(), 68.dp.toPx())
+                                  )
+                              }
+                              // 3. المئذنة المضيئة (تظهر عند 20 صلاة)
+                              if (totalPrayed >= 15) {
+                                  drawRect(color = theme.accent.copy(alpha = 0.7f), topLeft = Offset(cx + 62.dp.toPx(), groundY - 78.dp.toPx()), size = Size(12.dp.toPx(), 78.dp.toPx()))
+                                  drawCircle(theme.accentAlt, radius = 6.dp.toPx(), center = Offset(cx + 68.dp.toPx(), groundY - 82.dp.toPx()))
+                              }
+                              // 4. المئذنة الثانية (تظهر عند 50 صلاة)
+                              if (totalPrayed >= 40) {
+                                  drawRect(color = theme.accent.copy(alpha = 0.7f), topLeft = Offset(cx - 74.dp.toPx(), groundY - 78.dp.toPx()), size = Size(12.dp.toPx(), 78.dp.toPx()))
+                                  drawCircle(theme.accentAlt, radius = 6.dp.toPx(), center = Offset(cx - 68.dp.toPx(), groundY - 82.dp.toPx()))
+                              }
+                          }
+                          Column(
+                              modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp),
+                              horizontalAlignment = Alignment.CenterHorizontally
                           ) {
-                              Text(if (lit) "✓" else "", fontSize = 12.sp, color = Color.Black, fontWeight = FontWeight.Black)
+                              Text("مسجدك النوراني • $totalPrayed صلاة مسجلة", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                          }
+                      }
+
+                      // شريط العد التنازلي للصلاة القادمة
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                          Column {
+                              Text("الصلاة القادمة في قسنطينة", fontSize = 11.sp, color = theme.accent)
+                              Text("${nextPrayer.arabicName} • ${nextPrayer.formatted()}", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+                          }
+                          Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.4f)) {
+                              Text("⏳ $countdownText", modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp), color = theme.accentAlt, fontWeight = FontWeight.Black, fontSize = 16.sp)
                           }
                       }
                   }
               }
 
-              // 3. بطاقة البطل: مفاعل الصلاة القادمة + زر التسجيل الفوري الضخم
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f), glowTint = theme.accent.copy(alpha = 0.12f)) {
-                  Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                          Text("الصلاة القادمة", fontSize = 12.sp, color = theme.accent, fontWeight = FontWeight.Bold)
-                          Text(nextPrayer.arabicName, fontSize = 32.sp, fontWeight = FontWeight.Black, color = Color.White)
-                          Text("موعد الأذان ${nextPrayer.formatted()}", fontSize = 14.sp, color = Color.White.copy(alpha = 0.8f))
-                          Surface(shape = CircleShape, color = Color.Black.copy(alpha = 0.35f)) {
-                              Text("⏳ $countdownText", modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                          }
-                      }
-                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(122.dp)) {
-                          Canvas(modifier = Modifier.fillMaxSize().padding(6.dp)) {
-                              drawArc(Color.White.copy(alpha = 0.1f), -90f, 360f, false, style = Stroke(10.dp.toPx(), cap = StrokeCap.Round))
-                              drawArc(Brush.sweepGradient(listOf(theme.accent, theme.accentAlt, theme.accent)), -90f, 360f * ringProgress, false, style = Stroke(10.dp.toPx(), cap = StrokeCap.Round))
-                          }
-                          Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                              Text("${completedSet.size}/5", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
-                              Text("اليوم", fontSize = 11.sp, color = Color.White.copy(alpha = 0.65f))
-                          }
-                      }
-                  }
-              }
-
-              // 4. بطاقة حديقة الحسنات البصرية الحية + إحصائيات الالتزام (Just Pray Garden & Stats)
-              val onTimePercent = if (totalPrayed > 0) ((onTimeCount * 100) / totalPrayed) else 100
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f), glowTint = theme.accentAlt.copy(alpha = 0.08f)) {
+              // 3. بطاقة العمل الصالح اليومي العشوائي (Daily Good Deed Card)
+              val deeds = listOf(
+                  "ابتسم في وجه والديك وأدخل السرور عليهما",
+                  "استغفر الله 100 مرة قبل غروب الشمس",
+                  "اقرأ سورة الملك قبل النوم لتنجيك من عذاب القبر",
+                  "تصدق ولو بالقليل أو أطعم طائراً اليوم",
+                  "صلِّ على النبي ﷺ 50 مرة بنية تفريج الهموم"
+              )
+              val todayDeed = remember { deeds[Calendar.getInstance().get(Calendar.DAY_OF_YEAR) % deeds.size] }
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f)) {
                   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                          Text("حديقة الحسنات الحية", color = theme.accentAlt, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-                          val stageDesc = when {
-                              totalPrayed >= 150 -> "واحة مزهرة مكتملة ($totalPrayed صلاة)"
-                              totalPrayed >= 50 -> "شجرة وارفة تنمو ($totalPrayed صلاة)"
-                              totalPrayed >= 15 -> "شجيرة خضراء ($totalPrayed صلاة)"
-                              else -> "بذرة نور جديدة ($totalPrayed صلاة)"
-                          }
-                          Text(stageDesc, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                          Text("نسبة الصلاة في الوقت: $onTimePercent%", color = theme.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                      Column(modifier = Modifier.weight(1f)) {
+                          Text("تحدي الإحسان اليومي (+30 ✨)", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                          Text(todayDeed, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                       }
-                      // رسم حديقة بصري تفاعلي
-                      Canvas(modifier = Modifier.size(68.dp)) {
-                          drawCircle(theme.accent.copy(alpha = 0.15f), radius = size.minDimension * 0.48f)
-                          drawCircle(theme.accent.copy(alpha = 0.45f), radius = size.minDimension * 0.30f, center = Offset(size.width * 0.5f, size.height * 0.42f))
-                          drawCircle(theme.accentAlt, radius = size.minDimension * 0.12f, center = Offset(size.width * 0.38f, size.height * 0.36f))
-                          drawCircle(theme.accentAlt, radius = size.minDimension * 0.10f, center = Offset(size.width * 0.62f, size.height * 0.46f))
+                      Spacer(modifier = Modifier.width(8.dp))
+                      Button(
+                          onClick = { if (!deedClaimed) { deedClaimed = true; onGoodDeedDone() } },
+                          enabled = !deedClaimed,
+                          colors = ButtonDefaults.buttonColors(containerColor = theme.accentAlt),
+                          shape = CircleShape
+                      ) {
+                          Text(if (deedClaimed) "تم ✓" else "أتممته", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 12.sp)
                       }
                   }
               }
 
-              // 5. جدول صلوات اليوم التفاعلي (في وقتها / قضاء)
-              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                  Text("صلوات اليوم (اضغط للتسجيل)", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                  Text("قسنطينة", fontSize = 12.sp, color = theme.accent)
+              // 4. مواقيت اليوم التفاعلية
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                  Text("صلوات اليوم (${completedSet.size}/5)", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                  val onTimePct = if (totalPrayed > 0) (onTimeCount * 100 / totalPrayed) else 100
+                  Text("في الوقت: $onTimePct%", fontSize = 12.sp, color = theme.accent, fontWeight = FontWeight.Bold)
               }
 
               prayers.forEach { prayer ->
@@ -1155,56 +1240,18 @@ jobs:
                   val isNext = prayer.id == nextPrayer.id
 
                   Row(
-                      modifier = Modifier
-                          .fillMaxWidth()
-                          .clip(RoundedCornerShape(20.dp))
-                          .background(
-                              when {
-                                  isNext -> theme.accent.copy(alpha = 0.18f)
-                                  isDone -> Color.White.copy(alpha = 0.09f)
-                                  else -> Color.White.copy(alpha = 0.04f)
-                              }
-                          )
-                          .border(
-                              1.dp,
-                              when {
-                                  isNext -> theme.accent
-                                  isDone && !isLate -> theme.accent.copy(alpha = 0.6f)
-                                  isDone && isLate -> theme.accentAlt.copy(alpha = 0.6f)
-                                  else -> Color.White.copy(alpha = 0.08f)
-                              },
-                              RoundedCornerShape(20.dp)
-                          )
-                          .clickable(enabled = isFard) {
-                              if (isDone) onLogPrayer(prayer.id, true) else dialogPrayer = prayer
-                          }
-                          .padding(horizontal = 16.dp, vertical = 14.dp),
+                      modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(if (isNext) theme.accent.copy(alpha = 0.18f) else Color.White.copy(alpha = if (isDone) 0.09f else 0.04f)).border(1.dp, if (isNext) theme.accent else if (isDone) theme.accentAlt.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp)).clickable(enabled = isFard) {
+                          if (isDone) onLogPrayer(prayer.id, true) else dialogPrayer = prayer
+                      }.padding(horizontal = 16.dp, vertical = 14.dp),
                       horizontalArrangement = Arrangement.SpaceBetween,
                       verticalAlignment = Alignment.CenterVertically
                   ) {
                       Row(verticalAlignment = Alignment.CenterVertically) {
-                          Icon(
-                              imageVector = when {
-                                  !isFard -> Icons.Default.WbTwilight
-                                  isDone -> Icons.Default.CheckCircle
-                                  else -> Icons.Default.RadioButtonUnchecked
-                              },
-                              contentDescription = null,
-                              tint = when {
-                                  !isFard -> theme.accentAlt
-                                  isDone && isLate -> theme.accentAlt
-                                  isDone || isNext -> theme.accent
-                                  else -> Color.White.copy(alpha = 0.4f)
-                              }
-                          )
+                          Icon(if (!isFard) Icons.Default.WbTwilight else if (isDone) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (!isFard) theme.accentAlt else if (isDone || isNext) theme.accent else Color.White.copy(alpha = 0.4f))
                           Spacer(modifier = Modifier.width(12.dp))
                           Column {
                               Text(prayer.arabicName, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                              if (isDone) {
-                                  Text(if (isLate) "تمت قضاءً" else "تمت في وقتها ✨", color = if (isLate) theme.accentAlt else theme.accent, fontSize = 11.sp)
-                              } else if (isNext) {
-                                  Text("الصلاة القادمة", color = theme.accent, fontSize = 11.sp)
-                              }
+                              if (isDone) Text(if (isLate) "قضاءً" else "في وقتها ✨", color = if (isLate) theme.accentAlt else theme.accent, fontSize = 11.sp)
                           }
                       }
                       Text(prayer.formatted(), color = if (isNext) theme.accent else Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
@@ -1213,21 +1260,64 @@ jobs:
           }
 
           @Composable
-          fun AdhkarAndTasbihTab(theme: CyberTheme) {
+          fun KhushuAndAdhkarTab(theme: CyberTheme) {
               val context = LocalContext.current
+              var calmSoundPlaying by remember { mutableStateOf(false) }
+
+              // توليد صوت مطر/سكون أبيض هادئ برمجياً للخشوع بدون ملفات صوتية ثقيلة
+              LaunchedEffect(calmSoundPlaying) {
+                  if (calmSoundPlaying) {
+                      withContext(Dispatchers.IO) {
+                          val sampleRate = 16000
+                          val bufSize = AudioTrack.getMinBufferSize(sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+                          @Suppress("DEPRECATION")
+                          val track = AudioTrack(AudioManager.STREAM_MUSIC, sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT, bufSize, AudioTrack.MODE_STREAM)
+                          track.play()
+                          val buffer = ShortArray(bufSize)
+                          var lastOut = 0.0
+                          while (isActive && calmSoundPlaying) {
+                              for (i in buffer.indices) {
+                                  val white = Random.nextDouble(-1.0, 1.0)
+                                  lastOut = (lastOut + 0.03 * white) / 1.03
+                                  buffer[i] = (lastOut * 4500).toInt().coerceIn(-32767, 32767).toShort()
+                              }
+                              track.write(buffer, 0, buffer.size)
+                          }
+                          track.stop()
+                          track.release()
+                      }
+                  }
+              }
+
               val adhkar = listOf(
                   Triple("أَسْتَغْفِرُ اللَّهَ (ثلاثاً)", "يُقال مباشرة بعد السلام من الصلاة المفروضة", 3),
                   Triple("سُبْحَانَ اللَّهِ", "تسبيح ما بعد الصلاة (33 مرة)", 33),
                   Triple("الْحَمْدُ لِلَّهِ", "تحميد ما بعد الصلاة (33 مرة)", 33),
                   Triple("اللَّهُ أَكْبَرُ", "تكبير ما بعد الصلاة (33 مرة)", 33),
-                  Triple("لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...", "تمام المائة — غُفرت خطاياه وإن كانت مثل زبد البحر", 1),
                   Triple("آيَةُ الْكُرْسِيِّ", "من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا الموت", 1)
               )
               var idx by remember { mutableIntStateOf(0) }
               var count by remember { mutableIntStateOf(0) }
               val current = adhkar[idx]
 
-              Text("حصن المسلم والمسبحة التفاعلية", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+              Text("واحة الخشوع والأذكار", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column(modifier = Modifier.weight(1f)) {
+                          Text("صوت السكينة والمطر الهادئ", color = Color.White, fontWeight = FontWeight.Bold)
+                          Text("يساعدك على التركيز والخشوع أثناء الذكر والتدبر", color = Color.White.copy(alpha = 0.65f), fontSize = 12.sp)
+                      }
+                      Button(
+                          onClick = { calmSoundPlaying = !calmSoundPlaying },
+                          colors = ButtonDefaults.buttonColors(containerColor = if (calmSoundPlaying) theme.accentAlt else theme.accent),
+                          shape = CircleShape
+                      ) {
+                          Text(if (calmSoundPlaying) "إيقاف ⏸" else "تشغيل 🌧️", color = Color.Black, fontWeight = FontWeight.Black)
+                      }
+                  }
+              }
+
               GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f), glowTint = theme.accent.copy(alpha = 0.12f)) {
                   Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                       Text("الذكر ${idx + 1} من ${adhkar.size}", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -1235,22 +1325,97 @@ jobs:
                       Text(current.second, fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
 
                       Box(
-                          modifier = Modifier.size(130.dp).clip(CircleShape).background(theme.accent.copy(alpha = 0.2f)).border(2.dp, theme.accent, CircleShape).clickable {
+                          modifier = Modifier.size(135.dp).clip(CircleShape).background(theme.accent.copy(alpha = 0.2f)).border(2.dp, theme.accent, CircleShape).clickable {
                               @Suppress("DEPRECATION")
                               val vib = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
                               if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) vib?.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE))
-                              if (count + 1 >= current.third) {
-                                  count = 0
-                                  idx = (idx + 1) % adhkar.size
-                              } else {
-                                  count += 1
-                              }
+                              if (count + 1 >= current.third) { count = 0; idx = (idx + 1) % adhkar.size } else { count += 1 }
                           },
                           contentAlignment = Alignment.Center
                       ) {
                           Column(horizontalAlignment = Alignment.CenterHorizontally) {
                               Text("$count / ${current.third}", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White)
                               Text("اضغط للتسبيح", fontSize = 11.sp, color = theme.accent)
+                          }
+                      }
+                  }
+              }
+          }
+
+          @Composable
+          fun NoorStoreAndQiblaTab(
+              theme: CyberTheme,
+              noorPoints: Int,
+              shields: Int,
+              activeRank: String,
+              onBuyShield: () -> Unit,
+              onEquipRank: (String, Int) -> Unit
+          ) {
+              val context = LocalContext.current
+              val qiblaBearing = remember { ConstantinePrayerCalculator.getQiblaBearing() }
+              var azimuth by remember { mutableFloatStateOf(0f) }
+
+              DisposableEffect(Unit) {
+                  val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+                  @Suppress("DEPRECATION")
+                  val sensor = sm.getDefaultSensor(Sensor.TYPE_ORIENTATION)
+                  val listener = object : SensorEventListener {
+                      override fun onSensorChanged(event: SensorEvent?) { azimuth = event?.values?.get(0) ?: 0f }
+                      override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+                  }
+                  if (sensor != null) sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
+                  onDispose { sm.unregisterListener(listener) }
+              }
+
+              Text("متجر النور وبوصلة القبلة", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+
+              // بوصلة القبلة الحية
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
+                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                      Text("اتجاه الكعبة المشرفة من قسنطينة: ${qiblaBearing.toInt()}°", color = theme.accent, fontWeight = FontWeight.Bold)
+                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(160.dp)) {
+                          Canvas(modifier = Modifier.fillMaxSize()) {
+                              drawCircle(Color.White.copy(alpha = 0.1f), style = Stroke(4.dp.toPx()))
+                              drawCircle(theme.accent.copy(alpha = 0.35f), radius = size.minDimension * 0.42f, style = Stroke(2.dp.toPx()))
+                          }
+                          Icon(Icons.Default.Navigation, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(64.dp).rotate(qiblaBearing - azimuth))
+                      }
+                  }
+              }
+
+              // شراء دروع حماية السلسلة
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = Color(0xFF38BDF8).copy(alpha = 0.5f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column(modifier = Modifier.weight(1f)) {
+                          Text("درع حماية الـ Streak (لديك: $shields)", color = Color.White, fontWeight = FontWeight.Bold)
+                          Text("يحمي سلسلتك من الانقطاع في حالات الطوارئ", color = Color.White.copy(alpha = 0.65f), fontSize = 12.sp)
+                      }
+                      Button(onClick = onBuyShield, enabled = noorPoints >= 150, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF38BDF8)), shape = CircleShape) {
+                          Text("150 ✨", color = Color.Black, fontWeight = FontWeight.Black)
+                      }
+                  }
+              }
+
+              // ألقاب النور الحصرية
+              Text("ألقاب التميز (رصيدك: $noorPoints ✨):", color = theme.accentAlt, fontWeight = FontWeight.Bold)
+              val ranks = listOf(
+                  "حارس الفجر" to 100,
+                  "رفيق المحراب" to 250,
+                  "سلطان الخشوع" to 500,
+                  "منارة قسنطينة" to 1000
+              )
+              ranks.forEach { (title, cost) ->
+                  val equipped = activeRank == title
+                  GlassCard(modifier = Modifier.fillMaxWidth()) {
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                          Text("🏅 $title", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                          Button(
+                              onClick = { onEquipRank(title, cost) },
+                              enabled = !equipped && noorPoints >= cost,
+                              colors = ButtonDefaults.buttonColors(containerColor = if (equipped) theme.accent else theme.accentAlt),
+                              shape = CircleShape
+                          ) {
+                              Text(if (equipped) "مُفعّل ✓" else "$cost ✨", color = Color.Black, fontWeight = FontWeight.Black)
                           }
                       }
                   }
@@ -1352,44 +1517,9 @@ jobs:
           }
 
           @Composable
-          fun QiblaTab(theme: CyberTheme) {
-              val context = LocalContext.current
-              val qiblaBearing = remember { ConstantinePrayerCalculator.getQiblaBearing() }
-              var azimuth by remember { mutableFloatStateOf(0f) }
-
-              DisposableEffect(Unit) {
-                  val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-                  @Suppress("DEPRECATION")
-                  val sensor = sm.getDefaultSensor(Sensor.TYPE_ORIENTATION)
-                  val listener = object : SensorEventListener {
-                      override fun onSensorChanged(event: SensorEvent?) { azimuth = event?.values?.get(0) ?: 0f }
-                      override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
-                  }
-                  if (sensor != null) sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
-                  onDispose { sm.unregisterListener(listener) }
-              }
-
-              Text("بوصلة القبلة لقسنطينة", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
-                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                      Text("زاوية الكعبة المشرفة من قسنطينة: ${qiblaBearing.toInt()}°", color = theme.accent, fontWeight = FontWeight.Bold)
-                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(220.dp)) {
-                          Canvas(modifier = Modifier.fillMaxSize()) {
-                              drawCircle(Color.White.copy(alpha = 0.1f), style = Stroke(4.dp.toPx()))
-                              drawCircle(theme.accent.copy(alpha = 0.35f), radius = size.minDimension * 0.42f, style = Stroke(2.dp.toPx()))
-                          }
-                          Icon(Icons.Default.Navigation, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(84.dp).rotate(qiblaBearing - azimuth))
-                      }
-                      Text("حرّك الهاتف أفقياً حتى يتجه السهم الذهبي للأعلى", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
-                  }
-              }
-          }
-
-          @Composable
           fun SnapchatPlusIconsAndThemesTab(theme: CyberTheme, themeIdx: Int, onThemeChange: (Int) -> Unit, activeAlias: String, onAliasChange: (String) -> Unit) {
               Text("أيقونات Snapchat+ (12) والسمات", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
 
-              // شبكة أيقونات بستايل Snapchat+ (3 أعمدة × 4 صفوف بمعاينة حقيقية)
               Text("1. اختر أيقونة التطبيق على شاشة هاتفك:", color = theme.accentAlt, fontWeight = FontWeight.Bold)
               data class SnapIconMeta(val title: String, val alias: String, val c1: Color, val c2: Color, val ring: Color)
               val snapIcons = listOf(
@@ -1422,7 +1552,6 @@ jobs:
                               horizontalAlignment = Alignment.CenterHorizontally,
                               verticalArrangement = Arrangement.spacedBy(8.dp)
                           ) {
-                              // معاينة شكل أيقونة الآيفون / سناب بلس الحقيقية
                               Box(
                                   modifier = Modifier
                                       .size(56.dp)
