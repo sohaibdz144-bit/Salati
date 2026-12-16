@@ -1948,7 +1948,6 @@ jobs:
           @Composable
           fun OnboardingWizard(theme: CyberTheme, onFinish: (String, String, Int, String) -> Unit) {
               var userName by remember { mutableStateOf("") }
-              var userGmail by remember { mutableStateOf("") }
               var selectedWilaya by remember { mutableIntStateOf(25) }
               var selectedGoal by remember { mutableStateOf("الاستيقاظ لصلاة الفجر يومياً") }
               val goals = listOf(
@@ -1957,14 +1956,6 @@ jobs:
                   "بناء مسجدي الخاص عبر الالتزام 30 يوماً",
                   "أداء كل الصلوات الخمس في وقتها"
               )
-
-              val gmailPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
-                  val email = res.data?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME)
-                  if (!email.isNullOrBlank()) {
-                      userGmail = email
-                      if (userName.isBlank()) userName = email.substringBefore("@")
-                  }
-              }
 
               Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom))).padding(20.dp), contentAlignment = Alignment.Center) {
                   Column(
@@ -1975,26 +1966,7 @@ jobs:
                       Text("مرحباً بك في صَـلَاتِـي", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White)
                       Text("رفيقك الذكي المدعوم بـ Gemini للالتزام بالصلاة عبر 58 ولاية جزائرية.", color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center, fontSize = 13.sp)
 
-                      OutlinedButton(
-                          onClick = {
-                              val i = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                                  AccountManager.newChooseAccountIntent(null, null, arrayOf("com.google"), null, null, null, null)
-                              } else {
-                                  @Suppress("DEPRECATION")
-                                  AccountManager.newChooseAccountIntent(null, null, arrayOf("com.google"), false, null, null, null, null)
-                              }
-                              try { gmailPicker.launch(i) } catch (_: Exception) {}
-                          },
-                          shape = CircleShape,
-                          modifier = Modifier.fillMaxWidth()
-                      ) {
-                          Icon(Icons.Default.Email, contentDescription = null, tint = theme.accentAlt)
-                          Spacer(modifier = Modifier.width(8.dp))
-                          Text(if (userGmail.isEmpty()) "اختيار حساب Google على الجهاز (ليس تسجيل دخول موثّقاً)" else "الحساب المختار: $userGmail", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                      }
-
                       OutlinedTextField(value = userName, onValueChange = { userName = it }, label = { Text("اسمك أو لقبك") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                      OutlinedTextField(value = userGmail, onValueChange = { userGmail = it }, label = { Text("بريد Gmail (اختياري — للحفظ المحلي فقط)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
 
                       Text("ولايتك (${AlgeriaWilayas.all.first { it.code == selectedWilaya }.name}):", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
                       Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -2017,7 +1989,7 @@ jobs:
                               Text(goal, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                           }
                       }
-                      Button(onClick = { onFinish(userName, userGmail, selectedWilaya, selectedGoal) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                      Button(onClick = { onFinish(userName, "", selectedWilaya, selectedGoal) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth().height(54.dp)) {
                           Text("ابدأ الآن (+150 نقطة نور هدية ✨)", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 14.sp)
                       }
                   }
@@ -3354,8 +3326,6 @@ jobs:
 
                   Spacer(modifier = Modifier.height(8.dp))
                   OutlinedTextField(value = userName, onValueChange = onNameChange, label = { Text("الاسم المعروض") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                  Spacer(modifier = Modifier.height(6.dp))
-                  OutlinedTextField(value = userGmail, onValueChange = onGmailChange, label = { Text("بريد Gmail") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                   Spacer(modifier = Modifier.height(8.dp))
                   Text("رمز حسابك الشخصي ومشاركة الأصدقاء: $syncCode", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                   Spacer(modifier = Modifier.height(8.dp))
