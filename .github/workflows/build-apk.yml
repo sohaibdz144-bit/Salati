@@ -699,7 +699,7 @@ jobs:
                           val doorPath = Path().apply {
                               moveTo(w * 0.45f, groundY)
                               lineTo(w * 0.45f, h * 0.68f)
-                              quadraticTo(w * 0.50f, h * 0.59f, w * 0.55f, h * 0.68f)
+                              cubicTo(w * 0.48333334f, h * 0.62f, w * 0.51666665f, h * 0.62f, w * 0.55f, h * 0.68f)
                               lineTo(w * 0.55f, groundY)
                               close()
                           }
@@ -2509,7 +2509,7 @@ jobs:
                           drawCircle(Brush.radialGradient(listOf(Color(0xFFF472B6).copy(alpha = 0.4f), Color.Transparent), Offset(w * 0.5f, h * 0.85f), w * 0.7f), w * 0.7f, Offset(w * 0.5f, h * 0.85f))
                           val hill = Path().apply {
                               moveTo(0f, h * 0.85f)
-                              quadraticTo(w * 0.35f, h * 0.73f, w * 0.7f, h * 0.83f)
+                              cubicTo(w * 0.23333333f, h * 0.77f, w * 0.46666667f, h * 0.7633333f, w * 0.7f, h * 0.83f)
                               lineTo(w, h * 0.80f); lineTo(w, h); lineTo(0f, h); close()
                           }
                           drawPath(hill, Color(0xFF0F0B29).copy(alpha = 0.65f))
@@ -2526,13 +2526,13 @@ jobs:
                           drawCircle(Color(0xFFFEF3C7).copy(alpha = 0.30f), radius = 18.dp.toPx(), center = Offset(w * 0.28f, h * 0.32f))
                           drawCircle(Color(0xFFFDE68A), radius = 9.dp.toPx(), center = Offset(w * 0.28f, h * 0.32f))
                           val birds = Path().apply {
-                              moveTo(w * 0.58f, h * 0.26f); quadraticTo(w * 0.63f, h * 0.22f, w * 0.68f, h * 0.26f)
-                              moveTo(w * 0.68f, h * 0.26f); quadraticTo(w * 0.73f, h * 0.22f, w * 0.78f, h * 0.26f)
+                              moveTo(w * 0.58f, h * 0.26f); cubicTo(w * 0.61333334f, h * 0.23333333f, w * 0.64666665f, h * 0.23333333f, w * 0.68f, h * 0.26f)
+                              moveTo(w * 0.68f, h * 0.26f); cubicTo(w * 0.7133333f, h * 0.23333333f, w * 0.74666667f, h * 0.23333333f, w * 0.78f, h * 0.26f)
                           }
                           drawPath(birds, color = Color(0xFF451A03).copy(alpha = 0.6f), style = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round))
                           val dune = Path().apply {
                               moveTo(0f, h * 0.84f)
-                              quadraticTo(w * 0.4f, h * 0.72f, w, h * 0.82f)
+                              cubicTo(w * 0.26666668f, h * 0.76f, w * 0.6f, h * 0.75333333f, w, h * 0.82f)
                               lineTo(w, h); lineTo(0f, h); close()
                           }
                           drawPath(dune, Color(0xFF451A03).copy(alpha = 0.55f))
@@ -2545,7 +2545,7 @@ jobs:
                               moveTo(0f, h * 0.84f); lineTo(w * 0.18f, h * 0.84f)
                               lineTo(w * 0.20f, h * 0.66f); lineTo(w * 0.23f, h * 0.60f); lineTo(w * 0.26f, h * 0.66f); lineTo(w * 0.28f, h * 0.84f)
                               lineTo(w * 0.36f, h * 0.84f)
-                              quadraticTo(w * 0.50f, h * 0.68f, w * 0.64f, h * 0.84f)
+                              cubicTo(w * 0.45333335f, h * 0.73333335f, w * 0.5466667f, h * 0.73333335f, w * 0.64f, h * 0.84f)
                               lineTo(w, h * 0.84f); lineTo(w, h); lineTo(0f, h); close()
                           }
                           drawPath(mosque, Color(0xFF1C0A0F).copy(alpha = 0.78f))
