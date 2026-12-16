@@ -1952,11 +1952,11 @@ jobs:
                       ) {
                           Icon(Icons.Default.Email, contentDescription = null, tint = theme.accentAlt)
                           Spacer(modifier = Modifier.width(8.dp))
-                          Text(if (userGmail.isEmpty()) "تسجيل سريع بحساب Gmail" else "مرتبط: $userGmail ✓", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                          Text(if (userGmail.isEmpty()) "اختيار حساب Google على الجهاز (ليس تسجيل دخول موثّقاً)" else "الحساب المختار: $userGmail", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 11.sp)
                       }
 
                       OutlinedTextField(value = userName, onValueChange = { userName = it }, label = { Text("اسمك أو لقبك") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                      OutlinedTextField(value = userGmail, onValueChange = { userGmail = it }, label = { Text("بريد Gmail (اختياري)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                      OutlinedTextField(value = userGmail, onValueChange = { userGmail = it }, label = { Text("بريد Gmail (اختياري — للحفظ المحلي فقط)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
 
                       Text("ولايتك (${AlgeriaWilayas.all.first { it.code == selectedWilaya }.name}):", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
                       Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -2084,10 +2084,14 @@ jobs:
                   Scaffold(
                       containerColor = Color.Transparent,
                       bottomBar = {
-                          Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp)) {
+                          Box(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)) {
                               Row(
-                                  modifier = Modifier.fillMaxWidth().clip(CircleShape).background(Color(0xFF0A0E14).copy(alpha = 0.95f)).border(1.dp, theme.accent.copy(alpha = 0.35f), CircleShape).padding(horizontal = 4.dp, vertical = 6.dp),
-                                  horizontalArrangement = Arrangement.SpaceAround,
+                                  modifier = Modifier.fillMaxWidth()
+                                      .clip(RoundedCornerShape(24.dp))
+                                      .background(Color(0xF20A1118))
+                                      .border(1.dp, theme.accent.copy(alpha = 0.28f), RoundedCornerShape(24.dp))
+                                      .padding(horizontal = 3.dp, vertical = 7.dp),
+                                  horizontalArrangement = Arrangement.spacedBy(2.dp),
                                   verticalAlignment = Alignment.CenterVertically
                               ) {
                                   val navs = listOf(
@@ -2101,15 +2105,35 @@ jobs:
                                   )
                                   navs.forEach { (label, icon, idx) ->
                                       val active = selectedTab == idx
-                                      Row(
-                                          modifier = Modifier.clip(CircleShape).background(if (active) theme.accent.copy(alpha = 0.24f) else Color.Transparent).clickable { selectedTab = idx }.padding(horizontal = 7.dp, vertical = 7.dp),
-                                          verticalAlignment = Alignment.CenterVertically
+                                      Column(
+                                          modifier = Modifier.weight(1f)
+                                              .clip(RoundedCornerShape(16.dp))
+                                              .background(if (active) theme.accent.copy(alpha = 0.16f) else Color.Transparent)
+                                              .clickable { selectedTab = idx }
+                                              .padding(horizontal = 1.dp, vertical = 6.dp),
+                                          horizontalAlignment = Alignment.CenterHorizontally,
+                                          verticalArrangement = Arrangement.spacedBy(3.dp)
                                       ) {
-                                          Icon(icon, contentDescription = label, tint = if (active) theme.accent else Color.White.copy(alpha = 0.55f), modifier = Modifier.size(17.dp))
-                                          if (active) {
-                                              Spacer(modifier = Modifier.width(3.dp))
-                                              Text(label, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                          }
+                                          Icon(
+                                              imageVector = icon,
+                                              contentDescription = label,
+                                              tint = if (active) theme.accent else Color.White.copy(alpha = 0.62f),
+                                              modifier = Modifier.size(if (active) 21.dp else 19.dp)
+                                          )
+                                          Text(
+                                              text = label,
+                                              color = if (active) Color.White else Color.White.copy(alpha = 0.66f),
+                                              fontSize = 8.sp,
+                                              lineHeight = 10.sp,
+                                              fontWeight = if (active) FontWeight.ExtraBold else FontWeight.Medium,
+                                              maxLines = 1
+                                          )
+                                          Box(
+                                              modifier = Modifier.width(if (active) 13.dp else 4.dp)
+                                                  .height(2.dp)
+                                                  .clip(CircleShape)
+                                                  .background(if (active) theme.accent else Color.White.copy(alpha = 0.18f))
+                                          )
                                       }
                                   }
                               }
