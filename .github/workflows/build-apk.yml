@@ -3780,22 +3780,82 @@ jobs:
           # Gate the app behind Firebase Authentication while preserving onboarding and existing data.
           python3 - << 'AUTHPY'
           from pathlib import Path
+          import re
           p = Path("app/src/main/java/com/salati/app/MainActivity.kt")
           t = p.read_text(encoding="utf-8")
-          old_state = '                      var onboarded by remember { mutableStateOf(prefs.getBoolean("onboarded", false)) }'
-          new_state = old_state + '\n                      var firebaseUser by remember { mutableStateOf(com.google.firebase.auth.FirebaseAuth.getInstance().currentUser) }'
           if 'var firebaseUser by remember' not in t:
-              if old_state not in t:
-                  raise SystemExit("Could not find onboarding state insertion point")
-              t = t.replace(old_state, new_state, 1)
-          old_gate = '                              if (!onboarded) {'
-          new_gate = '''                              if (firebaseUser == null) {
-                                  SalatiAuthScreen(theme = theme, onAuthenticated = { user -> firebaseUser = user })
-                              } else if (!onboarded) {'''
+              pattern = r'(?m)^(\s*)var onboarded by remember \{ mutableStateOf\(prefs\.getBoolean\("onboarded", false\)\) \}
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: |
+          for attempt in 1 2 3; do
+            echo "Building APK (Attempt $attempt/3)..."
+            gradle assembleDebug --no-daemon && exit 0
+            echo "Transient Gradle/network error, retrying in 12s..."
+            sleep 12
+          done
+          exit 1
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Salati-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+              match = re.search(pattern, t)
+              if not match:
+                  raise SystemExit("Could not locate onboarding state declaration")
+              indent = match.group(1)
+              line = match.group(0)
+              t = t.replace(line, line + '\n' + indent + 'var firebaseUser by remember { mutableStateOf(com.google.firebase.auth.FirebaseAuth.getInstance().currentUser) }', 1)
           if 'SalatiAuthScreen(theme = theme' not in t:
-              if old_gate not in t:
-                  raise SystemExit("Could not find app entry gate")
-              t = t.replace(old_gate, new_gate, 1)
+              pattern = r'(?m)^(\s*)if \(!onboarded\) \{
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: |
+          for attempt in 1 2 3; do
+            echo "Building APK (Attempt $attempt/3)..."
+            gradle assembleDebug --no-daemon && exit 0
+            echo "Transient Gradle/network error, retrying in 12s..."
+            sleep 12
+          done
+          exit 1
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Salati-Debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+              match = re.search(pattern, t)
+              if not match:
+                  raise SystemExit("Could not locate onboarding entry condition")
+              indent = match.group(1)
+              line = match.group(0)
+              replacement = indent + 'if (firebaseUser == null) {\n' + indent + '    SalatiAuthScreen(theme = theme, onAuthenticated = { user -> firebaseUser = user })\n' + indent + '} else if (!onboarded) {'
+              t = t.replace(line, replacement, 1)
           p.write_text(t, encoding="utf-8")
           AUTHPY
 
