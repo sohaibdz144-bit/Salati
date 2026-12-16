@@ -3488,25 +3488,9 @@ jobs:
           sed -i 's/8.2.2/8.5.2/g' build.gradle.kts || true
           sed -i 's/versionName = "1.0"/versionName = "1.0"\n        multiDexEnabled = true/g' app/build.gradle.kts || true
 
-          # منع خطأ 429 Too Many Requests من Maven Central عبر استخدام مرآة Google GCS الرسمية أولاً
-          mkdir -p "$HOME/.gradle/init.d"
-          cat << 'GRADLEEOF' > "$HOME/.gradle/init.d/mirrors.gradle.kts"
-          allprojects {
-              buildscript {
-                  repositories {
-                      maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
-                      maven { url = uri("https://repo1.maven.org/maven2/") }
-                      google()
-                  }
-              }
-              repositories {
-                  maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
-                  maven { url = uri("https://repo1.maven.org/maven2/") }
-                  google()
-              }
-          }
-          GRADLEEOF
-
+          # لا نضيف مستودعات Maven عبر Gradle init script؛ لأن ذلك يتعارض مع
+          # repositoriesMode=PREFER_SETTINGS في settings.gradle.kts.
+          # تتم إضافة مرآة Maven Central إلى ملفات المشروع أدناه بدلاً من ذلك.
           python3 - << 'MVENEOF'
           from pathlib import Path
           for fname in ["settings.gradle.kts", "build.gradle.kts"]:
