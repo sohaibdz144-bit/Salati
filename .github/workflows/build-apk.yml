@@ -34,7 +34,7 @@ jobs:
           if "com.google.gms.google-services" not in root_text:
               root_text = root_text.replace(
                   '    id("org.jetbrains.kotlin.android") version "1.9.22" apply false',
-                  '    id("org.jetbrains.kotlin.android") version "1.9.22" apply false\\n' + plugin_line
+                  '    id("org.jetbrains.kotlin.android") version "1.9.22" apply false\n' + plugin_line
               )
           root.write_text(root_text, encoding="utf-8")
 
@@ -43,12 +43,12 @@ jobs:
           if 'id("com.google.gms.google-services")' not in app_text:
               app_text = app_text.replace(
                   '    id("org.jetbrains.kotlin.android")',
-                  '    id("org.jetbrains.kotlin.android")\\n    id("com.google.gms.google-services")'
+                  '    id("org.jetbrains.kotlin.android")\n    id("com.google.gms.google-services")'
               )
           if "com.google.firebase:firebase-bom" not in app_text:
               app_text = app_text.replace(
                   'dependencies {',
-                  'dependencies {\\n    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))\\n    implementation("com.google.firebase:firebase-auth")'
+                  'dependencies {\n    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))\n    implementation("com.google.firebase:firebase-auth")'
               )
           app.write_text(app_text, encoding="utf-8")
           FIREBASEEOF
