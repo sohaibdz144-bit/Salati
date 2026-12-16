@@ -3780,83 +3780,30 @@ jobs:
           # Gate the app behind Firebase Authentication while preserving onboarding and existing data.
           python3 - << 'AUTHPY'
           from pathlib import Path
-          import re
+
           p = Path("app/src/main/java/com/salati/app/MainActivity.kt")
-          t = p.read_text(encoding="utf-8")
-          if 'var firebaseUser by remember' not in t:
-              pattern = r'(?m)^(\s*)var onboarded by remember \{ mutableStateOf\(prefs\.getBoolean\("onboarded", false\)\) \}
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
-      - name: Build Debug APK
-        run: |
-          for attempt in 1 2 3; do
-            echo "Building APK (Attempt $attempt/3)..."
-            gradle assembleDebug --no-daemon && exit 0
-            echo "Transient Gradle/network error, retrying in 12s..."
-            sleep 12
-          done
-          exit 1
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Salati-Debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-
-              match = re.search(pattern, t)
-              if not match:
+          lines = p.read_text(encoding="utf-8").splitlines()
+          if not any("var firebaseUser by remember" in line for line in lines):
+              state_index = next((i for i, line in enumerate(lines)
+                                  if "var onboarded by remember" in line), None)
+              if state_index is None:
                   raise SystemExit("Could not locate onboarding state declaration")
-              indent = match.group(1)
-              line = match.group(0)
-              t = t.replace(line, line + '\n' + indent + 'var firebaseUser by remember { mutableStateOf(com.google.firebase.auth.FirebaseAuth.getInstance().currentUser) }', 1)
-          if 'SalatiAuthScreen(theme = theme' not in t:
-              pattern = r'(?m)^(\s*)if \(!onboarded\) \{
+              indent = lines[state_index][:len(lines[state_index]) - len(lines[state_index].lstrip())]
+              lines.insert(state_index + 1, indent + 'var firebaseUser by remember { mutableStateOf(com.google.firebase.auth.FirebaseAuth.getInstance().currentUser) }')
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
-      - name: Build Debug APK
-        run: |
-          for attempt in 1 2 3; do
-            echo "Building APK (Attempt $attempt/3)..."
-            gradle assembleDebug --no-daemon && exit 0
-            echo "Transient Gradle/network error, retrying in 12s..."
-            sleep 12
-          done
-          exit 1
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Salati-Debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-
-              match = re.search(pattern, t)
-              if not match:
+          if not any("SalatiAuthScreen(theme = theme" in line for line in lines):
+              gate_index = next((i for i, line in enumerate(lines)
+                                 if line.strip() == "if (!onboarded) {"), None)
+              if gate_index is None:
                   raise SystemExit("Could not locate onboarding entry condition")
-              indent = match.group(1)
-              line = match.group(0)
-              replacement = indent + 'if (firebaseUser == null) {\n' + indent + '    SalatiAuthScreen(theme = theme, onAuthenticated = { user -> firebaseUser = user })\n' + indent + '} else if (!onboarded) {'
-              t = t.replace(line, replacement, 1)
-          p.write_text(t, encoding="utf-8")
+              indent = lines[gate_index][:len(lines[gate_index]) - len(lines[gate_index].lstrip())]
+              lines[gate_index:gate_index + 1] = [
+                  indent + "if (firebaseUser == null) {",
+                  indent + "    SalatiAuthScreen(theme = theme, onAuthenticated = { user -> firebaseUser = user })",
+                  indent + "} else if (!onboarded) {"
+              ]
+
+          p.write_text("\n".join(lines) + "\n", encoding="utf-8")
           AUTHPY
 
       - name: Set up JDK 21
