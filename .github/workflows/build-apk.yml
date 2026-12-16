@@ -21,23 +21,24 @@ jobs:
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
-          # 1. توليد 12 Adaptive Icon فخمة بستايل Snapchat+ (متطابقة 100% في الداخل والخارج)
+          # 1. توليد 12 أيقونة معمارية فخمة (4 تصاميم إسلامية راقية: محراب، قبة ومئذنة، كعبة، نجمة أندلسية)
           python3 - << 'PYEOF'
           icons = [
-              ("01", "#064E3B", "#10B981", "#FBBF24", "#FFFFFF"),
-              ("02", "#09090B", "#27272A", "#F59E0B", "#FDE68A"),
-              ("03", "#1E1B4B", "#4F46E5", "#38BDF8", "#E0E7FF"),
-              ("04", "#F8FAFC", "#CBD5E1", "#0F5132", "#10B981"),
-              ("05", "#4C0519", "#BE123C", "#FDA4AF", "#FFF1F2"),
-              ("06", "#083344", "#06B6D4", "#FBBF24", "#ECFEFF"),
-              ("07", "#431407", "#EA580C", "#FDE047", "#FFF7ED"),
-              ("08", "#0F172A", "#334155", "#94A3B8", "#F8FAFC"),
-              ("09", "#2E1065", "#7E22CE", "#F472B6", "#FAF5FF"),
-              ("10", "#022C22", "#059669", "#A7F3D0", "#ECFDF5"),
-              ("11", "#172554", "#2563EB", "#60A5FA", "#EFF6FF"),
-              ("12", "#000000", "#18181B", "#10B981", "#34D399"),
+              ("01", "#031D15", "#0E7452", "#FBBF24", "#ECFDF5", "#34D399", "mihrab"),
+              ("02", "#09090B", "#27272A", "#F59E0B", "#FEF3C7", "#FBBF24", "dome"),
+              ("03", "#0B1120", "#1E3A8A", "#FBBF24", "#EFF6FF", "#38BDF8", "kaaba"),
+              ("04", "#F8FAFC", "#E2E8F0", "#065F46", "#059669", "#D97706", "andalus"),
+              ("05", "#2A0815", "#9F1239", "#FDE047", "#FFF1F2", "#FDA4AF", "mihrab"),
+              ("06", "#042F2E", "#0D9488", "#FCD34D", "#F0FDFA", "#5EEAD4", "dome"),
+              ("07", "#271005", "#C2410C", "#FDE047", "#FFF7ED", "#FB923C", "kaaba"),
+              ("08", "#0F172A", "#334155", "#38BDF8", "#F8FAFC", "#94A3B8", "andalus"),
+              ("09", "#1E0B36", "#6D28D9", "#F9A8D4", "#FAF5FF", "#C084FC", "mihrab"),
+              ("10", "#022C22", "#10B981", "#FEF08A", "#FFFFFF", "#6EE7B7", "dome"),
+              ("11", "#082F49", "#0284C7", "#FDE047", "#F0F9FF", "#7DD3FC", "kaaba"),
+              ("12", "#000000", "#18181B", "#10B981", "#ECFDF5", "#FBBF24", "andalus"),
           ]
-          for idx, c1, c2, ring, star in icons:
+
+          for idx, c1, c2, gold, fg, accent, motif in icons:
               bg_xml = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:aapt="http://schemas.android.com/aapt"
               android:width="108dp" android:height="108dp"
@@ -50,19 +51,68 @@ jobs:
                       </gradient>
                   </aapt:attr>
               </path>
+              <path android:fillColor="#1AFFFFFF"
+                  android:pathData="M54,14 A40,40 0 1,1 54,94 A40,40 0 1,1 54,14 Z"/>
           </vector>'''
               with open(f"app/src/main/res/drawable/ic_salati_bg_{idx}.xml", "w") as f:
                   f.write(bg_xml)
 
+              if motif == "mihrab":
+                  motif_paths = f'''
+              <path android:strokeColor="{gold}" android:strokeWidth="2.0" android:fillColor="#14FFFFFF"
+                  android:pathData="M54,23 L85,54 L54,85 L23,54 Z"/>
+              <path android:strokeColor="{accent}" android:strokeWidth="1.6" android:fillColor="#0DFFFFFF"
+                  android:pathData="M32,32 L76,32 L76,76 L32,76 Z"/>
+              <path android:fillColor="{c1}" android:strokeColor="{gold}" android:strokeWidth="2.2"
+                  android:pathData="M38,76 L38,51 C38,40 46,33 54,29 C62,33 70,40 70,51 L70,76 Z"/>
+              <path android:fillColor="{fg}"
+                  android:pathData="M57,41 C49,41 44,47 44,54 C44,61 49,67 57,67 C52,64 49,59 49,54 C49,49 52,44 57,41 Z"/>
+              <path android:fillColor="{gold}"
+                  android:pathData="M61,48 L62.4,51.2 L65.8,51.5 L63.2,53.7 L64,57 L61,55.2 L58,57 L58.8,53.7 L56.2,51.5 L59.6,51.2 Z"/>'''
+              elif motif == "dome":
+                  motif_paths = f'''
+              <path android:strokeColor="{gold}" android:strokeWidth="2.2" android:fillColor="#14FFFFFF"
+                  android:pathData="M54,23 A31,31 0 1,1 54,85 A31,31 0 1,1 54,23 Z"/>
+              <path android:fillColor="{gold}"
+                  android:pathData="M54,28 L55.2,32 L52.8,32 Z"/>
+              <path android:fillColor="{fg}"
+                  android:pathData="M39,60 C39,46 46,38 54,34 C62,38 69,46 69,60 Z"/>
+              <path android:fillColor="{accent}"
+                  android:pathData="M31,42 L35,42 L35,73 L31,73 Z M73,42 L77,42 L77,73 L73,73 Z"/>
+              <path android:fillColor="{gold}"
+                  android:pathData="M33,36 L35.5,42 L30.5,42 Z M75,36 L77.5,42 L72.5,42 Z"/>
+              <path android:fillColor="{fg}"
+                  android:pathData="M36,60 L72,60 L72,73 L36,73 Z"/>
+              <path android:fillColor="{c1}"
+                  android:pathData="M49,73 L49,65 C49,62 51,60 54,60 C57,60 59,62 59,65 L59,73 Z"/>'''
+              elif motif == "kaaba":
+                  motif_paths = f'''
+              <path android:strokeColor="{accent}" android:strokeWidth="1.8" android:fillColor="#12FFFFFF"
+                  android:pathData="M54,22 L86,54 L54,86 L22,54 Z"/>
+              <path android:strokeColor="{gold}" android:strokeWidth="1.8" android:fillColor="#10FFFFFF"
+                  android:pathData="M31.5,31.5 L76.5,31.5 L76.5,76.5 L31.5,76.5 Z"/>
+              <path android:fillColor="#111827" android:strokeColor="{gold}" android:strokeWidth="1.8"
+                  android:pathData="M38,40 L70,40 L70,73 L38,73 Z"/>
+              <path android:fillColor="{gold}"
+                  android:pathData="M38,47 L70,47 L70,52 L38,52 Z"/>
+              <path android:fillColor="{gold}"
+                  android:pathData="M50,58 L58,58 L58,73 L50,73 Z"/>
+              <path android:fillColor="{fg}"
+                  android:pathData="M54,26 L55.5,30 L59.5,30.3 L56.5,32.8 L57.4,36.8 L54,34.7 L50.6,36.8 L51.5,32.8 L48.5,30.3 L52.5,30 Z"/>'''
+              else:
+                  motif_paths = f'''
+              <path android:strokeColor="{gold}" android:strokeWidth="2.4" android:fillColor="#18FFFFFF"
+                  android:pathData="M54,23 L85,54 L54,85 L23,54 Z"/>
+              <path android:strokeColor="{gold}" android:strokeWidth="2.4" android:fillColor="#18FFFFFF"
+                  android:pathData="M32,32 L76,32 L76,76 L32,76 Z"/>
+              <path android:fillColor="{fg}"
+                  android:pathData="M58,36 C46,36 39,44 39,54 C39,64 46,72 58,72 C51,69 47,62 47,54 C47,46 51,39 58,36 Z"/>
+              <path android:fillColor="{gold}"
+                  android:pathData="M62,46 L63.7,50 L68,50.4 L64.7,53.2 L65.7,57.4 L62,55.2 L58.3,57.4 L59.3,53.2 L56,50.4 L60.3,50 Z"/>'''
+
               fg_xml = f'''<vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp"
-              android:viewportWidth="108" android:viewportHeight="108">
-              <path android:strokeColor="{ring}" android:strokeWidth="2.6" android:fillColor="#1AFFFFFF"
-                  android:pathData="M54,23A31,31 0 1,1 54,85A31,31 0 1,1 54,23Z"/>
-              <path android:fillColor="{star}"
-                  android:pathData="M58,33 C45,33 37,42 37,54 C37,66 45,75 58,75 C50,72 45,64 45,54 C45,44 50,36 58,33 Z"/>
-              <path android:fillColor="{ring}"
-                  android:pathData="M65,45 L66.9,49.5 L71.8,49.9 L68.1,53.1 L69.2,57.8 L65,55.3 L60.8,57.8 L61.9,53.1 L58.2,49.9 L63.1,49.5 Z"/>
+              android:viewportWidth="108" android:viewportHeight="108">{motif_paths}
           </vector>'''
               with open(f"app/src/main/res/drawable/ic_salati_fg_{idx}.xml", "w") as f:
                   f.write(fg_xml)
@@ -76,11 +126,11 @@ jobs:
                   f.write(adaptive_xml)
           PYEOF
 
-          # 2. موارد الويدجت
+          # 2. موارد الويدجت والخدمة
           cat << 'EOF' > app/src/main/res/drawable/widget_bg.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <gradient android:startColor="#061A12" android:endColor="#0F291E" android:angle="135" />
+              <gradient android:startColor="#041811" android:endColor="#0D2B20" android:angle="135" />
               <corners android:radius="20dp" />
               <stroke android:width="1.5dp" android:color="#10B981" />
           </shape>
@@ -168,7 +218,7 @@ jobs:
           </resources>
           EOF
 
-          # 3. AndroidManifest.xml (مع أذونات المنبه الدقيق، الظهور فوق الشاشة، والإنترنت لـ Gemini)
+          # 3. AndroidManifest.xml المحدث (Boot، الموقع الجغرافي، وضع المسجد DND، وأزرار الإشعار)
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -182,6 +232,9 @@ jobs:
               <uses-permission android:name="android.permission.WAKE_LOCK" />
               <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
               <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
               <application
                   android:allowBackup="true"
@@ -198,6 +251,17 @@ jobs:
 
                   <receiver android:name="com.salati.app.FajrAlarmReceiver" android:exported="false" />
                   <receiver android:name="com.salati.app.AdhanNotificationReceiver" android:exported="false" />
+                  <receiver android:name="com.salati.app.AdhanActionReceiver" android:exported="false" />
+                  <receiver android:name="com.salati.app.MidnightRescheduleReceiver" android:exported="false" />
+                  <receiver android:name="com.salati.app.MosqueDndRestoreReceiver" android:exported="false" />
+
+                  <receiver android:name="com.salati.app.BootCompletedReceiver" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                  </receiver>
 
                   <receiver android:name="com.salati.app.SalatiWidgetProvider" android:exported="true">
                       <intent-filter>
@@ -236,15 +300,23 @@ jobs:
           </manifest>
           EOF
 
-          # 4. الحساب الفلكي + أوقات الليل (الشروق، منتصف الليل، الثلث الأخير) + الهجري + القبلة
+          # 4. الحساب الفلكي لجميع ولايات الجزائر الـ 58 + GPS + الهجري القابل للتعديل + القبلة
           cat << 'EOF' > app/src/main/java/com/salati/app/PrayerCalculator.kt
           package com.salati.app
 
+          import android.content.Context
           import android.icu.util.IslamicCalendar
           import android.os.Build
           import java.util.Calendar
           import java.util.TimeZone
           import kotlin.math.*
+
+          data class WilayaInfo(
+              val code: Int,
+              val name: String,
+              val lat: Double,
+              val lng: Double
+          )
 
           data class PrayerTimeItem(
               val id: String,
@@ -262,16 +334,95 @@ jobs:
               val lastThird: String
           )
 
+          object AlgeriaWilayas {
+              val all = listOf(
+                  WilayaInfo(1, "أدرار", 27.8742, -0.2939),
+                  WilayaInfo(2, "الشلف", 36.1653, 1.3345),
+                  WilayaInfo(3, "الأغواط", 33.8000, 2.8651),
+                  WilayaInfo(4, "أم البواقي", 35.8754, 7.1135),
+                  WilayaInfo(5, "باتنة", 35.5559, 6.1741),
+                  WilayaInfo(6, "بجاية", 36.7509, 5.0567),
+                  WilayaInfo(7, "بسكرة", 34.8504, 5.7280),
+                  WilayaInfo(8, "بشار", 31.6167, -2.2167),
+                  WilayaInfo(9, "البليدة", 36.4700, 2.8277),
+                  WilayaInfo(10, "البويرة", 36.3749, 3.9020),
+                  WilayaInfo(11, "تمنراست", 22.7850, 5.5228),
+                  WilayaInfo(12, "تبسة", 35.4042, 8.1242),
+                  WilayaInfo(13, "تلمسان", 34.8783, -1.3150),
+                  WilayaInfo(14, "تيارت", 35.3710, 1.3170),
+                  WilayaInfo(15, "تيزي وزو", 36.7118, 4.0459),
+                  WilayaInfo(16, "الجزائر العاصمة", 36.7538, 3.0588),
+                  WilayaInfo(17, "الجلفة", 34.6728, 3.2630),
+                  WilayaInfo(18, "جيجل", 36.8205, 5.7667),
+                  WilayaInfo(19, "سطيف", 36.1898, 5.4108),
+                  WilayaInfo(20, "سعيدة", 34.8303, 0.1517),
+                  WilayaInfo(21, "سكيكدة", 36.8762, 6.9092),
+                  WilayaInfo(22, "سيدي بلعباس", 35.1899, -0.6309),
+                  WilayaInfo(23, "عنابة", 36.9000, 7.7667),
+                  WilayaInfo(24, "قالمة", 36.4621, 7.4261),
+                  WilayaInfo(25, "قسنطينة", 36.3650, 6.6147),
+                  WilayaInfo(26, "المدية", 36.2642, 2.7539),
+                  WilayaInfo(27, "مستغانم", 35.9311, 0.0892),
+                  WilayaInfo(28, "المسيلة", 35.7058, 4.5419),
+                  WilayaInfo(29, "معسكر", 35.3966, 0.1403),
+                  WilayaInfo(30, "ورقلة", 31.9493, 5.3250),
+                  WilayaInfo(31, "وهران", 35.6969, -0.6331),
+                  WilayaInfo(32, "البيض", 33.6832, 1.0193),
+                  WilayaInfo(33, "إليزي", 26.4833, 8.4667),
+                  WilayaInfo(34, "برج بوعريريج", 36.0732, 4.7611),
+                  WilayaInfo(35, "بومرداس", 36.7664, 3.4772),
+                  WilayaInfo(36, "الطارف", 36.7672, 8.3138),
+                  WilayaInfo(37, "تندوف", 27.6711, -8.1474),
+                  WilayaInfo(38, "تيسمسيلت", 35.6072, 1.8108),
+                  WilayaInfo(39, "الوادي", 33.3561, 6.8632),
+                  WilayaInfo(40, "خنشلة", 35.4358, 7.1433),
+                  WilayaInfo(41, "سوق أهراس", 36.2864, 7.9511),
+                  WilayaInfo(42, "تيبازة", 36.5897, 2.4475),
+                  WilayaInfo(43, "ميلة", 36.4503, 6.2644),
+                  WilayaInfo(44, "عين الدفلى", 36.2640, 1.9679),
+                  WilayaInfo(45, "النعامة", 33.2667, -0.3167),
+                  WilayaInfo(46, "عين تموشنت", 35.2975, -1.1404),
+                  WilayaInfo(47, "غرداية", 32.4909, 3.6735),
+                  WilayaInfo(48, "غليزان", 35.7373, 0.5560),
+                  WilayaInfo(49, "تيميمون", 29.2639, 0.2310),
+                  WilayaInfo(50, "برج باجي مختار", 21.3275, 0.9539),
+                  WilayaInfo(51, "أولاد جلال", 34.4333, 5.0667),
+                  WilayaInfo(52, "بني عباس", 30.1322, -2.1667),
+                  WilayaInfo(53, "عين صالح", 27.1935, 2.4607),
+                  WilayaInfo(54, "عين قزام", 19.5667, 5.7667),
+                  WilayaInfo(55, "تقرت", 33.1053, 6.0580),
+                  WilayaInfo(56, "جانت", 24.5542, 9.4850),
+                  WilayaInfo(57, "المغير", 33.9500, 5.9167),
+                  WilayaInfo(58, "المنيعة", 30.5792, 2.8792)
+              )
+
+              fun getSelectedLocation(context: Context): Triple<String, Double, Double> {
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  val useGps = prefs.getBoolean("use_gps_loc", false)
+                  if (useGps) {
+                      val lat = prefs.getFloat("gps_lat", 36.3650f).toDouble()
+                      val lng = prefs.getFloat("gps_lng", 6.6147f).toDouble()
+                      val name = prefs.getString("gps_city_name", "موقعي الحالي (GPS)") ?: "موقعي الحالي (GPS)"
+                      return Triple(name, lat, lng)
+                  }
+                  val code = prefs.getInt("wilaya_code", 25)
+                  val w = all.firstOrNull { it.code == code } ?: all.first { it.code == 25 }
+                  return Triple(w.name, w.lat, w.lng)
+              }
+          }
+
           object ConstantinePrayerCalculator {
-              const val LAT = 36.3650
-              const val LNG = 6.6147
               private const val TIMEZONE = 1.0
               private const val FAJR_ANGLE = 18.0
               private const val ISHA_ANGLE = 17.0
 
-              fun getHijriDateString(): String {
+              fun getHijriDateString(offsetDays: Int = 0): String {
                   return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                      val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                          add(Calendar.DAY_OF_YEAR, offsetDays)
+                      }
                       val islamic = IslamicCalendar()
+                      islamic.timeInMillis = cal.timeInMillis
                       val months = listOf("محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة")
                       val d = islamic.get(IslamicCalendar.DAY_OF_MONTH)
                       val m = months[islamic.get(IslamicCalendar.MONTH).coerceIn(0, 11)]
@@ -282,11 +433,11 @@ jobs:
                   }
               }
 
-              fun getQiblaBearing(): Float {
+              fun getQiblaBearing(lat: Double = 36.3650, lng: Double = 6.6147): Float {
                   val kaabaLat = Math.toRadians(21.4225)
                   val kaabaLng = Math.toRadians(39.8262)
-                  val latRad = Math.toRadians(LAT)
-                  val dLng = kaabaLng - Math.toRadians(LNG)
+                  val latRad = Math.toRadians(lat)
+                  val dLng = kaabaLng - Math.toRadians(lng)
                   val y = sin(dLng) * cos(kaabaLat)
                   val x = cos(latRad) * sin(kaabaLat) - sin(latRad) * cos(kaabaLat) * cos(dLng)
                   return ((Math.toDegrees(atan2(y, x)) + 360.0) % 360.0).toFloat()
@@ -311,12 +462,21 @@ jobs:
                   )
               }
 
-              fun getTodayPrayers(cal: Calendar = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))): List<PrayerTimeItem> {
+              fun getTodayPrayersForContext(context: Context): List<PrayerTimeItem> {
+                  val (_, lat, lng) = AlgeriaWilayas.getSelectedLocation(context)
+                  return getTodayPrayers(lat = lat, lng = lng)
+              }
+
+              fun getTodayPrayers(
+                  cal: Calendar = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")),
+                  lat: Double = 36.3650,
+                  lng: Double = 6.6147
+              ): List<PrayerTimeItem> {
                   val year = cal.get(Calendar.YEAR)
                   val month = cal.get(Calendar.MONTH) + 1
                   val day = cal.get(Calendar.DAY_OF_MONTH)
 
-                  val jd = julianDate(year, month, day) - LNG / 360.0
+                  val jd = julianDate(year, month, day) - lng / 360.0
                   val d = jd - 2451545.0
                   val g = fixAngle(357.529 + 0.98560028 * d)
                   val q = fixAngle(280.459 + 0.98564736 * d)
@@ -326,13 +486,13 @@ jobs:
                   val decl = Math.toDegrees(asin(sin(Math.toRadians(e)) * sin(Math.toRadians(l))))
                   val eqt = q / 15.0 - fixHour(ra)
 
-                  val dhuhr = fixHour(12.0 + TIMEZONE - LNG / 15.0 - eqt) + 2.0 / 60.0
-                  val sunrise = dhuhr - timeDiff(0.833, decl)
-                  val sunset = dhuhr + timeDiff(0.833, decl)
-                  val fajr = dhuhr - timeDiff(FAJR_ANGLE, decl)
-                  val asr = dhuhr + asrTimeDiff(1.0, decl)
+                  val dhuhr = fixHour(12.0 + TIMEZONE - lng / 15.0 - eqt) + 2.0 / 60.0
+                  val sunrise = dhuhr - timeDiff(0.833, decl, lat)
+                  val sunset = dhuhr + timeDiff(0.833, decl, lat)
+                  val fajr = dhuhr - timeDiff(FAJR_ANGLE, decl, lat)
+                  val asr = dhuhr + asrTimeDiff(1.0, decl, lat)
                   val maghrib = sunset + 3.0 / 60.0
-                  val isha = dhuhr + timeDiff(ISHA_ANGLE, decl)
+                  val isha = dhuhr + timeDiff(ISHA_ANGLE, decl, lat)
 
                   return listOf(
                       toItem("fajr", "الفجر", fajr),
@@ -344,15 +504,15 @@ jobs:
                   )
               }
 
-              private fun timeDiff(angle: Double, decl: Double): Double {
-                  val num = -sin(Math.toRadians(angle)) - sin(Math.toRadians(LAT)) * sin(Math.toRadians(decl))
-                  val den = cos(Math.toRadians(LAT)) * cos(Math.toRadians(decl))
+              private fun timeDiff(angle: Double, decl: Double, lat: Double): Double {
+                  val num = -sin(Math.toRadians(angle)) - sin(Math.toRadians(lat)) * sin(Math.toRadians(decl))
+                  val den = cos(Math.toRadians(lat)) * cos(Math.toRadians(decl))
                   return Math.toDegrees(acos((num / den).coerceIn(-1.0, 1.0))) / 15.0
               }
 
-              private fun asrTimeDiff(factor: Double, decl: Double): Double {
-                  val angle = -Math.toDegrees(atan(1.0 / (factor + tan(Math.toRadians(abs(LAT - decl))))))
-                  return timeDiff(angle, decl)
+              private fun asrTimeDiff(factor: Double, decl: Double, lat: Double): Double {
+                  val angle = -Math.toDegrees(atan(1.0 / (factor + tan(Math.toRadians(abs(lat - decl))))))
+                  return timeDiff(angle, decl, lat)
               }
 
               private fun toItem(id: String, name: String, timeHours: Double): PrayerTimeItem {
@@ -376,10 +536,355 @@ jobs:
           }
           EOF
 
-          # 5. محرك Gemini AI المدمج (يتصل بـ Gemini 2.5 Flash + ذكاء سياقي محلي)
+          # 5. محرك الإحصائيات المتقدمة + خريطة 30 يوماً + دروع الـ Streak + بناء «مسجدي الخاص»
+          cat << 'EOF' > app/src/main/java/com/salati/app/StatsAndMosqueEngine.kt
+          package com.salati.app
+
+          import android.content.SharedPreferences
+          import androidx.compose.foundation.Canvas
+          import androidx.compose.foundation.layout.*
+          import androidx.compose.material3.Text
+          import androidx.compose.runtime.Composable
+          import androidx.compose.ui.Alignment
+          import androidx.compose.ui.Modifier
+          import androidx.compose.ui.geometry.CornerRadius
+          import androidx.compose.ui.geometry.Offset
+          import androidx.compose.ui.geometry.Size
+          import androidx.compose.ui.graphics.Brush
+          import androidx.compose.ui.graphics.Color
+          import androidx.compose.ui.graphics.Path
+          import androidx.compose.ui.graphics.drawscope.Stroke
+          import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.unit.dp
+          import androidx.compose.ui.unit.sp
+          import java.text.SimpleDateFormat
+          import java.util.*
+
+          data class DayHeatCell(
+              val dateKey: String,
+              val dayLabel: String,
+              val doneCount: Int,
+              val lateCount: Int
+          )
+
+          data class MosqueStageInfo(
+              val stage: Int,
+              val title: String,
+              val subtitle: String,
+              val nextThreshold: Int,
+              val progress: Float
+          )
+
+          object SalatiStatsManager {
+              fun checkAndProtectDailyStreak(prefs: SharedPreferences): String? {
+                  val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                  val todayKey = sdf.format(Date())
+                  val lastChecked = prefs.getString("last_streak_checked", "") ?: ""
+                  if (lastChecked == todayKey) return null
+
+                  val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                      add(Calendar.DAY_OF_YEAR, -1)
+                  }
+                  val yesterdayKey = sdf.format(cal.time)
+                  val yDone = (prefs.getStringSet("completed_$yesterdayKey", emptySet()) ?: emptySet()).size
+                  var streak = prefs.getInt("streak_count", 1)
+                  var shields = prefs.getInt("freeze_shields", 2)
+                  var bestStreak = prefs.getInt("best_streak", streak)
+                  var alertMsg: String? = null
+
+                  if (lastChecked.isNotEmpty() && yDone < 5 && streak > 0) {
+                      if (shields > 0) {
+                          shields -= 1
+                          alertMsg = "🛡️ فاتتك صلاة أمس، وتم استهلاك درع واحد تلقائياً لحماية سلسلتك ($streak يوم)!"
+                      } else {
+                          if (streak > bestStreak) bestStreak = streak
+                          streak = 0
+                          alertMsg = "انقطعت السلسلة بالأمس لعدم توفر درع حماية. ابدأ بقوة من جديد اليوم!"
+                      }
+                  }
+                  if (streak > bestStreak) bestStreak = streak
+
+                  prefs.edit()
+                      .putString("last_streak_checked", todayKey)
+                      .putInt("streak_count", streak)
+                      .putInt("freeze_shields", shields)
+                      .putInt("best_streak", bestStreak)
+                      .apply()
+
+                  return alertMsg
+              }
+
+              fun computeRank(noorPoints: Int, streak: Int): String {
+                  return when {
+                      noorPoints >= 7000 || streak >= 60 -> "إمام الهمة والعزيمة"
+                      noorPoints >= 3500 || streak >= 30 -> "عمّار المساجد"
+                      noorPoints >= 1500 || streak >= 14 -> "فارس الفجر"
+                      noorPoints >= 500 || streak >= 7 -> "محافظ على الصلوات"
+                      else -> "سالك طريق النور"
+                  }
+              }
+
+              fun get30DayHeatmap(prefs: SharedPreferences): List<DayHeatCell> {
+                  val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                  val dayFmt = SimpleDateFormat("d", Locale.US)
+                  val list = mutableListOf<DayHeatCell>()
+                  for (i in 29 downTo 0) {
+                      val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                          add(Calendar.DAY_OF_YEAR, -i)
+                      }
+                      val key = sdf.format(cal.time)
+                      val done = (prefs.getStringSet("completed_$key", emptySet()) ?: emptySet()).size
+                      val late = (prefs.getStringSet("late_$key", emptySet()) ?: emptySet()).size
+                      list.add(DayHeatCell(key, dayFmt.format(cal.time), done, late))
+                  }
+                  return list
+              }
+
+              fun getPerPrayerStats(prefs: SharedPreferences, days: Int = 30): Map<String, Int> {
+                  val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                  val counts = mutableMapOf("fajr" to 0, "dhuhr" to 0, "asr" to 0, "maghrib" to 0, "isha" to 0)
+                  for (i in 0 until days) {
+                      val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                          add(Calendar.DAY_OF_YEAR, -i)
+                      }
+                      val key = sdf.format(cal.time)
+                      val done = prefs.getStringSet("completed_$key", emptySet()) ?: emptySet()
+                      counts.keys.forEach { pid ->
+                          if (done.contains(pid)) counts[pid] = (counts[pid] ?: 0) + 1
+                      }
+                  }
+                  return counts.mapValues { ((it.value * 100f) / days).toInt().coerceIn(0, 100) }
+              }
+
+              fun getMosqueStage(totalPrayed: Int): MosqueStageInfo {
+                  return when {
+                      totalPrayed < 15 -> MosqueStageInfo(1, "وضع الأساس المبارك", "صلِّ 15 صلاة لبناء الجدران والأقواس", 15, (totalPrayed / 15f).coerceIn(0f, 1f))
+                      totalPrayed < 50 -> MosqueStageInfo(2, "الجدران والأقواس القسنطينية", "صلِّ 50 صلاة لرفع القبة الزمردية", 50, ((totalPrayed - 15) / 35f).coerceIn(0f, 1f))
+                      totalPrayed < 120 -> MosqueStageInfo(3, "القبة الزمردية الذهبية", "صلِّ 120 صلاة لتشييد المئذنة السامقة", 120, ((totalPrayed - 50) / 70f).coerceIn(0f, 1f))
+                      totalPrayed < 250 -> MosqueStageInfo(4, "المئذنة السامقة", "صلِّ 250 صلاة لإضاءة القناديل والزخارف", 250, ((totalPrayed - 120) / 130f).coerceIn(0f, 1f))
+                      totalPrayed < 500 -> MosqueStageInfo(5, "إنارة القناديل الأندلسية", "صلِّ 500 صلاة لاكتمال المسجد الجامع", 500, ((totalPrayed - 250) / 250f).coerceIn(0f, 1f))
+                      else -> MosqueStageInfo(6, "المسجد الجامع المكتمل ✨", "ما شاء الله! مسجدك عامر بالذكر والنور", 500, 1f)
+                  }
+              }
+          }
+
+          @Composable
+          fun MyMosqueCanvas(stage: Int, accent: Color, accentAlt: Color) {
+              Box(modifier = Modifier.fillMaxWidth().height(190.dp), contentAlignment = Alignment.Center) {
+                  Canvas(modifier = Modifier.fillMaxSize()) {
+                      val w = size.width
+                      val h = size.height
+                      val groundY = h * 0.86f
+
+                      // الأرض المباركة والأساس (المرحلة 1+)
+                      drawRoundRect(
+                          brush = Brush.horizontalGradient(listOf(accent.copy(alpha = 0.2f), accent.copy(alpha = 0.55f), accent.copy(alpha = 0.2f))),
+                          topLeft = Offset(w * 0.12f, groundY),
+                          size = Size(w * 0.76f, 10.dp.toPx()),
+                          cornerRadius = CornerRadius(8f, 8f)
+                      )
+
+                      // المرحلة 2+: الجدران والأقواس
+                      if (stage >= 2) {
+                          drawRoundRect(
+                              color = Color.White.copy(alpha = 0.14f),
+                              topLeft = Offset(w * 0.26f, h * 0.52f),
+                              size = Size(w * 0.48f, groundY - h * 0.52f),
+                              cornerRadius = CornerRadius(12f, 12f)
+                          )
+                          drawRoundRect(
+                              color = accent.copy(alpha = 0.65f),
+                              topLeft = Offset(w * 0.26f, h * 0.52f),
+                              size = Size(w * 0.48f, groundY - h * 0.52f),
+                              cornerRadius = CornerRadius(12f, 12f),
+                              style = Stroke(2.dp.toPx())
+                          )
+                          // الباب المقوّس
+                          val doorPath = Path().apply {
+                              moveTo(w * 0.45f, groundY)
+                              lineTo(w * 0.45f, h * 0.68f)
+                              quadraticTo(w * 0.50f, h * 0.59f, w * 0.55f, h * 0.68f)
+                              lineTo(w * 0.55f, groundY)
+                              close()
+                          }
+                          drawPath(doorPath, color = accentAlt.copy(alpha = 0.7f))
+                      }
+
+                      // المرحلة 3+: القبة الزمردية الذهبية
+                      if (stage >= 3) {
+                          val domePath = Path().apply {
+                              moveTo(w * 0.34f, h * 0.52f)
+                              cubicTo(w * 0.34f, h * 0.28f, w * 0.44f, h * 0.24f, w * 0.50f, h * 0.20f)
+                              cubicTo(w * 0.56f, h * 0.24f, w * 0.66f, h * 0.28f, w * 0.66f, h * 0.52f)
+                              close()
+                          }
+                          drawPath(domePath, brush = Brush.verticalGradient(listOf(accentAlt, accent)))
+                          drawLine(accentAlt, Offset(w * 0.50f, h * 0.20f), Offset(w * 0.50f, h * 0.12f), strokeWidth = 2.5.dp.toPx())
+                          drawCircle(accentAlt, radius = 4.dp.toPx(), center = Offset(w * 0.50f, h * 0.10f))
+                      }
+
+                      // المرحلة 4+: المئذنتان
+                      if (stage >= 4) {
+                          listOf(w * 0.20f, w * 0.75f).forEach { mx ->
+                              drawRoundRect(
+                                  color = Color.White.copy(alpha = 0.18f),
+                                  topLeft = Offset(mx, h * 0.26f),
+                                  size = Size(w * 0.055f, groundY - h * 0.26f),
+                                  cornerRadius = CornerRadius(6f, 6f)
+                              )
+                              val spire = Path().apply {
+                                  moveTo(mx - 2f, h * 0.26f)
+                                  lineTo(mx + w * 0.0275f, h * 0.14f)
+                                  lineTo(mx + w * 0.055f + 2f, h * 0.26f)
+                                  close()
+                              }
+                              drawPath(spire, color = accentAlt)
+                          }
+                      }
+
+                      // المرحلة 5+: القناديل المضيئة
+                      if (stage >= 5) {
+                          listOf(0.35f, 0.50f, 0.65f).forEach { px ->
+                              drawCircle(accentAlt.copy(alpha = 0.35f), radius = 12.dp.toPx(), center = Offset(w * px, h * 0.64f))
+                              drawCircle(Color(0xFFFEF08A), radius = 4.dp.toPx(), center = Offset(w * px, h * 0.64f))
+                          }
+                      }
+
+                      // المرحلة 6: الهالة السماوية والنجوم
+                      if (stage >= 6) {
+                          listOf(0.14f to 0.18f, 0.86f to 0.18f, 0.30f to 0.10f, 0.70f to 0.10f).forEach { (sx, sy) ->
+                              drawCircle(accentAlt, radius = 3.dp.toPx(), center = Offset(w * sx, h * sy))
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+
+          # 6. إدارة حساب Gmail والنسخ الاحتياطي السحابي (Google Drive / Cloud JSON Sync)
+          cat << 'EOF' > app/src/main/java/com/salati/app/AccountAndCloudSync.kt
+          package com.salati.app
+
+          import android.content.Context
+          import kotlinx.coroutines.Dispatchers
+          import kotlinx.coroutines.withContext
+          import org.json.JSONArray
+          import org.json.JSONObject
+          import java.io.OutputStreamWriter
+          import java.net.HttpURLConnection
+          import java.net.URL
+
+          object AccountBackupManager {
+              fun exportAllToJson(context: Context): String {
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  val root = JSONObject()
+                  root.put("version", 2)
+                  root.put("exported_at", System.currentTimeMillis())
+                  val data = JSONObject()
+                  prefs.all.forEach { (k, v) ->
+                      when (v) {
+                          is Set<*> -> {
+                              val arr = JSONArray()
+                              v.forEach { arr.put(it.toString()) }
+                              data.put(k, JSONObject().put("type", "set").put("value", arr))
+                          }
+                          is Int -> data.put(k, JSONObject().put("type", "int").put("value", v))
+                          is Long -> data.put(k, JSONObject().put("type", "long").put("value", v))
+                          is Float -> data.put(k, JSONObject().put("type", "float").put("value", v.toDouble()))
+                          is Boolean -> data.put(k, JSONObject().put("type", "bool").put("value", v))
+                          is String -> data.put(k, JSONObject().put("type", "str").put("value", v))
+                      }
+                  }
+                  root.put("prefs", data)
+                  return root.toString(2)
+              }
+
+              fun importFromJson(context: Context, rawJson: String): Boolean {
+                  return try {
+                      val root = JSONObject(rawJson)
+                      val data = root.getJSONObject("prefs")
+                      val editor = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE).edit()
+                      val keys = data.keys()
+                      while (keys.hasNext()) {
+                          val k = keys.next()
+                          val item = data.getJSONObject(k)
+                          when (item.getString("type")) {
+                              "int" -> editor.putInt(k, item.getInt("value"))
+                              "long" -> editor.putLong(k, item.getLong("value"))
+                              "float" -> editor.putFloat(k, item.getDouble("value").toFloat())
+                              "bool" -> editor.putBoolean(k, item.getBoolean("value"))
+                              "str" -> editor.putString(k, item.getString("value"))
+                              "set" -> {
+                                  val arr = item.getJSONArray("value")
+                                  val s = mutableSetOf<String>()
+                                  for (i in 0 until arr.length()) s.add(arr.getString(i))
+                                  editor.putStringSet(k, s)
+                              }
+                          }
+                      }
+                      editor.apply()
+                      true
+                  } catch (_: Exception) {
+                      false
+                  }
+              }
+
+              suspend fun syncToCloudEndpoint(context: Context, cloudBaseUrl: String, accountKey: String): Pair<Boolean, String> = withContext(Dispatchers.IO) {
+                  val cleanUrl = cloudBaseUrl.trim().trimEnd('/')
+                  if (cleanUrl.isEmpty()) return@withContext false to "يرجى إدخال رابط المزامنة السحابية (Firebase RTDB) أولاً"
+                  val safeKey = accountKey.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+                  try {
+                      val url = URL("$cleanUrl/salati_users/$safeKey.json")
+                      val conn = (url.openConnection() as HttpURLConnection).apply {
+                          requestMethod = "PUT"
+                          setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                          doOutput = true
+                          connectTimeout = 10000
+                          readTimeout = 12000
+                      }
+                      val json = exportAllToJson(context)
+                      OutputStreamWriter(conn.outputStream, "UTF-8").use { it.write(json) }
+                      if (conn.responseCode in 200..299) {
+                          true to "تم رفع نسختك الاحتياطية السحابية لحسابك بنجاح ✓"
+                      } else {
+                          false to "تعذر الرفع (رمز الاستجابة: ${conn.responseCode})"
+                      }
+                  } catch (e: Exception) {
+                      false to "تعذر الاتصال بالسحابة: ${e.message ?: "خطأ شبكة"}"
+                  }
+              }
+
+              suspend fun restoreFromCloudEndpoint(context: Context, cloudBaseUrl: String, accountKey: String): Pair<Boolean, String> = withContext(Dispatchers.IO) {
+                  val cleanUrl = cloudBaseUrl.trim().trimEnd('/')
+                  if (cleanUrl.isEmpty()) return@withContext false to "يرجى إدخال رابط المزامنة السحابية أولاً"
+                  val safeKey = accountKey.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+                  try {
+                      val url = URL("$cleanUrl/salati_users/$safeKey.json")
+                      val conn = (url.openConnection() as HttpURLConnection).apply {
+                          requestMethod = "GET"
+                          connectTimeout = 10000
+                          readTimeout = 12000
+                      }
+                      if (conn.responseCode in 200..299) {
+                          val body = conn.inputStream.bufferedReader().readText()
+                          if (body == "null" || body.isBlank()) return@withContext false to "لا توجد نسخة محفوظة لهذا الحساب بعد"
+                          val ok = importFromJson(context, body)
+                          if (ok) true to "تم استرجاع جميع صلواتك وإحصائياتك بنجاح ✓" else false to "تنسيق البيانات غير صالح"
+                      } else {
+                          false to "تعذر الاسترجاع (${conn.responseCode})"
+                      }
+                  } catch (e: Exception) {
+                      false to "تعذر الاتصال بالسحابة: ${e.message ?: "خطأ شبكة"}"
+                  }
+              }
+          }
+          EOF
+
+          # 7. محرك Gemini AI متعدد الجولات (يحفظ المحادثة ويتذكر السياق)
           cat << 'EOF' > app/src/main/java/com/salati/app/GeminiCompanionEngine.kt
           package com.salati.app
 
+          import android.content.Context
           import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.withContext
           import org.json.JSONArray
@@ -394,8 +899,37 @@ jobs:
           )
 
           object GeminiCompanionEngine {
+              fun loadHistory(context: Context): List<ChatMessage> {
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  val raw = prefs.getString("gemini_history", "") ?: ""
+                  if (raw.isBlank()) {
+                      return listOf(
+                          ChatMessage("أهلاً بك! أنا رفيقك الذكي في «صلاتي» ✨\nأتابع تقدمك، صلواتك، مسجدك، ووردك القرآني، وأجيبك بالفصحى أو الدارجة الجزائرية.", false)
+                      )
+                  }
+                  return try {
+                      val arr = JSONArray(raw)
+                      (0 until arr.length()).map { i ->
+                          val o = arr.getJSONObject(i)
+                          ChatMessage(o.getString("text"), o.getBoolean("isUser"))
+                      }
+                  } catch (_: Exception) {
+                      emptyList()
+                  }
+              }
+
+              fun saveHistory(context: Context, messages: List<ChatMessage>) {
+                  val arr = JSONArray()
+                  messages.takeLast(30).forEach { m ->
+                      arr.put(JSONObject().put("text", m.text).put("isUser", m.isUser))
+                  }
+                  context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                      .edit().putString("gemini_history", arr.toString()).apply()
+              }
+
               suspend fun askGemini(
                   userPrompt: String,
+                  history: List<ChatMessage>,
                   apiKey: String,
                   userContextSummary: String
               ): String = withContext(Dispatchers.IO) {
@@ -411,15 +945,22 @@ jobs:
                               readTimeout = 15000
                           }
 
-                          val systemInstruction = "أنت Gemini مدمج كرفيق ومرشد روحي وإسلامي ذكي داخل تطبيق «صلاتي» في قسنطينة، الجزائر. أجب بلغة عربية دافئة، واضحة، ومختصرة، وتفهم الدارجة الجزائرية والفصحى. بيانات المستخدم الحالية: $userContextSummary"
-                          val payload = JSONObject().apply {
-                              put("contents", JSONArray().apply {
-                                  put(JSONObject().apply {
-                                      put("parts", JSONArray().apply {
-                                          put(JSONObject().put("text", "$systemInstruction\n\nسؤال المستخدم: $userPrompt"))
-                                      })
-                                  })
+                          val systemInstruction = "أنت مرشد روحي وإسلامي ذكي داخل تطبيق «صلاتي» في الجزائر. أجب بلغة عربية دافئة، دقيقة، ومختصرة، وتفهم الدارجة الجزائرية والفصحى. بيانات المستخدم الحالية: $userContextSummary"
+                          val contentsArr = JSONArray()
+                          history.takeLast(8).forEach { msg ->
+                              contentsArr.put(JSONObject().apply {
+                                  put("role", if (msg.isUser) "user" else "model")
+                                  put("parts", JSONArray().put(JSONObject().put("text", msg.text)))
                               })
+                          }
+                          contentsArr.put(JSONObject().apply {
+                              put("role", "user")
+                              put("parts", JSONArray().put(JSONObject().put("text", userPrompt)))
+                          })
+
+                          val payload = JSONObject().apply {
+                              put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", systemInstruction))))
+                              put("contents", contentsArr)
                           }
 
                           OutputStreamWriter(conn.outputStream, "UTF-8").use { it.write(payload.toString()) }
@@ -443,21 +984,21 @@ jobs:
                   val lower = q.lowercase()
                   return when {
                       lower.contains("فجر") || lower.contains("نوض") || lower.contains("استيقاظ") ->
-                          "للاستيقاظ لصلاة الفجر في قسنطينة بقوة:\n1. فعّل «منبه الفجر الإلزامي» الذي يرفع الصوت 100% ويتوقف تلقائياً بعد 3 دقائق إذا ذهبت للمسجد.\n2. فعّل «قفل ما قبل الفجر» في تبويب القيود ليغلق الهاتف ليلاً.\n3. اقرأ آية الكرسي وأذكار النوم بنية القيام.\n($ctx)"
+                          "للاستيقاظ لصلاة الفجر بقوة:\n1. فعّل «منبه الفجر الإلزامي» الذي يرفع الصوت 100% ويتوقف تلقائياً بعد 3 دقائق.\n2. فعّل «قفل السهر قبل الفجر» في تبويب القيود.\n3. اقرأ آية الكرسي وأذكار النوم بنية القيام.\n($ctx)"
                       lower.contains("قلق") || lower.contains("حزن") || lower.contains("ضيق") || lower.contains("مقلق") ->
-                          "سلامة قلبك! يقول تعالى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾.\nردّد الآن: «اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل»، وافتح واحة الخشوع لتشغيل صوت المطر الهادئ والتنفس العميق."
+                          "سلامة قلبك! يقول تعالى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾.\nردّد الآن: «اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل»، وشغّل صوت المطر الهادئ في تبويب الذكر."
                       lower.contains("استخارة") ->
                           "صلاة الاستخارة: ركعتان من غير الفريضة، وبعد السلام ترفع يديك وتقول دعاء الاستخارة: «اللهم إني أستخيرك بعلمك وأستقدرك بقدرتك...» وتسمي حاجتك، ثم تمضي لما ييسره الله لك."
-                      lower.contains("وضوء") ->
-                          "فرائض الوضوء: النية، غسل الوجه، غسل اليدين إلى المرفقين، مسح الرأس، غسل الرجلين إلى الكعبين، والترتيب والموالاة. راجع الدليل الكامل في تبويب «تعلّم»."
+                      lower.contains("قضاء") || lower.contains("فائت") ->
+                          "لقضاء الصلوات الفائتة بانتظام: افتح «دفتر القضاء» في تبويب الذكر والقرآن، وصلِّ صلاةً فائتة مع كل فريضة حاضرة حتى يبرأ ذمتك بإذن الله."
                       else ->
-                          "أنا معك دائماً داخل «صلاتي»! حالياً: $ctx.\nاسألني عن أي حكم في الصلاة، أذكار الصباح والمساء، كيفية الخشوع، أو ضع مفتاح Gemini API المجاني في الأعلى لتفعيل الذكاء السحابي المفتوح بلا حدود."
+                          "أنا معك دائماً داخل «صلاتي»! حالياً: $ctx.\nاسألني عن أي حكم في الصلاة، أذكار الصباح والمساء، خطة الورد القرآني، أو اربط مفتاح Gemini API في الأعلى لتفعيل الذكاء السحابي المفتوح."
                   }
               }
           }
           EOF
 
-          # 6. الويدجت + إشعارات الأذان
+          # 8. الويدجت + إشعارات الأذان بصوت روحاني + وضع المسجد DND + إعادة الجدولة اليومية وعند الإقلاع
           cat << 'EOF' > app/src/main/java/com/salati/app/WidgetAndAdhan.kt
           package com.salati.app
 
@@ -468,10 +1009,17 @@ jobs:
           import android.content.ComponentName
           import android.content.Context
           import android.content.Intent
+          import android.media.AudioAttributes
+          import android.media.AudioFormat
+          import android.media.AudioTrack
           import android.media.RingtoneManager
           import android.os.Build
           import android.widget.RemoteViews
+          import java.text.SimpleDateFormat
           import java.util.*
+          import kotlin.concurrent.thread
+          import kotlin.math.PI
+          import kotlin.math.sin
 
           class SalatiWidgetProvider : AppWidgetProvider() {
               override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
@@ -488,12 +1036,14 @@ jobs:
                   private fun updateWidget(context: Context, mgr: AppWidgetManager, widgetId: Int) {
                       val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
                       val streak = prefs.getInt("streak_count", 1)
+                      val (cityName, lat, lng) = AlgeriaWilayas.getSelectedLocation(context)
                       val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))
                       val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-                      val fards = ConstantinePrayerCalculator.getTodayPrayers().filter { it.id != "sunrise" }
+                      val fards = ConstantinePrayerCalculator.getTodayPrayers(cal, lat, lng).filter { it.id != "sunrise" }
                       val next = fards.firstOrNull { it.totalMinutes() > nowMin } ?: fards.first()
 
                       val views = RemoteViews(context.packageName, R.layout.salati_widget).apply {
+                          setTextViewText(R.id.widget_title, "صَـلَاتِـي • $cityName")
                           setTextViewText(R.id.widget_streak, "🔥 $streak يوم")
                           setTextViewText(R.id.widget_next_prayer, "الصلاة القادمة: ${next.arabicName}")
                           setTextViewText(R.id.widget_next_time, "موعد الأذان: ${next.formatted()}")
@@ -505,12 +1055,49 @@ jobs:
               }
           }
 
+          object MosqueDndManager {
+              fun activateSilentMode(context: Context, minutes: Int = 15): Boolean {
+                  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
+                  val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                  if (!nm.isNotificationPolicyAccessGranted) return false
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  prefs.edit().putInt("prev_dnd_filter", nm.currentInterruptionFilter).apply()
+                  nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALARMS)
+
+                  val alarmMgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                  val pi = PendingIntent.getBroadcast(context, 955, Intent(context, MosqueDndRestoreReceiver::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                  val triggerAt = System.currentTimeMillis() + minutes * 60_000L
+                  try {
+                      alarmMgr.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
+                  } catch (_: SecurityException) {
+                      alarmMgr.set(AlarmManager.RTC_WAKEUP, triggerAt, pi)
+                  }
+                  return true
+              }
+
+              fun restoreSilentMode(context: Context) {
+                  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+                  val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                  if (!nm.isNotificationPolicyAccessGranted) return
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  val prev = prefs.getInt("prev_dnd_filter", NotificationManager.INTERRUPTION_FILTER_ALL)
+                  nm.setInterruptionFilter(prev)
+              }
+          }
+
+          class MosqueDndRestoreReceiver : BroadcastReceiver() {
+              override fun onReceive(context: Context, intent: Intent?) {
+                  MosqueDndManager.restoreSilentMode(context)
+              }
+          }
+
           object AdhanScheduler {
               fun scheduleDailyAdhans(context: Context) {
                   val alarmMgr = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-                  val fards = ConstantinePrayerCalculator.getTodayPrayers().filter { it.id != "sunrise" }
+                  val fards = ConstantinePrayerCalculator.getTodayPrayersForContext(context).filter { it.id != "sunrise" }
                   fards.forEachIndexed { idx, prayer ->
                       val intent = Intent(context, AdhanNotificationReceiver::class.java).apply {
+                          putExtra("prayer_id", prayer.id)
                           putExtra("prayer_name", prayer.arabicName)
                           putExtra("prayer_time", prayer.formatted())
                       }
@@ -527,14 +1114,77 @@ jobs:
                           alarmMgr.set(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pi)
                       }
                   }
+                  // جدولة التجديد اليومي التلقائي بعد منتصف الليل (00:05)
+                  val midIntent = Intent(context, MidnightRescheduleReceiver::class.java)
+                  val midPi = PendingIntent.getBroadcast(context, 899, midIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                  val midCal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
+                      set(Calendar.HOUR_OF_DAY, 0)
+                      set(Calendar.MINUTE, 5)
+                      set(Calendar.SECOND, 0)
+                      add(Calendar.DAY_OF_YEAR, 1)
+                  }
+                  try {
+                      alarmMgr.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, midCal.timeInMillis, midPi)
+                  } catch (_: SecurityException) {
+                      alarmMgr.set(AlarmManager.RTC_WAKEUP, midCal.timeInMillis, midPi)
+                  }
+              }
+          }
+
+          class MidnightRescheduleReceiver : BroadcastReceiver() {
+              override fun onReceive(context: Context, intent: Intent?) {
+                  AdhanScheduler.scheduleDailyAdhans(context)
+                  FajrAlarmScheduler.scheduleNextFajr(context)
+                  SalatiWidgetProvider.updateAllWidgets(context)
+              }
+          }
+
+          class BootCompletedReceiver : BroadcastReceiver() {
+              override fun onReceive(context: Context, intent: Intent?) {
+                  AdhanScheduler.scheduleDailyAdhans(context)
+                  FajrAlarmScheduler.scheduleNextFajr(context)
+                  SalatiWidgetProvider.updateAllWidgets(context)
+              }
+          }
+
+          class AdhanActionReceiver : BroadcastReceiver() {
+              override fun onReceive(context: Context, intent: Intent?) {
+                  val pid = intent?.getStringExtra("prayer_id") ?: return
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
+                  val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+                  val completed = (prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()).toMutableSet()
+                  if (!completed.contains(pid)) {
+                      completed.add(pid)
+                      val total = prefs.getInt("total_prayed", 0) + 1
+                      val onTime = prefs.getInt("on_time_count", 0) + 1
+                      val pts = prefs.getInt("noor_points", 150) + 50
+                      var streak = prefs.getInt("streak_count", 1)
+                      if (completed.size == 5) streak += 1
+                      prefs.edit()
+                          .putStringSet("completed_$todayKey", completed)
+                          .putInt("total_prayed", total)
+                          .putInt("on_time_count", onTime)
+                          .putInt("noor_points", pts)
+                          .putInt("streak_count", streak)
+                          .apply()
+                      SalatiWidgetProvider.updateAllWidgets(context)
+                  }
+                  val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                  nm.cancel(pid.hashCode())
               }
           }
 
           class AdhanNotificationReceiver : BroadcastReceiver() {
               override fun onReceive(context: Context, intent: Intent?) {
+                  val pid = intent?.getStringExtra("prayer_id") ?: "dhuhr"
                   val name = intent?.getStringExtra("prayer_name") ?: "الصلاة"
                   val time = intent?.getStringExtra("prayer_time") ?: ""
+                  val prefs = context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
                   SalatiWidgetProvider.updateAllWidgets(context)
+
+                  if (prefs.getBoolean("auto_mosque_dnd", false)) {
+                      MosqueDndManager.activateSilentMode(context, 15)
+                  }
 
                   val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                   val channelId = "salati_adhan_channel"
@@ -544,27 +1194,67 @@ jobs:
                   }
 
                   val openPi = PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-                  val notif = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                  val doneIntent = Intent(context, AdhanActionReceiver::class.java).apply { putExtra("prayer_id", pid) }
+                  val donePi = PendingIntent.getBroadcast(context, pid.hashCode(), doneIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+                  val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                       Notification.Builder(context, channelId)
                   } else {
                       @Suppress("DEPRECATION")
                       Notification.Builder(context)
-                  }.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+                  }
+                  @Suppress("DEPRECATION")
+                  val notif = builder
+                      .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                       .setContentTitle("حان الآن موعد صلاة $name ($time)")
                       .setContentText("حيّ على الصلاة — افتح «صلاتي» لتأكيد صلاتك")
                       .setContentIntent(openPi)
+                      .addAction(android.R.drawable.ic_menu_save, "أتممت الصلاة ✓", donePi)
                       .setAutoCancel(true)
                       .build()
 
-                  nm.notify(name.hashCode(), notif)
-                  try {
-                      RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))?.play()
-                  } catch (_: Exception) {}
+                  nm.notify(pid.hashCode(), notif)
+
+                  if (prefs.getBoolean("adhan_takbir_tone", true)) {
+                      playSpiritualChime()
+                  } else {
+                      try {
+                          RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))?.play()
+                      } catch (_: Exception) {}
+                  }
+              }
+
+              private fun playSpiritualChime() {
+                  thread {
+                      try {
+                          val sr = 22050
+                          val notes = doubleArrayOf(392.0, 440.0, 523.25, 587.33, 523.25, 440.0)
+                          val totalSamples = sr * 3
+                          val buf = ShortArray(totalSamples)
+                          for (i in 0 until totalSamples) {
+                              val t = i.toDouble() / sr
+                              val note = notes[((t * 2.0).toInt()).coerceAtMost(notes.lastIndex)]
+                              val env = sin((t * 2.0 % 1.0) * PI)
+                              val sample = (sin(2.0 * PI * note * t) + 0.3 * sin(4.0 * PI * note * t)) * env
+                              buf[i] = (sample * 14000.0).toInt().coerceIn(-32767, 32767).toShort()
+                          }
+                          val track = AudioTrack.Builder()
+                              .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT).build())
+                              .setAudioFormat(AudioFormat.Builder().setSampleRate(sr).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                              .setBufferSizeInBytes(buf.size * 2)
+                              .setTransferMode(AudioTrack.MODE_STATIC)
+                              .build()
+                          track.write(buf, 0, buf.size)
+                          track.play()
+                          Thread.sleep(3200)
+                          track.release()
+                      } catch (_: Exception) {}
+                  }
               }
           }
           EOF
 
-          # 7. خدمة القيود «الواعرين» (3 مستويات صرامة: مؤقت 4 دقائق + 10 تسبيحات + حظر الإعدادات + قفل السهر قبل الفجر)
+          # 9. خدمة القيود «الواعرين» المحدثة (3 مستويات + قفل حديدي محصن)
           cat << 'EOF' > app/src/main/java/com/salati/app/SalatiBlockerService.kt
           package com.salati.app
 
@@ -619,7 +1309,7 @@ jobs:
 
                   val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))
                   val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-                  val prayers = ConstantinePrayerCalculator.getTodayPrayers()
+                  val prayers = ConstantinePrayerCalculator.getTodayPrayersForContext(this)
                   val fajrMin = prayers.first().totalMinutes()
 
                   val isPreFajrWindow = preFajrLock && nowMin < fajrMin
@@ -661,9 +1351,14 @@ jobs:
                   val isPreFajr = intent.getBooleanExtra("is_pre_fajr", false)
                   val prefs = getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
                   val level = prefs.getInt("blocker_level", 1)
+                  val eA = (13..24).random()
+                  val eB = (4..8).random()
+                  val eAns = (eA * eB).toString()
 
                   setContent {
                       var tasbihCount by remember { mutableIntStateOf(0) }
+                      var showEmergencyDialog by remember { mutableStateOf(false) }
+                      var emergencyInput by remember { mutableStateOf("") }
                       var nowSec by remember {
                           val c = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers"))
                           mutableIntStateOf(c.get(Calendar.HOUR_OF_DAY) * 3600 + c.get(Calendar.MINUTE) * 60 + c.get(Calendar.SECOND))
@@ -681,6 +1376,31 @@ jobs:
                       val remainingWaitSec = (requiredSec - elapsedSec).coerceAtLeast(0)
                       val requiredTasbih = if (level >= 1 && !isPreFajr) 10 else 0
                       val canUnlock = !isPreFajr && remainingWaitSec == 0 && tasbihCount >= requiredTasbih
+
+                      if (showEmergencyDialog) {
+                          AlertDialog(
+                              onDismissRequest = { showEmergencyDialog = false },
+                              containerColor = Color(0xFF0F172A),
+                              title = { Text("كسر الطوارئ (-200 نقطة نور)", color = Color(0xFFF87171), fontWeight = FontWeight.Black) },
+                              text = {
+                                  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                      Text("حل المعادلة لفتح 3 دقائق طارئة فقط: $eA × $eB = ?", color = Color.White)
+                                      OutlinedTextField(value = emergencyInput, onValueChange = { emergencyInput = it }, singleLine = true)
+                                  }
+                              },
+                              confirmButton = {
+                                  Button(onClick = {
+                                      if (emergencyInput.trim() == eAns) {
+                                          val pts = (prefs.getInt("noor_points", 150) - 200).coerceAtLeast(0)
+                                          prefs.edit().putInt("noor_points", pts).putLong("snooze_until", System.currentTimeMillis() + 3 * 60 * 1000L).apply()
+                                          finish()
+                                      }
+                                  }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444))) {
+                                      Text("تأكيد الكسر", color = Color.White)
+                                  }
+                              }
+                          )
+                      }
 
                       CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                           Box(
@@ -752,7 +1472,15 @@ jobs:
                                               val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
                                               val updated = (prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()).toMutableSet()
                                               updated.add(prayerId)
-                                              prefs.edit().putStringSet("completed_$todayKey", updated).apply()
+                                              val total = prefs.getInt("total_prayed", 0) + 1
+                                              val onTime = prefs.getInt("on_time_count", 0) + 1
+                                              val pts = prefs.getInt("noor_points", 150) + 50
+                                              prefs.edit()
+                                                  .putStringSet("completed_$todayKey", updated)
+                                                  .putInt("total_prayed", total)
+                                                  .putInt("on_time_count", onTime)
+                                                  .putInt("noor_points", pts)
+                                                  .apply()
                                               SalatiWidgetProvider.updateAllWidgets(this@BlockOverlayActivity)
                                               finish()
                                           },
@@ -780,12 +1508,8 @@ jobs:
                                   }
 
                                   if (level == 2) {
-                                      TextButton(onClick = {
-                                          val pts = (prefs.getInt("noor_points", 150) - 100).coerceAtLeast(0)
-                                          prefs.edit().putInt("noor_points", pts).putLong("snooze_until", System.currentTimeMillis() + 3 * 60 * 1000L).apply()
-                                          finish()
-                                      }) {
-                                          Text("كسر طارئ لمدة 3 دقائق (-100 نقطة نور ⚠️)", color = Color(0xFFF87171), fontSize = 12.sp)
+                                      TextButton(onClick = { showEmergencyDialog = true }) {
+                                          Text("كسر طارئ محصّن (-200 نقطة نور ⚠️)", color = Color(0xFFF87171), fontSize = 12.sp)
                                       }
                                   }
                               }
@@ -796,7 +1520,7 @@ jobs:
           }
           EOF
 
-          # 8. منبه الفجر المطور جذرياً (رفع الصوت 100% + تدرج Crescendo + 3 نغمات روحانية عذبة + إيقاف تلقائي بعد 3 دقائق + تحدي إلزامي بلا أي زر تخطي)
+          # 10. منبه الفجر الإلزامي المطور (مرتبط بالولاية المختارة + صوت 100% + إيقاف تلقائي بعد 3 دقائق)
           cat << 'EOF' > app/src/main/java/com/salati/app/FajrAlarmManager.kt
           package com.salati.app
 
@@ -856,7 +1580,7 @@ jobs:
                   val intent = Intent(context, FajrAlarmReceiver::class.java)
                   val pi = PendingIntent.getBroadcast(context, 707, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-                  val fajr = ConstantinePrayerCalculator.getTodayPrayers().first()
+                  val fajr = ConstantinePrayerCalculator.getTodayPrayersForContext(context).first()
                   val cal = Calendar.getInstance(TimeZone.getTimeZone("Africa/Algiers")).apply {
                       set(Calendar.HOUR_OF_DAY, fajr.hour)
                       set(Calendar.MINUTE, fajr.minute)
@@ -891,17 +1615,14 @@ jobs:
 
                   val prefs = getSharedPreferences("salati_prefs", Context.MODE_PRIVATE)
                   val challengeMode = prefs.getInt("fajr_challenge", 0)
-                  val toneStyle = prefs.getInt("fajr_tone_style", 0) // 0=نداء الفجر العذب, 1=أجراس السحر الذهبية, 2=نبض الاستيقاظ القوي, 3=نغمة مخصصة من الهاتف
+                  val toneStyle = prefs.getInt("fajr_tone_style", 0)
                   val customUriStr = prefs.getString("fajr_custom_uri", "") ?: ""
+                  val (cityName, _, _) = AlgeriaWilayas.getSelectedLocation(this)
 
-                  // 1. إجبار رفع مستوى صوت المنبه إلى أقصى درجة (100%)
                   val audioMgr = getSystemService(Context.AUDIO_SERVICE) as AudioManager
                   val maxVol = audioMgr.getStreamMaxVolume(AudioManager.STREAM_ALARM)
-                  try {
-                      audioMgr.setStreamVolume(AudioManager.STREAM_ALARM, maxVol, 0)
-                  } catch (_: Exception) {}
+                  try { audioMgr.setStreamVolume(AudioManager.STREAM_ALARM, maxVol, 0) } catch (_: Exception) {}
 
-                  // تشغيل نغمة الهاتف المخصصة إذا اختارها المستخدم
                   if (toneStyle == 3 && customUriStr.isNotEmpty()) {
                       try {
                           customRingtone = RingtoneManager.getRingtone(this, Uri.parse(customUriStr))?.apply {
@@ -932,7 +1653,6 @@ jobs:
                           if (challengeMode == 2 && shakeProgress >= 1f) stopAndClose()
                       }
 
-                      // 2. مؤقت الإيقاف التلقائي للأمان (180 ثانية = 3 دقائق) إذا نهض المستخدم وذهب للمسجد دون لمس الهاتف
                       LaunchedEffect(ringing) {
                           while (ringing) {
                               delay(1000)
@@ -942,13 +1662,10 @@ jobs:
                               if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                   vib?.vibrate(VibrationEffect.createOneShot(450, VibrationEffect.DEFAULT_AMPLITUDE))
                               }
-                              if (elapsedSeconds >= 180) {
-                                  stopAndClose()
-                              }
+                              if (elapsedSeconds >= 180) stopAndClose()
                           }
                       }
 
-                      // 3. مُركّب نغمات الفجر الروحانية القوية مع تدرج Crescendo (من 45% إلى 100%)
                       LaunchedEffect(ringing, toneStyle) {
                           if (ringing && (toneStyle != 3 || customRingtone == null)) {
                               withContext(Dispatchers.IO) {
@@ -962,11 +1679,10 @@ jobs:
                                       .build()
                                   track.play()
 
-                                  // مقامات موسيقية روحانية عذبة ومرتفعة الوضوح
                                   val melodies = listOf(
-                                      doubleArrayOf(523.25, 659.25, 783.99, 1046.50, 783.99, 659.25), // نداء الفجر العذب (C Major Arpeggio)
-                                      doubleArrayOf(587.33, 739.99, 880.00, 1174.66, 880.00, 739.99), // أجراس السحر الذهبية
-                                      doubleArrayOf(880.00, 1046.50, 880.00, 1174.66, 880.00, 1318.51) // نبض الاستيقاظ القوي
+                                      doubleArrayOf(523.25, 659.25, 783.99, 1046.50, 783.99, 659.25),
+                                      doubleArrayOf(587.33, 739.99, 880.00, 1174.66, 880.00, 739.99),
+                                      doubleArrayOf(880.00, 1046.50, 880.00, 1174.66, 880.00, 1318.51)
                                   )
                                   val notes = melodies[toneStyle.coerceIn(0, 2)]
                                   var sampleIndex = 0L
@@ -999,7 +1715,7 @@ jobs:
                                   verticalArrangement = Arrangement.spacedBy(16.dp)
                               ) {
                                   Text("الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color(0xFFFBBF24), textAlign = TextAlign.Center)
-                                  Text("حان الآن موعد صلاة الفجر في قسنطينة", color = Color.White, fontSize = 15.sp)
+                                  Text("حان الآن موعد صلاة الفجر في $cityName", color = Color.White, fontSize = 15.sp)
                                   Text("إيقاف تلقائي للأمان بعد: ${180 - elapsedSeconds} ثانية", color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp)
 
                                   when (challengeMode) {
@@ -1047,12 +1763,14 @@ jobs:
           }
           EOF
 
-          # 9. الواجهة الرئيسية الكاملة (Just Pray + خلفيات متحركة + Gemini AI + الذكر الشامل + تعلّم + القيود الواعرين + منبه الفجر المطور + الحساب والأيقونات)
+          # 11. الواجهة الرئيسية المتكاملة (58 ولاية + مسجدي + إحصائيات 30 يوم + Gmail ومزامنة + ذكر وقرآن وقضاء + 12 أيقونة مطورة + 12 سمة)
           cat << 'EOF' > app/src/main/java/com/salati/app/MainActivity.kt
           package com.salati.app
 
           import android.Manifest
+          import android.accounts.AccountManager
           import android.app.AlarmManager
+          import android.app.NotificationManager
           import android.content.ComponentName
           import android.content.Context
           import android.content.Intent
@@ -1062,6 +1780,7 @@ jobs:
           import android.hardware.SensorEvent
           import android.hardware.SensorEventListener
           import android.hardware.SensorManager
+          import android.location.LocationManager
           import android.media.AudioFormat
           import android.media.AudioManager
           import android.media.AudioTrack
@@ -1160,11 +1879,13 @@ jobs:
                       CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                           MaterialTheme(colorScheme = darkColorScheme(primary = theme.accent, background = theme.bgTop)) {
                               if (!onboarded) {
-                                  OnboardingWizard(theme = theme, onFinish = { userName, goal ->
+                                  OnboardingWizard(theme = theme, onFinish = { userName, gmail, wilayaCode, goal ->
                                       val syncCode = "SL-" + (100000..999999).random()
                                       prefs.edit()
                                           .putBoolean("onboarded", true)
-                                          .putString("user_name", userName.ifBlank { "مسلم قسنطيني" })
+                                          .putString("user_name", userName.ifBlank { "مسلم جزائري" })
+                                          .putString("user_gmail", gmail.trim())
+                                          .putInt("wilaya_code", wilayaCode)
                                           .putString("sync_code", syncCode)
                                           .putString("user_goal", goal)
                                           .putInt("freeze_shields", 2)
@@ -1192,42 +1913,79 @@ jobs:
           }
 
           @Composable
-          fun OnboardingWizard(theme: CyberTheme, onFinish: (String, String) -> Unit) {
+          fun OnboardingWizard(theme: CyberTheme, onFinish: (String, String, Int, String) -> Unit) {
               var userName by remember { mutableStateOf("") }
+              var userGmail by remember { mutableStateOf("") }
+              var selectedWilaya by remember { mutableIntStateOf(25) }
               var selectedGoal by remember { mutableStateOf("الاستيقاظ لصلاة الفجر يومياً") }
               val goals = listOf(
                   "الاستيقاظ لصلاة الفجر يومياً",
                   "قطع إدمان الهاتف وقت الصلاة",
-                  "بناء مسجدي الخاص عبر الالتزام 30 يوماً",
+                  "بناء مسجدي الخاص عبر الالتزام المستمر",
                   "أداء كل الصلوات الخمس في وقتها"
               )
-              Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom))).padding(24.dp), contentAlignment = Alignment.Center) {
+
+              val gmailPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+                  val email = res.data?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME)
+                  if (!email.isNullOrBlank()) {
+                      userGmail = email
+                      if (userName.isBlank()) userName = email.substringBefore("@")
+                  }
+              }
+
+              Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom))).padding(18.dp), contentAlignment = Alignment.Center) {
                   Column(
-                      modifier = Modifier.clip(RoundedCornerShape(30.dp)).background(Color.White.copy(alpha = 0.07f)).border(1.dp, theme.accent.copy(alpha = 0.45f), RoundedCornerShape(30.dp)).padding(24.dp),
+                      modifier = Modifier.verticalScroll(rememberScrollState()).clip(RoundedCornerShape(30.dp)).background(Color.White.copy(alpha = 0.07f)).border(1.dp, theme.accent.copy(alpha = 0.45f), RoundedCornerShape(30.dp)).padding(20.dp),
                       horizontalAlignment = Alignment.CenterHorizontally,
-                      verticalArrangement = Arrangement.spacedBy(14.dp)
+                      verticalArrangement = Arrangement.spacedBy(12.dp)
                   ) {
-                      Text("مرحباً بك في صَـلَاتِـي", fontSize = 26.sp, fontWeight = FontWeight.Black, color = Color.White)
-                      Text("رفيقك الذكي المدعوم بـ Gemini للالتزام بالصلاة في قسنطينة.", color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center, fontSize = 13.sp)
-                      OutlinedTextField(
-                          value = userName,
-                          onValueChange = { userName = it },
-                          label = { Text("اسمك أو لقبك") },
-                          singleLine = true,
+                      Text("مرحباً بك في صَـلَاتِـي", fontSize = 25.sp, fontWeight = FontWeight.Black, color = Color.White)
+                      Text("رفيقك الذكي للالتزام بالصلاة عبر 58 ولاية جزائرية.", color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center, fontSize = 13.sp)
+
+                      OutlinedButton(
+                          onClick = {
+                              val i = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                  AccountManager.newChooseAccountIntent(null, null, arrayOf("com.google"), null, null, null, null)
+                              } else {
+                                  @Suppress("DEPRECATION")
+                                  AccountManager.newChooseAccountIntent(null, null, arrayOf("com.google"), false, null, null, null, null)
+                              }
+                              try { gmailPicker.launch(i) } catch (_: Exception) {}
+                          },
+                          shape = CircleShape,
                           modifier = Modifier.fillMaxWidth()
-                      )
+                      ) {
+                          Icon(Icons.Default.Email, contentDescription = null, tint = theme.accentAlt)
+                          Spacer(modifier = Modifier.width(8.dp))
+                          Text(if (userGmail.isEmpty()) "ربط سريع بحساب Gmail الخاص بك" else "تم الربط: $userGmail ✓", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                      }
+
+                      OutlinedTextField(value = userName, onValueChange = { userName = it }, label = { Text("اسمك أو لقبك") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                      OutlinedTextField(value = userGmail, onValueChange = { userGmail = it }, label = { Text("بريد Gmail (اختياري للمزامنة)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+
+                      Text("اختر ولايتك (${AlgeriaWilayas.all.first { it.code == selectedWilaya }.name}):", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.align(Alignment.Start))
+                      Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                          AlgeriaWilayas.all.forEach { w ->
+                              val sel = w.code == selectedWilaya
+                              Box(modifier = Modifier.clip(CircleShape).background(if (sel) theme.accent else Color.White.copy(alpha = 0.08f)).clickable { selectedWilaya = w.code }.padding(horizontal = 12.dp, vertical = 7.dp)) {
+                                  Text("${w.code} ${w.name}", color = if (sel) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                              }
+                          }
+                      }
+
                       goals.forEach { goal ->
                           val active = selectedGoal == goal
                           Row(
-                              modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (active) theme.accent.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.04f)).border(1.dp, if (active) theme.accent else Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).clickable { selectedGoal = goal }.padding(12.dp),
+                              modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (active) theme.accent.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.04f)).border(1.dp, if (active) theme.accent else Color.White.copy(alpha = 0.1f), RoundedCornerShape(14.dp)).clickable { selectedGoal = goal }.padding(10.dp),
                               verticalAlignment = Alignment.CenterVertically
                           ) {
                               Icon(if (active) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (active) theme.accent else Color.White.copy(alpha = 0.5f))
-                              Spacer(modifier = Modifier.width(10.dp))
-                              Text(goal, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                              Spacer(modifier = Modifier.width(8.dp))
+                              Text(goal, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                           }
                       }
-                      Button(onClick = { onFinish(userName, selectedGoal) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth().height(54.dp)) {
+
+                      Button(onClick = { onFinish(userName, userGmail, selectedWilaya, selectedGoal) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                           Text("ابدأ الآن (+150 نقطة نور هدية ✨)", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 14.sp)
                       }
                   }
@@ -1247,23 +2005,41 @@ jobs:
               val context = LocalContext.current
               val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
               var selectedTab by remember { mutableIntStateOf(0) }
+              var refreshTick by remember { mutableIntStateOf(0) }
 
               val todayKey = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
-              var userName by remember { mutableStateOf(prefs.getString("user_name", "مسلم قسنطيني") ?: "مسلم قسنطيني") }
-              var streak by remember { mutableIntStateOf(prefs.getInt("streak_count", 1)) }
-              var shields by remember { mutableIntStateOf(prefs.getInt("freeze_shields", 2)) }
-              var noorPoints by remember { mutableIntStateOf(prefs.getInt("noor_points", 150)) }
-              var activeRank by remember { mutableStateOf(prefs.getString("active_rank", "سالك طريق النور") ?: "سالك طريق النور") }
-              var totalPrayed by remember { mutableIntStateOf(prefs.getInt("total_prayed", 5)) }
-              var onTimeCount by remember { mutableIntStateOf(prefs.getInt("on_time_count", 4)) }
-              var completedSet by remember { mutableStateOf(prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()) }
-              var lateSet by remember { mutableStateOf(prefs.getStringSet("late_$todayKey", emptySet()) ?: emptySet()) }
-              var activeAlias by remember { mutableStateOf(prefs.getString("active_icon", "com.salati.app.Icon01") ?: "com.salati.app.Icon01") }
+              var streakAlert by remember { mutableStateOf<String?>(null) }
 
-              val prayers = remember { ConstantinePrayerCalculator.getTodayPrayers() }
-              val nightTimes = remember { ConstantinePrayerCalculator.getNightTimes(prayers) }
-              val hijriDate = remember { ConstantinePrayerCalculator.getHijriDateString() }
-              val fardPrayers = remember { prayers.filter { it.id != "sunrise" } }
+              var userName by remember(refreshTick) { mutableStateOf(prefs.getString("user_name", "مسلم جزائري") ?: "مسلم جزائري") }
+              var userGmail by remember(refreshTick) { mutableStateOf(prefs.getString("user_gmail", "") ?: "") }
+              var wilayaCode by remember(refreshTick) { mutableIntStateOf(prefs.getInt("wilaya_code", 25)) }
+              var hijriOffset by remember(refreshTick) { mutableIntStateOf(prefs.getInt("hijri_offset", 0)) }
+              var streak by remember(refreshTick) { mutableIntStateOf(prefs.getInt("streak_count", 1)) }
+              var bestStreak by remember(refreshTick) { mutableIntStateOf(prefs.getInt("best_streak", 1)) }
+              var shields by remember(refreshTick) { mutableIntStateOf(prefs.getInt("freeze_shields", 2)) }
+              var noorPoints by remember(refreshTick) { mutableIntStateOf(prefs.getInt("noor_points", 150)) }
+              var totalPrayed by remember(refreshTick) { mutableIntStateOf(prefs.getInt("total_prayed", 5)) }
+              var onTimeCount by remember(refreshTick) { mutableIntStateOf(prefs.getInt("on_time_count", 4)) }
+              var completedSet by remember(refreshTick) { mutableStateOf(prefs.getStringSet("completed_$todayKey", emptySet()) ?: emptySet()) }
+              var lateSet by remember(refreshTick) { mutableStateOf(prefs.getStringSet("late_$todayKey", emptySet()) ?: emptySet()) }
+              var activeAlias by remember(refreshTick) { mutableStateOf(prefs.getString("active_icon", "com.salati.app.Icon01") ?: "com.salati.app.Icon01") }
+
+              LaunchedEffect(Unit) {
+                  val msg = SalatiStatsManager.checkAndProtectDailyStreak(prefs)
+                  if (msg != null) {
+                      streakAlert = msg
+                      streak = prefs.getInt("streak_count", 1)
+                      shields = prefs.getInt("freeze_shields", 0)
+                      bestStreak = prefs.getInt("best_streak", streak)
+                  }
+              }
+
+              val activeRank = remember(noorPoints, streak) { SalatiStatsManager.computeRank(noorPoints, streak) }
+              val (cityName, curLat, curLng) = remember(wilayaCode, refreshTick) { AlgeriaWilayas.getSelectedLocation(context) }
+              val prayers = remember(wilayaCode, refreshTick) { ConstantinePrayerCalculator.getTodayPrayers(lat = curLat, lng = curLng) }
+              val nightTimes = remember(prayers) { ConstantinePrayerCalculator.getNightTimes(prayers) }
+              val hijriDate = remember(hijriOffset) { ConstantinePrayerCalculator.getHijriDateString(hijriOffset) }
+              val fardPrayers = remember(prayers) { prayers.filter { it.id != "sunrise" } }
 
               var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
               LaunchedEffect(Unit) { while (true) { delay(1000); nowMillis = System.currentTimeMillis() } }
@@ -1277,6 +2053,20 @@ jobs:
               val infiniteTransition = rememberInfiniteTransition(label = "live_bg")
               val animPhase by infiniteTransition.animateFloat(initialValue = 0f, targetValue = 360f, animationSpec = infiniteRepeatable(tween(45000, easing = LinearEasing)), label = "rot")
               val starTwinkle by infiniteTransition.animateFloat(initialValue = 0.25f, targetValue = 0.9f, animationSpec = infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "twinkle")
+
+              if (streakAlert != null) {
+                  AlertDialog(
+                      onDismissRequest = { streakAlert = null },
+                      containerColor = Color(0xFF0F172A),
+                      title = { Text("حماية السلسلة", color = theme.accentAlt, fontWeight = FontWeight.Black) },
+                      text = { Text(streakAlert!!, color = Color.White, fontSize = 14.sp) },
+                      confirmButton = {
+                          Button(onClick = { streakAlert = null }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent)) {
+                              Text("الحمد لله ✓", color = Color.Black, fontWeight = FontWeight.Bold)
+                          }
+                      }
+                  )
+              }
 
               Box(modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(theme.bgTop, theme.bgBottom)))) {
                   Canvas(modifier = Modifier.fillMaxSize()) {
@@ -1302,10 +2092,10 @@ jobs:
                               ) {
                                   val navs = listOf(
                                       Triple("الرئيسية", Icons.Default.Home, 0),
-                                      Triple("الذكر", Icons.Default.AutoStories, 1),
-                                      Triple("Gemini", Icons.Default.AutoAwesome, 2),
-                                      Triple("القيود", Icons.Default.Lock, 3),
-                                      Triple("تعلّم", Icons.Default.School, 4),
+                                      Triple("إحصائيات", Icons.Default.BarChart, 1),
+                                      Triple("الذكر", Icons.Default.AutoStories, 2),
+                                      Triple("Gemini", Icons.Default.AutoAwesome, 3),
+                                      Triple("القيود", Icons.Default.Lock, 4),
                                       Triple("حسابي", Icons.Default.Person, 5)
                                   )
                                   navs.forEach { (label, icon, idx) ->
@@ -1334,6 +2124,7 @@ jobs:
                                   theme = theme,
                                   animPhase = animPhase,
                                   userName = userName,
+                                  cityName = cityName,
                                   hijriDate = hijriDate,
                                   activeRank = activeRank,
                                   prayers = prayers,
@@ -1346,9 +2137,9 @@ jobs:
                                   totalPrayed = totalPrayed,
                                   onTimeCount = onTimeCount,
                                   completedSet = completedSet,
-                                  lateSet = lateSet,
-                                  onOpenBlocker = { selectedTab = 3 },
-                                  onOpenGemini = { selectedTab = 2 },
+                                  onOpenStats = { selectedTab = 1 },
+                                  onOpenBlocker = { selectedTab = 4 },
+                                  onOpenGemini = { selectedTab = 3 },
                                   onLogPrayer = { id, isOnTime ->
                                       val updated = completedSet.toMutableSet()
                                       val updatedLate = lateSet.toMutableSet()
@@ -1380,26 +2171,47 @@ jobs:
                                           .apply()
                                       if (!wasAllDone && updated.size == 5) {
                                           streak += 1
+                                          if (streak > bestStreak) bestStreak = streak
                                           noorPoints += 100
                                           if (streak % 7 == 0) shields += 1
-                                          prefs.edit().putInt("streak_count", streak).putInt("noor_points", noorPoints).putInt("freeze_shields", shields).apply()
+                                          prefs.edit().putInt("streak_count", streak).putInt("best_streak", bestStreak).putInt("noor_points", noorPoints).putInt("freeze_shields", shields).apply()
                                       }
                                       SalatiWidgetProvider.updateAllWidgets(context)
                                   }
                               )
-                              1 -> FullDhikrAndMeditationTab(theme)
-                              2 -> GeminiAiIntegratedTab(
+                              1 -> StatsAndMosqueTab(
                                   theme = theme,
-                                  userContext = "المستخدم: $userName، اللقب: $activeRank، الـ Streak: $streak يوم، أتم اليوم ${completedSet.size}/5 صلوات، الصلاة القادمة في قسنطينة: ${nextPrayer.arabicName} (${nextPrayer.formatted()})"
+                                  streak = streak,
+                                  bestStreak = bestStreak,
+                                  totalPrayed = totalPrayed,
+                                  onTimeCount = onTimeCount,
+                                  noorPoints = noorPoints,
+                                  activeRank = activeRank
                               )
-                              3 -> HardcoreBlockerAndFajrTab(theme, prayers.first())
-                              4 -> LearnAndQiblaTab(theme)
-                              5 -> AccountIconsAndThemesTab(
+                              2 -> FullDhikrQuranAndQadaTab(theme)
+                              3 -> GeminiAiIntegratedTab(
+                                  theme = theme,
+                                  userContext = "المستخدم: $userName، الولاية: $cityName، اللقب: $activeRank، الـ Streak: $streak يوم، أتم اليوم ${completedSet.size}/5 صلوات، الصلاة القادمة: ${nextPrayer.arabicName} (${nextPrayer.formatted()})"
+                              )
+                              4 -> HardcoreBlockerAndFajrTab(theme, prayers.first())
+                              5 -> AccountWilayaQiblaIconsTab(
                                   theme = theme,
                                   themeIdx = themeIdx,
                                   onThemeChange = onThemeChange,
                                   userName = userName,
                                   onNameChange = { n -> userName = n; prefs.edit().putString("user_name", n).apply() },
+                                  userGmail = userGmail,
+                                  onGmailChange = { g -> userGmail = g; prefs.edit().putString("user_gmail", g).apply() },
+                                  wilayaCode = wilayaCode,
+                                  onWilayaChange = { code ->
+                                      wilayaCode = code
+                                      prefs.edit().putInt("wilaya_code", code).putBoolean("use_gps_loc", false).apply()
+                                      AdhanScheduler.scheduleDailyAdhans(context)
+                                      FajrAlarmScheduler.scheduleNextFajr(context)
+                                      SalatiWidgetProvider.updateAllWidgets(context)
+                                  },
+                                  hijriOffset = hijriOffset,
+                                  onHijriOffsetChange = { off -> hijriOffset = off; prefs.edit().putInt("hijri_offset", off).apply() },
                                   noorPoints = noorPoints,
                                   shields = shields,
                                   onBuyShield = {
@@ -1418,7 +2230,8 @@ jobs:
                                           val st = if (name == alias) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                                           pm.setComponentEnabledSetting(ComponentName(context.packageName, name), st, PackageManager.DONT_KILL_APP)
                                       }
-                                  }
+                                  },
+                                  onFullReload = { refreshTick += 1 }
                               )
                           }
                           Spacer(modifier = Modifier.height(10.dp))
@@ -1432,6 +2245,7 @@ jobs:
               theme: CyberTheme,
               animPhase: Float,
               userName: String,
+              cityName: String,
               hijriDate: String,
               activeRank: String,
               prayers: List<PrayerTimeItem>,
@@ -1444,12 +2258,14 @@ jobs:
               totalPrayed: Int,
               onTimeCount: Int,
               completedSet: Set<String>,
-              lateSet: Set<String>,
+              onOpenStats: () -> Unit,
               onOpenBlocker: () -> Unit,
               onOpenGemini: () -> Unit,
               onLogPrayer: (String, Boolean) -> Unit
           ) {
+              val context = LocalContext.current
               var dialogPrayer by remember { mutableStateOf<PrayerTimeItem?>(null) }
+              var dndToast by remember { mutableStateOf("") }
 
               if (dialogPrayer != null) {
                   val p = dialogPrayer!!
@@ -1473,8 +2289,8 @@ jobs:
 
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                   Column {
-                      Text("أهلاً $userName", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
-                      Text("🏅 $activeRank • $hijriDate", fontSize = 11.sp, color = theme.accent, fontWeight = FontWeight.Bold)
+                      Text("أهلاً $userName", fontSize = 21.sp, fontWeight = FontWeight.Black, color = Color.White)
+                      Text("🏅 $activeRank • $cityName • $hijriDate", fontSize = 11.sp, color = theme.accent, fontWeight = FontWeight.Bold)
                   }
                   Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                       Box(modifier = Modifier.clip(CircleShape).background(theme.accent.copy(alpha = 0.16f)).border(1.dp, theme.accent.copy(alpha = 0.5f), CircleShape).padding(horizontal = 10.dp, vertical = 6.dp)) {
@@ -1486,8 +2302,8 @@ jobs:
                   }
               }
 
-              Box(modifier = Modifier.fillMaxWidth().height(190.dp), contentAlignment = Alignment.Center) {
-                  Canvas(modifier = Modifier.size(185.dp)) {
+              Box(modifier = Modifier.fillMaxWidth().height(185.dp).clickable { onOpenStats() }, contentAlignment = Alignment.Center) {
+                  Canvas(modifier = Modifier.size(180.dp)) {
                       rotate(animPhase) {
                           drawCircle(theme.accent.copy(alpha = 0.14f), radius = size.minDimension * 0.48f, style = Stroke(2.dp.toPx()))
                           for (i in 0 until 8) {
@@ -1500,7 +2316,7 @@ jobs:
                       drawCircle(Brush.sweepGradient(listOf(theme.accent, theme.accentAlt, theme.accent)), radius = size.minDimension * 0.40f, style = Stroke(6.dp.toPx()))
                   }
                   Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                      Text("$streak", fontSize = 54.sp, fontWeight = FontWeight.Black, color = Color.White)
+                      Text("$streak", fontSize = 52.sp, fontWeight = FontWeight.Black, color = Color.White)
                       Text("يوم على التوالي 🔥", fontSize = 13.sp, color = theme.accentAlt, fontWeight = FontWeight.Bold)
                   }
               }
@@ -1512,7 +2328,7 @@ jobs:
               ) {
                   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                       Column {
-                          Text("هدفك التالي في قسنطينة", color = Color(0xFF082F49), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                          Text("هدفك التالي في $cityName", color = Color(0xFF082F49), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                           Text("${nextPrayer.arabicName} بعد $countdownText", color = Color(0xFF04130D), fontWeight = FontWeight.Black, fontSize = 20.sp)
                           Text("استعد للصلاة • موعد الأذان ${nextPrayer.formatted()}", color = Color(0xFF082F49), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                       }
@@ -1553,20 +2369,12 @@ jobs:
                           horizontalAlignment = Alignment.CenterHorizontally,
                           verticalArrangement = Arrangement.SpaceBetween
                       ) {
-                          Text(
-                              if (isDone) "✓" else if (isNext) "⏳" else "",
-                              color = Color.White,
-                              fontWeight = FontWeight.Black,
-                              fontSize = 14.sp
-                          )
+                          Text(if (isDone) "✓" else if (isNext) "⏳" else "", color = Color.White, fontWeight = FontWeight.Black, fontSize = 14.sp)
                           Column(horizontalAlignment = Alignment.CenterHorizontally) {
                               Text(prayer.arabicName, color = Color.White, fontWeight = FontWeight.Black, fontSize = 13.sp)
                               Text(prayer.formatted(), color = Color.White.copy(alpha = 0.9f), fontWeight = FontWeight.Bold, fontSize = 11.sp)
                               Spacer(modifier = Modifier.height(6.dp))
-                              Box(
-                                  modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape)
-                                      .background(if (isDone) Color(0xFF10B981) else Color.White.copy(alpha = 0.25f))
-                              )
+                              Box(modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape).background(if (isDone) Color(0xFF10B981) else Color.White.copy(alpha = 0.25f)))
                           }
                       }
                   }
@@ -1589,50 +2397,173 @@ jobs:
                   }
               }
 
-              Text("أدواتك السريعة", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.White)
-              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  Button(
+                      onClick = {
+                          if (MosqueDndManager.activateSilentMode(context, 15)) {
+                              dndToast = "تم تفعيل وضع المسجد (كتم الهاتف 15 دقيقة) 🕌"
+                          } else {
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                  context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
+                              }
+                          }
+                      },
+                      colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF064E3B)),
+                      shape = RoundedCornerShape(18.dp),
+                      modifier = Modifier.weight(1f).height(50.dp)
+                  ) {
+                      Icon(Icons.Default.VolumeOff, contentDescription = null, tint = theme.accent, modifier = Modifier.size(17.dp))
+                      Spacer(modifier = Modifier.width(5.dp))
+                      Text("وضع المسجد", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                  }
                   Button(
                       onClick = onOpenBlocker,
                       colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E3A5F)),
                       shape = RoundedCornerShape(18.dp),
-                      modifier = Modifier.weight(1f).height(52.dp)
+                      modifier = Modifier.weight(1f).height(50.dp)
                   ) {
-                      Icon(Icons.Default.Lock, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
-                      Spacer(modifier = Modifier.width(6.dp))
-                      Text("القيود والمنبه", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                      Icon(Icons.Default.Lock, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(17.dp))
+                      Spacer(modifier = Modifier.width(5.dp))
+                      Text("القيود", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                   }
                   Button(
                       onClick = onOpenGemini,
                       colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E3A5F)),
                       shape = RoundedCornerShape(18.dp),
-                      modifier = Modifier.weight(1f).height(52.dp)
+                      modifier = Modifier.weight(1f).height(50.dp)
                   ) {
-                      Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(18.dp))
-                      Spacer(modifier = Modifier.width(6.dp))
-                      Text("اسأل Gemini", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                      Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(17.dp))
+                      Spacer(modifier = Modifier.width(5.dp))
+                      Text("Gemini", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                   }
+              }
+              if (dndToast.isNotEmpty()) {
+                  Text(dndToast, color = theme.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
               }
 
               GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f)) {
                   Text("قال الله تعالى في القرآن:", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                   Spacer(modifier = Modifier.height(6.dp))
                   Text(
-                      "﴿وَلَا تَكُونُوا كَالَّذِينَ نَسُوا اللَّهَ فَأَنسَاهُمْ أَنفُسَهُمْ ۚ أُولَٰئِكَ هُمُ الْفَاسِقُونَ﴾",
+                      "﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ﴾",
                       color = Color.White,
                       fontSize = 17.sp,
                       fontWeight = FontWeight.Black,
                       textAlign = TextAlign.Center,
                       modifier = Modifier.fillMaxWidth()
                   )
-                  Text("سورة الحشر — الآية 19", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
               }
           }
 
           @Composable
-          fun FullDhikrAndMeditationTab(theme: CyberTheme) {
+          fun StatsAndMosqueTab(
+              theme: CyberTheme,
+              streak: Int,
+              bestStreak: Int,
+              totalPrayed: Int,
+              onTimeCount: Int,
+              noorPoints: Int,
+              activeRank: String
+          ) {
               val context = LocalContext.current
+              val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
+              val heatmap = remember(totalPrayed) { SalatiStatsManager.get30DayHeatmap(prefs) }
+              val prayerStats = remember(totalPrayed) { SalatiStatsManager.getPerPrayerStats(prefs) }
+              val mosqueInfo = remember(totalPrayed) { SalatiStatsManager.getMosqueStage(totalPrayed) }
+              val onTimePct = if (totalPrayed > 0) (onTimeCount * 100 / totalPrayed) else 100
+
+              Text("إحصائياتي ومسجدي الخاص", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+
+              // بطاقة مسجدي الخاص التفاعلية
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.55f), glowTint = theme.accent.copy(alpha = 0.12f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column {
+                          Text("مسجدي الخاص (المرحلة ${mosqueInfo.stage}/6)", color = theme.accentAlt, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                          Text(mosqueInfo.title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                      }
+                      Text("$totalPrayed صلاة", color = theme.accent, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                  }
+                  MyMosqueCanvas(stage = mosqueInfo.stage, accent = theme.accent, accentAlt = theme.accentAlt)
+                  LinearProgressIndicator(progress = { mosqueInfo.progress }, modifier = Modifier.fillMaxWidth().height(10.dp).clip(CircleShape), color = theme.accentAlt)
+                  Spacer(modifier = Modifier.height(6.dp))
+                  Text(mosqueInfo.subtitle, color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+              }
+
+              // مؤشرات سريعة
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  GlassCard(modifier = Modifier.weight(1f), borderColor = theme.accent.copy(alpha = 0.4f)) {
+                      Text("أطول سلسلة", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp)
+                      Text("🔥 $bestStreak يوم", color = theme.accentAlt, fontWeight = FontWeight.Black, fontSize = 17.sp)
+                  }
+                  GlassCard(modifier = Modifier.weight(1f), borderColor = theme.accent.copy(alpha = 0.4f)) {
+                      Text("في وقتها", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp)
+                      Text("⏱️ $onTimePct%", color = theme.accent, fontWeight = FontWeight.Black, fontSize = 17.sp)
+                  }
+                  GlassCard(modifier = Modifier.weight(1f), borderColor = theme.accent.copy(alpha = 0.4f)) {
+                      Text("الرتبة الحالية", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp)
+                      Text(activeRank, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                  }
+              }
+
+              // خريطة الالتزام الشهرية (30 يوماً)
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
+                  Text("خريطة الالتزام لآخر 30 يوماً", color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                  Text("الأخضر الداكن = 5/5 صلوات • الفاتح = جزئي • الرمادي = فائت", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                  Spacer(modifier = Modifier.height(10.dp))
+                  heatmap.chunked(6).forEach { rowCells ->
+                      Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                          rowCells.forEach { cell ->
+                              val bg = when {
+                                  cell.doneCount >= 5 -> theme.accent
+                                  cell.doneCount >= 3 -> theme.accent.copy(alpha = 0.45f)
+                                  cell.doneCount >= 1 -> theme.accentAlt.copy(alpha = 0.35f)
+                                  else -> Color.White.copy(alpha = 0.08f)
+                              }
+                              Box(
+                                  modifier = Modifier.weight(1f).height(34.dp).clip(RoundedCornerShape(8.dp)).background(bg),
+                                  contentAlignment = Alignment.Center
+                              ) {
+                                  Text("${cell.dayLabel} (${cell.doneCount})", color = if (cell.doneCount >= 5) Color.Black else Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                              }
+                          }
+                      }
+                  }
+              }
+
+              // نسبة الالتزام لكل فرض
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
+                  Text("تفصيل الالتزام حسب كل صلاة (30 يوماً)", color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp)
+                  Spacer(modifier = Modifier.height(8.dp))
+                  val names = listOf("fajr" to "الفجر", "dhuhr" to "الظهر", "asr" to "العصر", "maghrib" to "المغرب", "isha" to "العشاء")
+                  names.forEach { (id, label) ->
+                      val pct = prayerStats[id] ?: 0
+                      Column(modifier = Modifier.padding(vertical = 4.dp)) {
+                          Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                              Text(label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                              Text("$pct%", color = theme.accent, fontWeight = FontWeight.Black, fontSize = 13.sp)
+                          }
+                          Spacer(modifier = Modifier.height(4.dp))
+                          LinearProgressIndicator(progress = { pct / 100f }, modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape), color = if (id == "fajr") theme.accentAlt else theme.accent)
+                      }
+                  }
+              }
+          }
+
+          @Composable
+          fun FullDhikrQuranAndQadaTab(theme: CyberTheme) {
+              val context = LocalContext.current
+              val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
+              var subMode by remember { mutableIntStateOf(0) } // 0=الأذكار, 1=الورد القرآني, 2=دفتر القضاء
               var categoryIdx by remember { mutableIntStateOf(0) }
               var calmSoundPlaying by remember { mutableStateOf(false) }
+
+              var quranPages by remember { mutableIntStateOf(prefs.getInt("quran_total_pages", 0)) }
+              var quranGoal by remember { mutableIntStateOf(prefs.getInt("quran_daily_goal", 4)) }
+              var qadaFajr by remember { mutableIntStateOf(prefs.getInt("qada_fajr", 0)) }
+              var qadaDhuhr by remember { mutableIntStateOf(prefs.getInt("qada_dhuhr", 0)) }
+              var qadaAsr by remember { mutableIntStateOf(prefs.getInt("qada_asr", 0)) }
+              var qadaMaghrib by remember { mutableIntStateOf(prefs.getInt("qada_maghrib", 0)) }
+              var qadaIsha by remember { mutableIntStateOf(prefs.getInt("qada_isha", 0)) }
 
               LaunchedEffect(calmSoundPlaying) {
                   if (calmSoundPlaying) {
@@ -1658,93 +2589,154 @@ jobs:
                   }
               }
 
-              val categories = listOf("أذكار الصباح", "أذكار المساء", "بعد الصلاة", "أذكار النوم", "الرقية والأدعية")
-              val dhikrBank = listOf(
-                  listOf(
-                      Triple("أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...", "يُقال في الصباح لحفظ اليوم كله", 1),
-                      Triple("اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", "دعاء استفتاح الصباح", 1),
-                      Triple("سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (100 مرة)", "حُطّت خطاياه وإن كانت مثل زبد البحر", 100),
-                      Triple("بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ (3 مرات)", "حصن من كل بلاء ومكروه", 3)
-                  ),
-                  listOf(
-                      Triple("أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...", "يُقال عند دخول المساء", 1),
-                      Triple("أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (3 مرات)", "حماية تامة في الليل", 3),
-                      Triple("اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ أَنَّكَ أَنْتَ اللَّهُ...", "من قالها أربعاً أعتقه الله من النار", 4)
-                  ),
-                  listOf(
-                      Triple("أَسْتَغْفِرُ اللَّهَ (ثلاثاً) — اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ", "مباشرة بعد السلام من الفريضة", 3),
-                      Triple("سُبْحَانَ اللَّهِ (33) • الْحَمْدُ لِلَّهِ (33) • اللَّهُ أَكْبَرُ (33)", "تسبيح دبر كل صلاة", 33),
-                      Triple("آيَةُ الْكُرْسِيِّ: ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...﴾", "لم يمنعه من دخول الجنة إلا الموت", 1)
-                  ),
-                  listOf(
-                      Triple("بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "دعاء النوم النبوي", 1),
-                      Triple("قراءة سورة الإخلاص والمعوذتين (3 مرات) والمسح على الجسد", "سنة النبي ﷺ قبل النوم", 3),
-                      Triple("اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ (3 مرات)", "عند وضع الرأس على الوسادة", 3)
-                  ),
-                  listOf(
-                      Triple("اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ", "دعاء تفريج الكرب والضيق", 3),
-                      Triple("لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "دعاء ذي النون للاستجابة", 7),
-                      Triple("رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "أجمع دعاء في القرآن", 3)
+              Text("موسوعة الذكر، القرآن والقضاء", fontSize = 21.sp, fontWeight = FontWeight.Black, color = Color.White)
+
+              Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  listOf("الأذكار والتأمل", "الورد القرآني", "دفتر القضاء").forEachIndexed { idx, label ->
+                      val sel = subMode == idx
+                      Box(modifier = Modifier.weight(1f).clip(CircleShape).background(if (sel) theme.accent else Color.White.copy(alpha = 0.08f)).clickable { subMode = idx }.padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+                          Text(label, color = if (sel) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                      }
+                  }
+              }
+
+              if (subMode == 0) {
+                  val categories = listOf("أذكار الصباح", "أذكار المساء", "بعد الصلاة", "أذكار النوم", "الرقية والأدعية")
+                  val dhikrBank = listOf(
+                      listOf(
+                          Triple("أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ...", "يُقال في الصباح لحفظ اليوم كله", 1),
+                          Triple("سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (100 مرة)", "حُطّت خطاياه وإن كانت مثل زبد البحر", 100),
+                          Triple("بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ (3 مرات)", "حصن من كل بلاء ومكروه", 3)
+                      ),
+                      listOf(
+                          Triple("أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ...", "يُقال عند دخول المساء", 1),
+                          Triple("أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (3 مرات)", "حماية تامة في الليل", 3)
+                      ),
+                      listOf(
+                          Triple("أَسْتَغْفِرُ اللَّهَ (ثلاثاً) — اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ", "مباشرة بعد السلام من الفريضة", 3),
+                          Triple("سُبْحَانَ اللَّهِ (33) • الْحَمْدُ لِلَّهِ (33) • اللَّهُ أَكْبَرُ (33)", "تسبيح دبر كل صلاة", 33),
+                          Triple("آيَةُ الْكُرْسِيِّ: ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...﴾", "لم يمنعه من دخول الجنة إلا الموت", 1)
+                      ),
+                      listOf(
+                          Triple("بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "دعاء النوم النبوي", 1),
+                          Triple("قراءة سورة الإخلاص والمعوذتين (3 مرات)", "سنة النبي ﷺ قبل النوم", 3)
+                      ),
+                      listOf(
+                          Triple("اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ", "دعاء تفريج الكرب والضيق", 3),
+                          Triple("لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "دعاء ذي النون للاستجابة", 7)
+                      )
                   )
-              )
+                  val currentList = dhikrBank[categoryIdx]
+                  var itemIdx by remember(categoryIdx) { mutableIntStateOf(0) }
+                  var count by remember(categoryIdx, itemIdx) { mutableIntStateOf(0) }
+                  val currentDhikr = currentList[itemIdx.coerceIn(0, currentList.lastIndex)]
 
-              val currentList = dhikrBank[categoryIdx]
-              var itemIdx by remember(categoryIdx) { mutableIntStateOf(0) }
-              var count by remember(categoryIdx, itemIdx) { mutableIntStateOf(0) }
-              val currentDhikr = currentList[itemIdx.coerceIn(0, currentList.lastIndex)]
-
-              Text("موسوعة الذكر والتأمل الشاملة", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
-
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f)) {
-                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                      Column(modifier = Modifier.weight(1f)) {
-                          Text("واحة التأمل وصوت المطر الهادئ", color = Color.White, fontWeight = FontWeight.Bold)
-                          Text("شغّل صوت السكينة أثناء قراءة الأذكار والتدبر", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp)
-                      }
-                      Button(
-                          onClick = { calmSoundPlaying = !calmSoundPlaying },
-                          colors = ButtonDefaults.buttonColors(containerColor = if (calmSoundPlaying) theme.accentAlt else theme.accent),
-                          shape = CircleShape
-                      ) {
-                          Text(if (calmSoundPlaying) "إيقاف ⏸" else "تشغيل 🌧️", color = Color.Black, fontWeight = FontWeight.Black)
+                  GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f)) {
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                          Column(modifier = Modifier.weight(1f)) {
+                              Text("واحة التأمل وصوت المطر الهادئ", color = Color.White, fontWeight = FontWeight.Bold)
+                              Text("شغّل صوت السكينة أثناء الذكر", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp)
+                          }
+                          Button(onClick = { calmSoundPlaying = !calmSoundPlaying }, colors = ButtonDefaults.buttonColors(containerColor = if (calmSoundPlaying) theme.accentAlt else theme.accent), shape = CircleShape) {
+                              Text(if (calmSoundPlaying) "إيقاف ⏸" else "تشغيل 🌧️", color = Color.Black, fontWeight = FontWeight.Black)
+                          }
                       }
                   }
-              }
 
-              Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                  categories.forEachIndexed { idx, title ->
-                      val sel = categoryIdx == idx
-                      Box(
-                          modifier = Modifier.clip(CircleShape).background(if (sel) theme.accent else Color.White.copy(alpha = 0.08f)).clickable { categoryIdx = idx }.padding(horizontal = 14.dp, vertical = 8.dp)
-                      ) {
-                          Text(title, color = if (sel) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                  Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                      categories.forEachIndexed { idx, title ->
+                          val sel = categoryIdx == idx
+                          Box(modifier = Modifier.clip(CircleShape).background(if (sel) theme.accent else Color.White.copy(alpha = 0.08f)).clickable { categoryIdx = idx }.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                              Text(title, color = if (sel) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                          }
                       }
                   }
-              }
 
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f), glowTint = theme.accent.copy(alpha = 0.12f)) {
-                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                      Text("${categories[categoryIdx]} (${itemIdx + 1}/${currentList.size})", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                      Text(currentDhikr.first, fontSize = 21.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
-                      Text(currentDhikr.second, fontSize = 12.sp, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
+                  GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f), glowTint = theme.accent.copy(alpha = 0.12f)) {
+                      Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                          Text("${categories[categoryIdx]} (${itemIdx + 1}/${currentList.size})", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                          Text(currentDhikr.first, fontSize = 20.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
+                          Text(currentDhikr.second, fontSize = 12.sp, color = Color.White.copy(alpha = 0.7f), textAlign = TextAlign.Center)
 
-                      Box(
-                          modifier = Modifier.size(130.dp).clip(CircleShape).background(theme.accent.copy(alpha = 0.2f)).border(2.dp, theme.accent, CircleShape).clickable {
-                              @Suppress("DEPRECATION")
-                              val vib = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) vib?.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE))
-                              if (count + 1 >= currentDhikr.third) {
-                                  count = 0
-                                  itemIdx = (itemIdx + 1) % currentList.size
-                              } else {
-                                  count += 1
+                          Box(
+                              modifier = Modifier.size(126.dp).clip(CircleShape).background(theme.accent.copy(alpha = 0.2f)).border(2.dp, theme.accent, CircleShape).clickable {
+                                  @Suppress("DEPRECATION")
+                                  val vib = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) vib?.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE))
+                                  if (count + 1 >= currentDhikr.third) {
+                                      count = 0; itemIdx = (itemIdx + 1) % currentList.size
+                                  } else {
+                                      count += 1
+                                  }
+                              },
+                              contentAlignment = Alignment.Center
+                          ) {
+                              Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                  Text("$count / ${currentDhikr.third}", fontSize = 23.sp, fontWeight = FontWeight.Black, color = Color.White)
+                                  Text("اضغط للتسبيح", fontSize = 11.sp, color = theme.accent)
                               }
-                          },
-                          contentAlignment = Alignment.Center
-                      ) {
-                          Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                              Text("$count / ${currentDhikr.third}", fontSize = 24.sp, fontWeight = FontWeight.Black, color = Color.White)
-                              Text("اضغط للتسبيح", fontSize = 11.sp, color = theme.accent)
+                          }
+                      }
+                  }
+              } else if (subMode == 1) {
+                  val khatmaPct = ((quranPages % 604) * 100 / 604)
+                  val khatmaCount = quranPages / 604
+                  GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f)) {
+                      Text("تتبع الختمة والورد اليومي", color = theme.accentAlt, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                      Text("قرأت حتى الآن: $quranPages صفحة (${khatmaCount} ختمات مكتملة)", color = Color.White, fontSize = 13.sp)
+                      Spacer(modifier = Modifier.height(10.dp))
+                      LinearProgressIndicator(progress = { (quranPages % 604) / 604f }, modifier = Modifier.fillMaxWidth().height(12.dp).clip(CircleShape), color = theme.accent)
+                      Text("تقدم الختمة الحالية: $khatmaPct% (${quranPages % 604} / 604 صفحة)", color = theme.accent, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                      Spacer(modifier = Modifier.height(12.dp))
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                          Button(onClick = { quranPages += 1; prefs.edit().putInt("quran_total_pages", quranPages).apply() }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), modifier = Modifier.weight(1f)) {
+                              Text("+1 صفحة", color = Color.Black, fontWeight = FontWeight.Black)
+                          }
+                          Button(onClick = { quranPages += 5; prefs.edit().putInt("quran_total_pages", quranPages).apply() }, colors = ButtonDefaults.buttonColors(containerColor = theme.accentAlt), modifier = Modifier.weight(1f)) {
+                              Text("+5 صفحات", color = Color.Black, fontWeight = FontWeight.Black)
+                          }
+                          OutlinedButton(onClick = { quranPages = (quranPages - 1).coerceAtLeast(0); prefs.edit().putInt("quran_total_pages", quranPages).apply() }) {
+                              Text("-1", color = Color.White)
+                          }
+                      }
+                      Spacer(modifier = Modifier.height(10.dp))
+                      Text("الهدف اليومي: $quranGoal صفحات يومياً", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
+                      Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                          listOf(2, 4, 10, 20).forEach { g ->
+                              Box(modifier = Modifier.clip(CircleShape).background(if (quranGoal == g) theme.accent else Color.White.copy(alpha = 0.08f)).clickable { quranGoal = g; prefs.edit().putInt("quran_daily_goal", g).apply() }.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                                  Text("$g ص", color = if (quranGoal == g) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                              }
+                          }
+                      }
+                  }
+              } else {
+                  val totalQada = qadaFajr + qadaDhuhr + qadaAsr + qadaMaghrib + qadaIsha
+                  GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = Color(0xFFF59E0B).copy(alpha = 0.5f)) {
+                      Text("دفتر قضاء الصلوات الفائتة", color = theme.accentAlt, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                      Text("إجمالي المتبقي في ذمتك: $totalQada صلاة — صلِّ فائتة مع كل فريضة لتصفيتها.", color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp)
+                  }
+                  val qadaItems = listOf(
+                      Triple("صلاة الفجر", qadaFajr) { v: Int -> qadaFajr = v; prefs.edit().putInt("qada_fajr", v).apply() },
+                      Triple("صلاة الظهر", qadaDhuhr) { v: Int -> qadaDhuhr = v; prefs.edit().putInt("qada_dhuhr", v).apply() },
+                      Triple("صلاة العصر", qadaAsr) { v: Int -> qadaAsr = v; prefs.edit().putInt("qada_asr", v).apply() },
+                      Triple("صلاة المغرب", qadaMaghrib) { v: Int -> qadaMaghrib = v; prefs.edit().putInt("qada_maghrib", v).apply() },
+                      Triple("صلاة العشاء", qadaIsha) { v: Int -> qadaIsha = v; prefs.edit().putInt("qada_isha", v).apply() }
+                  )
+                  qadaItems.forEach { (title, countVal, setter) ->
+                      GlassCard(modifier = Modifier.fillMaxWidth()) {
+                          Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                              Column {
+                                  Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                                  Text("المتبقي: $countVal", color = theme.accentAlt, fontSize = 12.sp)
+                              }
+                              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                  Button(onClick = { if (countVal > 0) setter(countVal - 1) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape) {
+                                      Text("قضيت 1 ✓", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                  }
+                                  OutlinedButton(onClick = { setter(countVal + 1) }, shape = CircleShape) {
+                                      Text("+1", color = Color.White, fontSize = 12.sp)
+                                  }
+                              }
                           }
                       }
                   }
@@ -1761,103 +2753,85 @@ jobs:
               var isLoading by remember { mutableStateOf(false) }
               val scope = rememberCoroutineScope()
 
-              val messages = remember {
-                  mutableStateListOf(
-                      ChatMessage("أهلاً بك! أنا Gemini مدمج معك مباشرة داخل «صلاتي» ✨\nأعرف تقدمك في الصلوات وأستطيع مساعدتك في الفقه، الأذكار، الاستيقاظ للفجر، أو أي سؤال يخطر ببالك.", false)
-                  )
-              }
+              val messages = remember { mutableStateListOf<ChatMessage>().apply { addAll(GeminiCompanionEngine.loadHistory(context)) } }
 
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                   Text("مرشدك الذكي (Gemini AI)", fontSize = 21.sp, fontWeight = FontWeight.Black, color = Color.White)
-                  TextButton(onClick = { showKeyInput = !showKeyInput }) {
-                      Text(if (apiKey.isNotEmpty()) "API متصل ✓" else "ربط مفتاح Gemini", color = theme.accentAlt, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                  Row {
+                      TextButton(onClick = {
+                          messages.clear()
+                          val init = ChatMessage("تم بدء محادثة جديدة! كيف أساعدك اليوم؟", false)
+                          messages.add(init)
+                          GeminiCompanionEngine.saveHistory(context, messages)
+                      }) { Text("مسح", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp) }
+                      TextButton(onClick = { showKeyInput = !showKeyInput }) {
+                          Text(if (apiKey.isNotEmpty()) "API متصل ✓" else "ربط المفتاح", color = theme.accentAlt, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                      }
                   }
               }
 
               if (showKeyInput) {
                   GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.5f)) {
-                      Text("أدخل مفتاح Google Gemini API المجاني (من aistudio.google.com) لتفعيل الذكاء السحابي الكامل:", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
+                      Text("أدخل مفتاح Google Gemini API المجاني (من aistudio.google.com):", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
                       Spacer(modifier = Modifier.height(6.dp))
-                      OutlinedTextField(
-                          value = apiKey,
-                          onValueChange = { apiKey = it; prefs.edit().putString("gemini_api_key", it).apply() },
-                          label = { Text("AIzaSy...") },
-                          singleLine = true,
-                          modifier = Modifier.fillMaxWidth()
-                      )
+                      OutlinedTextField(value = apiKey, onValueChange = { apiKey = it; prefs.edit().putString("gemini_api_key", it).apply() }, label = { Text("AIzaSy...") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                   }
               }
 
               Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                  listOf("كيفاش نوض للفجر غدوة؟", "راني مقلق أعطيني دعاء", "اشرحلي صلاة الاستخارة", "قيّم التزامي اليوم").forEach { quick ->
+                  listOf("كيفاش نوض للفجر غدوة؟", "راني مقلق أعطيني دعاء", "خطة لقضاء الفوائت", "قيّم التزامي اليوم").forEach { quick ->
                       Box(
                           modifier = Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.08f)).border(1.dp, theme.accent.copy(alpha = 0.4f), CircleShape).clickable {
                               if (!isLoading) {
                                   messages.add(ChatMessage(quick, true))
+                                  GeminiCompanionEngine.saveHistory(context, messages)
                                   isLoading = true
                                   scope.launch {
-                                      val ans = GeminiCompanionEngine.askGemini(quick, apiKey, userContext)
+                                      val ans = GeminiCompanionEngine.askGemini(quick, messages.toList(), apiKey, userContext)
                                       messages.add(ChatMessage(ans, false))
+                                      GeminiCompanionEngine.saveHistory(context, messages)
                                       isLoading = false
                                   }
                               }
                           }.padding(horizontal = 12.dp, vertical = 7.dp)
-                      ) {
-                          Text(quick, color = Color.White, fontSize = 11.sp)
-                      }
+                      ) { Text(quick, color = Color.White, fontSize = 11.sp) }
                   }
               }
 
               Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                   messages.forEach { msg ->
-                      Box(
-                          modifier = Modifier.fillMaxWidth(),
-                          contentAlignment = if (msg.isUser) Alignment.CenterEnd else Alignment.CenterStart
-                      ) {
+                      Box(modifier = Modifier.fillMaxWidth(), contentAlignment = if (msg.isUser) Alignment.CenterEnd else Alignment.CenterStart) {
                           Box(
-                              modifier = Modifier
-                                  .fillMaxWidth(0.88f)
-                                  .clip(RoundedCornerShape(18.dp))
+                              modifier = Modifier.fillMaxWidth(0.88f).clip(RoundedCornerShape(18.dp))
                                   .background(if (msg.isUser) theme.accent.copy(alpha = 0.25f) else Color.White.copy(alpha = 0.08f))
-                                  .border(1.dp, if (msg.isUser) theme.accent else Color.White.copy(alpha = 0.12f), RoundedCornerShape(18.dp))
-                                  .padding(14.dp)
-                          ) {
-                              Text(msg.text, color = Color.White, fontSize = 13.sp)
-                          }
+                                  .border(1.dp, if (msg.isUser) theme.accent else Color.White.copy(alpha = 0.12f), RoundedCornerShape(18.dp)).padding(14.dp)
+                          ) { Text(msg.text, color = Color.White, fontSize = 13.sp) }
                       }
                   }
-                  if (isLoading) {
-                      Text("Gemini يكتب الإجابة...", color = theme.accent, fontSize = 12.sp)
-                  }
+                  if (isLoading) Text("Gemini يكتب الإجابة...", color = theme.accent, fontSize = 12.sp)
               }
 
               Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                  OutlinedTextField(
-                      value = promptText,
-                      onValueChange = { promptText = it },
-                      placeholder = { Text("اسأل Gemini أي شيء...") },
-                      modifier = Modifier.weight(1f),
-                      singleLine = true
-                  )
+                  OutlinedTextField(value = promptText, onValueChange = { promptText = it }, placeholder = { Text("اسأل Gemini أي شيء...") }, modifier = Modifier.weight(1f), singleLine = true)
                   Button(
                       onClick = {
                           val q = promptText.trim()
                           if (q.isNotEmpty() && !isLoading) {
                               promptText = ""
                               messages.add(ChatMessage(q, true))
+                              GeminiCompanionEngine.saveHistory(context, messages)
                               isLoading = true
                               scope.launch {
-                                  val ans = GeminiCompanionEngine.askGemini(q, apiKey, userContext)
+                                  val ans = GeminiCompanionEngine.askGemini(q, messages.toList(), apiKey, userContext)
                                   messages.add(ChatMessage(ans, false))
+                                  GeminiCompanionEngine.saveHistory(context, messages)
                                   isLoading = false
                               }
                           }
                       },
                       colors = ButtonDefaults.buttonColors(containerColor = theme.accent),
                       shape = CircleShape
-                  ) {
-                      Icon(Icons.Default.Send, contentDescription = null, tint = Color.Black)
-                  }
+                  ) { Icon(Icons.Default.Send, contentDescription = null, tint = Color.Black) }
               }
           }
 
@@ -1868,6 +2842,8 @@ jobs:
               var blockerActive by remember { mutableStateOf(prefs.getBoolean("blocker_active", true)) }
               var blockerLevel by remember { mutableIntStateOf(prefs.getInt("blocker_level", 1)) }
               var preFajrLock by remember { mutableStateOf(prefs.getBoolean("pre_fajr_lock", false)) }
+              var autoMosqueDnd by remember { mutableStateOf(prefs.getBoolean("auto_mosque_dnd", false)) }
+              var adhanTakbirTone by remember { mutableStateOf(prefs.getBoolean("adhan_takbir_tone", true)) }
               var blockedPkgs by remember { mutableStateOf(prefs.getStringSet("blocked_packages", emptySet()) ?: emptySet()) }
               var fajrChallenge by remember { mutableIntStateOf(prefs.getInt("fajr_challenge", 0)) }
               var toneStyle by remember { mutableIntStateOf(prefs.getInt("fajr_tone_style", 0)) }
@@ -1891,18 +2867,14 @@ jobs:
 
               Text("القيود الصارمة ومنبه الفجر", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
 
-              // 1. منبه الفجر الإلزامي المطور (صوت 100% + اختيار الرنة + إيقاف تلقائي 3 دقائق)
               GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.6f)) {
                   Text("منبه الفجر الإلزامي (${fajr.formatted()}) — صوت 100%", color = theme.accentAlt, fontWeight = FontWeight.Black, fontSize = 15.sp)
-                  Text("يرفع الصوت لأقصى درجة تلقائياً ويتوقف بأمان بعد 3 دقائق إذا ذهبت للمسجد.", color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
+                  Text("يرفع الصوت لأقصى درجة تلقائياً ويتوقف بأمان بعد 3 دقائق.", color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
                   Spacer(modifier = Modifier.height(6.dp))
 
-                  Text("نوع التحدي الإلزامي (بدون زر تخطي):", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                  Text("نوع التحدي الإلزامي:", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                   listOf("معادلة رياضية ذهنية", "كتابة دعاء الاستيقاظ", "هز الهاتف بقوة متواصلة").forEachIndexed { idx, label ->
-                      Row(
-                          modifier = Modifier.fillMaxWidth().clickable { fajrChallenge = idx; prefs.edit().putInt("fajr_challenge", idx).apply() }.padding(vertical = 4.dp),
-                          verticalAlignment = Alignment.CenterVertically
-                      ) {
+                      Row(modifier = Modifier.fillMaxWidth().clickable { fajrChallenge = idx; prefs.edit().putInt("fajr_challenge", idx).apply() }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                           Icon(if (fajrChallenge == idx) Icons.Default.RadioButtonChecked else Icons.Default.RadioButtonUnchecked, contentDescription = null, tint = if (fajrChallenge == idx) theme.accentAlt else Color.White.copy(alpha = 0.5f))
                           Spacer(modifier = Modifier.width(8.dp))
                           Text(label, color = Color.White, fontSize = 12.sp)
@@ -1910,7 +2882,7 @@ jobs:
                   }
 
                   Spacer(modifier = Modifier.height(6.dp))
-                  Text("اختر نغمة الفجر الروحانية:", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                  Text("نغمة الفجر الروحانية:", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                   listOf("نداء الفجر العذب (مُدمج)", "أجراس السحر الذهبية (مُدمج)", "نبض الاستيقاظ القوي (مُدمج)", "نغمة مخصصة من هاتفك").forEachIndexed { idx, label ->
                       Row(
                           modifier = Modifier.fillMaxWidth().clickable {
@@ -1921,8 +2893,7 @@ jobs:
                                   }
                                   ringtonePicker.launch(i)
                               } else {
-                                  toneStyle = idx
-                                  prefs.edit().putInt("fajr_tone_style", idx).apply()
+                                  toneStyle = idx; prefs.edit().putInt("fajr_tone_style", idx).apply()
                               }
                           }.padding(vertical = 4.dp),
                           verticalAlignment = Alignment.CenterVertically
@@ -1938,7 +2909,7 @@ jobs:
                       if (!am.canScheduleExactAlarms()) {
                           Spacer(modifier = Modifier.height(6.dp))
                           Button(onClick = { context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)) }, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444)), modifier = Modifier.fillMaxWidth()) {
-                              Text("منح إذن المنبه الدقيق في سامسونج ⚠️", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                              Text("منح إذن المنبه الدقيق ⚠️", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                           }
                       }
                   }
@@ -1952,9 +2923,36 @@ jobs:
                   }
               }
 
-              // 2. تفعيل خدمة الحجب في النظام
               GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f)) {
-                  Text("1. تفعيل درع الحجب في نظام الهاتف:", color = Color.White, fontWeight = FontWeight.Bold)
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column(modifier = Modifier.weight(1f)) {
+                          Text("نغمة الأذان الروحانية المدمجة", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                          Text("تشغيل نغمة روحانية تلقائياً عند دخول وقت الصلاة", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                      }
+                      Switch(checked = adhanTakbirTone, onCheckedChange = { adhanTakbirTone = it; prefs.edit().putBoolean("adhan_takbir_tone", it).apply() })
+                  }
+                  HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = Color.White.copy(alpha = 0.1f))
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column(modifier = Modifier.weight(1f)) {
+                          Text("وضع المسجد التلقائي عند الأذان", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                          Text("كتم رنين الهاتف 15 دقيقة تلقائياً وإعادته بعدها", color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)
+                      }
+                      Switch(checked = autoMosqueDnd, onCheckedChange = { checked ->
+                          if (checked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                              val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                              if (!nm.isNotificationPolicyAccessGranted) {
+                                  context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
+                                  return@Switch
+                              }
+                          }
+                          autoMosqueDnd = checked
+                          prefs.edit().putBoolean("auto_mosque_dnd", checked).apply()
+                      })
+                  }
+              }
+
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f)) {
+                  Text("تفعيل درع الحجب في نظام الهاتف:", color = Color.White, fontWeight = FontWeight.Bold)
                   Text("افتح إعدادات إمكانية الوصول وفعّل «صلاتي» ليعمل القفل فوق التطبيقات.", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp)
                   Spacer(modifier = Modifier.height(8.dp))
                   Button(onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }, colors = ButtonDefaults.buttonColors(containerColor = theme.accent), shape = CircleShape, modifier = Modifier.fillMaxWidth()) {
@@ -1962,7 +2960,6 @@ jobs:
                   }
               }
 
-              // 3. اختيار مستوى الصرامة (3 مستويات)
               GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = Color(0xFFEF4444).copy(alpha = 0.5f)) {
                   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                       Text("تفعيل الحجب عند دخول وقت الصلاة", color = Color.White, fontWeight = FontWeight.Bold)
@@ -1973,7 +2970,7 @@ jobs:
                   val levels = listOf(
                       "المستوى 1: تنبيه ذكي (مهلة 5 دقائق للوضوء)",
                       "المستوى 2: وضع العزيمة (مؤقت 4 دقائق + 10 تسبيحات إلزامية)",
-                      "المستوى 3: القفل الحديدي (حظر الإعدادات + عقوبة كسر القفل)"
+                      "المستوى 3: القفل الحديدي (حظر الإعدادات + كسر محصّن بمعادلة)"
                   )
                   levels.forEachIndexed { idx, label ->
                       Row(
@@ -2014,20 +3011,112 @@ jobs:
           }
 
           @Composable
-          fun LearnAndQiblaTab(theme: CyberTheme) {
+          fun AccountWilayaQiblaIconsTab(
+              theme: CyberTheme,
+              themeIdx: Int,
+              onThemeChange: (Int) -> Unit,
+              userName: String,
+              onNameChange: (String) -> Unit,
+              userGmail: String,
+              onGmailChange: (String) -> Unit,
+              wilayaCode: Int,
+              onWilayaChange: (Int) -> Unit,
+              hijriOffset: Int,
+              onHijriOffsetChange: (Int) -> Unit,
+              noorPoints: Int,
+              shields: Int,
+              onBuyShield: () -> Unit,
+              activeAlias: String,
+              onAliasChange: (String) -> Unit,
+              onFullReload: () -> Unit
+          ) {
               val context = LocalContext.current
-              val qiblaBearing = remember { ConstantinePrayerCalculator.getQiblaBearing() }
+              val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
+              val syncCode = remember { prefs.getString("sync_code", "SL-849201") ?: "SL-849201" }
+              var cloudUrl by remember { mutableStateOf(prefs.getString("cloud_rtdb_url", "") ?: "") }
+              var cloudStatus by remember { mutableStateOf("") }
+              var wilayaSearch by remember { mutableStateOf("") }
+              var selectedLesson by remember { mutableStateOf<Pair<String, String>?>(null) }
+              val scope = rememberCoroutineScope()
+
+              val gmailPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+                  val email = res.data?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME)
+                  if (!email.isNullOrBlank()) {
+                      onGmailChange(email)
+                      cloudStatus = "تم ربط حساب Gmail: $email بنجاح ✓"
+                  }
+              }
+
+              val exportDocLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+                  if (uri != null) {
+                      try {
+                          context.contentResolver.openOutputStream(uri)?.use { out ->
+                              out.write(AccountBackupManager.exportAllToJson(context).toByteArray(Charsets.UTF_8))
+                          }
+                          cloudStatus = "تم حفظ النسخة الاحتياطية (Google Drive / الهاتف) بنجاح ✓"
+                      } catch (e: Exception) {
+                          cloudStatus = "فشل الحفظ: ${e.message}"
+                      }
+                  }
+              }
+
+              val importDocLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                  if (uri != null) {
+                      try {
+                          val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.readText() ?: ""
+                          if (AccountBackupManager.importFromJson(context, text)) {
+                              cloudStatus = "تم استعادة الحساب وجميع الصلوات بنجاح ✓"
+                              onFullReload()
+                          } else {
+                              cloudStatus = "ملف النسخة الاحتياطية غير صالح"
+                          }
+                      } catch (e: Exception) {
+                          cloudStatus = "فشل الاسترجاع: ${e.message}"
+                      }
+                  }
+              }
+
+              val gpsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                  if (granted) {
+                      try {
+                          val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                          @Suppress("MissingPermission")
+                          val loc = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER) ?: lm.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+                          if (loc != null) {
+                              prefs.edit()
+                                  .putBoolean("use_gps_loc", true)
+                                  .putFloat("gps_lat", loc.latitude.toFloat())
+                                  .putFloat("gps_lng", loc.longitude.toFloat())
+                                  .putString("gps_city_name", "موقعي الدقيق (GPS)")
+                                  .apply()
+                              AdhanScheduler.scheduleDailyAdhans(context)
+                              FajrAlarmScheduler.scheduleNextFajr(context)
+                              SalatiWidgetProvider.updateAllWidgets(context)
+                              onFullReload()
+                              cloudStatus = "تم تحديد موقعك عبر GPS بدقة ✓"
+                          }
+                      } catch (_: Exception) {}
+                  }
+              }
+
+              val (cityName, curLat, curLng) = remember(wilayaCode) { AlgeriaWilayas.getSelectedLocation(context) }
+              val qiblaBearing = remember(curLat, curLng) { ConstantinePrayerCalculator.getQiblaBearing(curLat, curLng) }
               var azimuth by remember { mutableFloatStateOf(0f) }
               var hasSensor by remember { mutableStateOf(false) }
-              var selectedLesson by remember { mutableStateOf<Pair<String, String>?>(null) }
 
               DisposableEffect(Unit) {
                   val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-                  @Suppress("DEPRECATION")
-                  val sensor = sm.getDefaultSensor(Sensor.TYPE_ORIENTATION)
+                  val sensor = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
                   hasSensor = sensor != null
+                  val rotMat = FloatArray(9)
+                  val angles = FloatArray(3)
                   val listener = object : SensorEventListener {
-                      override fun onSensorChanged(event: SensorEvent?) { azimuth = event?.values?.get(0) ?: 0f }
+                      override fun onSensorChanged(event: SensorEvent?) {
+                          if (event == null) return
+                          SensorManager.getRotationMatrixFromVector(rotMat, event.values)
+                          SensorManager.getOrientation(rotMat, angles)
+                          azimuth = ((Math.toDegrees(angles[0].toDouble()) + 360.0) % 360.0).toFloat()
+                      }
                       override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
                   }
                   if (sensor != null) sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
@@ -2048,109 +3137,155 @@ jobs:
                   )
               }
 
-              Text("تعلّم والقبلة لقسنطينة", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White)
+              Text("الحساب، الولايات، القبلة والأيقونات", fontSize = 20.sp, fontWeight = FontWeight.Black, color = Color.White)
 
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
-                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                      Text("اتجاه الكعبة المشرفة من قسنطينة: ${qiblaBearing.toInt()}° (جنوب شرق)", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                      if (!hasSensor) {
-                          Text("ملاحظة: جهازك لا يدعم مستشعر البوصلة المغناطيسية، لذا نعرض اتجاه القبلة الثابت بالنسبة للشمال الجغرافي.", color = theme.accentAlt, fontSize = 11.sp, textAlign = TextAlign.Center)
+              // 1. حساب Gmail والمزامنة السحابية والنسخ الاحتياطي
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f)) {
+                  Text("حساب Gmail والمزامنة السحابية", color = theme.accent, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                  Spacer(modifier = Modifier.height(8.dp))
+
+                  Button(
+                      onClick = {
+                          val i = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                              AccountManager.newChooseAccountIntent(null, null, arrayOf("com.google"), null, null, null, null)
+                          } else {
+                              @Suppress("DEPRECATION")
+                              AccountManager.newChooseAccountIntent(null, null, arrayOf("com.google"), false, null, null, null, null)
+                          }
+                          try { gmailPicker.launch(i) } catch (_: Exception) {}
+                      },
+                      colors = ButtonDefaults.buttonColors(containerColor = Color.White),
+                      shape = CircleShape,
+                      modifier = Modifier.fillMaxWidth()
+                  ) {
+                      Icon(Icons.Default.Email, contentDescription = null, tint = Color(0xFFDB4437))
+                      Spacer(modifier = Modifier.width(8.dp))
+                      Text(if (userGmail.isEmpty()) "تسجيل / ربط بحساب Gmail من الهاتف" else "الحساب المرتبط: $userGmail", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 12.sp)
+                  }
+
+                  Spacer(modifier = Modifier.height(8.dp))
+                  OutlinedTextField(value = userName, onValueChange = onNameChange, label = { Text("الاسم المعروض") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                  Spacer(modifier = Modifier.height(6.dp))
+                  OutlinedTextField(value = userGmail, onValueChange = onGmailChange, label = { Text("بريد Gmail") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                  Spacer(modifier = Modifier.height(6.dp))
+                  Text("رمز المزامنة: $syncCode", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+
+                  Spacer(modifier = Modifier.height(8.dp))
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                      Button(
+                          onClick = { exportDocLauncher.launch("salati_backup_${SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())}.json") },
+                          colors = ButtonDefaults.buttonColors(containerColor = theme.accent),
+                          shape = CircleShape,
+                          modifier = Modifier.weight(1f)
+                      ) { Text("نسخ إلى Drive / الملفات", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+
+                      OutlinedButton(
+                          onClick = { importDocLauncher.launch(arrayOf("application/json", "*/*")) },
+                          shape = CircleShape,
+                          modifier = Modifier.weight(1f)
+                      ) { Text("استرجاع نسخة", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+                  }
+
+                  Spacer(modifier = Modifier.height(8.dp))
+                  OutlinedTextField(
+                      value = cloudUrl,
+                      onValueChange = { cloudUrl = it; prefs.edit().putString("cloud_rtdb_url", it).apply() },
+                      label = { Text("رابط Firebase RTDB للمزامنة الحية (اختياري)") },
+                      singleLine = true,
+                      modifier = Modifier.fillMaxWidth()
+                  )
+                  if (cloudUrl.isNotBlank()) {
+                      Spacer(modifier = Modifier.height(6.dp))
+                      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                          Button(onClick = {
+                              scope.launch {
+                                  val (_, msg) = AccountBackupManager.syncToCloudEndpoint(context, cloudUrl, userGmail.ifBlank { syncCode })
+                                  cloudStatus = msg
+                              }
+                          }, modifier = Modifier.weight(1f)) { Text("رفع للسحابة", fontSize = 11.sp) }
+                          OutlinedButton(onClick = {
+                              scope.launch {
+                                  val (ok, msg) = AccountBackupManager.restoreFromCloudEndpoint(context, cloudUrl, userGmail.ifBlank { syncCode })
+                                  cloudStatus = msg
+                                  if (ok) onFullReload()
+                              }
+                          }, modifier = Modifier.weight(1f)) { Text("جلب من السحابة", fontSize = 11.sp) }
                       }
-                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(140.dp)) {
+                  }
+                  if (cloudStatus.isNotEmpty()) {
+                      Text(cloudStatus, color = theme.accent, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+                  }
+              }
+
+              // 2. اختيار الولاية (58 ولاية جزائرية) + GPS + تعديل الهجري
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accentAlt.copy(alpha = 0.45f)) {
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Column {
+                          Text("الموقع والمواقيت: $cityName", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                          Text("58 ولاية جزائرية + تحديد GPS", color = Color.White.copy(alpha = 0.65f), fontSize = 11.sp)
+                      }
+                      OutlinedButton(onClick = { gpsLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) }, shape = CircleShape) {
+                          Icon(Icons.Default.MyLocation, contentDescription = null, tint = theme.accent, modifier = Modifier.size(16.dp))
+                          Spacer(modifier = Modifier.width(4.dp))
+                          Text("GPS", color = theme.accent, fontSize = 11.sp)
+                      }
+                  }
+                  Spacer(modifier = Modifier.height(6.dp))
+                  OutlinedTextField(value = wilayaSearch, onValueChange = { wilayaSearch = it }, placeholder = { Text("ابحث عن ولايتك (مثلاً: قسنطينة، وهران، الجزائر...)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                  Spacer(modifier = Modifier.height(8.dp))
+                  Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                      AlgeriaWilayas.all.filter { wilayaSearch.isBlank() || it.name.contains(wilayaSearch) || it.code.toString() == wilayaSearch }.forEach { w ->
+                          val sel = w.code == wilayaCode
+                          Box(modifier = Modifier.clip(CircleShape).background(if (sel) theme.accent else Color.White.copy(alpha = 0.08f)).clickable { onWilayaChange(w.code) }.padding(horizontal = 12.dp, vertical = 7.dp)) {
+                              Text("${w.code} ${w.name}", color = if (sel) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                          }
+                      }
+                  }
+                  Spacer(modifier = Modifier.height(8.dp))
+                  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                      Text("ضبط الهجري للرؤية (${if (hijriOffset >= 0) "+$hijriOffset" else "$hijriOffset"} يوم)", color = Color.White, fontSize = 12.sp)
+                      Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                          OutlinedButton(onClick = { onHijriOffsetChange((hijriOffset - 1).coerceIn(-2, 2)) }) { Text("-1", color = Color.White) }
+                          OutlinedButton(onClick = { onHijriOffsetChange((hijriOffset + 1).coerceIn(-2, 2)) }) { Text("+1", color = Color.White) }
+                      }
+                  }
+              }
+
+              // 3. البوصلة الحديثة للقبلة والدروس الفقهية
+              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.45f)) {
+                  Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                      Text("القبلة من $cityName: ${qiblaBearing.toInt()}°", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                      if (!hasSensor) {
+                          Text("جهازك لا يحتوي حساس الدوران — الاتجاه محسوب بالنسبة للشمال", color = theme.accentAlt, fontSize = 11.sp, textAlign = TextAlign.Center)
+                      }
+                      Box(contentAlignment = Alignment.Center, modifier = Modifier.size(124.dp)) {
                           Canvas(modifier = Modifier.fillMaxSize()) {
                               drawCircle(Color.White.copy(alpha = 0.1f), style = Stroke(4.dp.toPx()))
                               drawCircle(theme.accent.copy(alpha = 0.35f), radius = size.minDimension * 0.42f, style = Stroke(2.dp.toPx()))
                           }
-                          Icon(Icons.Default.Navigation, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(58.dp).rotate(if (hasSensor) qiblaBearing - azimuth else qiblaBearing))
+                          Icon(Icons.Default.Navigation, contentDescription = null, tint = theme.accentAlt, modifier = Modifier.size(52.dp).rotate(if (hasSensor) qiblaBearing - azimuth else qiblaBearing))
                       }
                   }
               }
 
               val lessons = listOf(
-                  "الوضوء الكامل" to "1. النية في القلب وقول بسم الله.\n2. غسل الكفين ثلاثاً.\n3. المضمضة والاستنشاق ثلاثاً.\n4. غسل الوجه كاملاً ثلاثاً.\n5. غسل اليدين إلى المرفقين ثلاثاً.\n6. مسح الرأس والأذنين مرة واحدة.\n7. غسل الرجلين إلى الكعبين ثلاثاً.",
-                  "الغسل الشرعي" to "1. النية والتسمية.\n2. غسل الكفين والفرج.\n3. الوضوء الكامل كوضوء الصلاة.\n4. إفاضة الماء على الرأس ثلاثاً مع تخليل أصول الشعر.\n5. تعميم سائر الجسد بالماء بدءاً بالشق الأيمن ثم الأيسر.",
-                  "صفة الصلاة الصحيحة" to "1. استقبال القبلة وتكبيرة الإحرام.\n2. دعاء الاستفتاح وقراءة الفاتحة وما تيسر من القرآن.\n3. الركوع باطمئنان وقول (سبحان ربي العظيم) ثلاثاً.\n4. الرفع من الركوع والاعتدال.\n5. السجود على الأعضاء السبعة وقول (سبحان ربي الأعلى) ثلاثاً.\n6. الجلوس بين السجدتين ثم السجدة الثانية.",
-                  "صلاة الاستخارة" to "تُصلى ركعتين نافلة من غير الفريضة، وبعد السلام ترفع يديك وتدعو بدعاء الاستخارة المشهور: «اللهم إني أستخيرك بعلمك وأستقدرك بقدرتك...» وتسمي حاجتك، ثم تمضي في أمرك.",
-                  "قيام الليل والتهجد" to "أفضل وقته الثلث الأخير من الليل (موضح في الشاشة الرئيسية). يُصلى مثنى مثنى (ركعتين ركعتين) ويُختم بركعة الوتر.",
-                  "صلاة العيد والجنازة" to "• صلاة العيد: ركعتان بلا أذان ولا إقامة، يكبر في الأولى 7 تكبيرات بعد تكبيرة الإحرام، وفي الثانية 5 تكبيرات.\n• صلاة الجنازة: 4 تكبيرات بلا ركوع ولا سجود (الفاتحة، الصلاة الإبراهيمية، الدعاء للميت، التسليم)."
+                  "الوضوء الكامل" to "1. النية وقول بسم الله.\n2. غسل الكفين ثلاثاً.\n3. المضمضة والاستنشاق ثلاثاً.\n4. غسل الوجه واليدين إلى المرفقين.\n5. مسح الرأس والأذنين.\n6. غسل الرجلين إلى الكعبين.",
+                  "الغسل الشرعي" to "1. النية والتسمية.\n2. الوضوء الكامل.\n3. إفاضة الماء على الرأس ثلاثاً ثم تعميم الجسد بدءاً بالشق الأيمن.",
+                  "صفة الصلاة الصحيحة" to "تكبيرة الإحرام، الفاتحة وما تيسر، الركوع باطمئنان، الاعتدال، السجود على الأعضاء السبعة، الجلوس بين السجدتين، والتشهد.",
+                  "صلاة الاستخارة" to "ركعتان نافلة، وبعد السلام ترفع يديك وتدعو بدعاء الاستخارة المعروف وتسمي حاجتك."
               )
-
               lessons.chunked(2).forEach { pair ->
                   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                       pair.forEach { (title, body) ->
-                          GlassCard(
-                              modifier = Modifier.weight(1f).clickable { selectedLesson = title to body },
-                              borderColor = theme.accent.copy(alpha = 0.35f)
-                          ) {
-                              Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                              Spacer(modifier = Modifier.height(4.dp))
+                          GlassCard(modifier = Modifier.weight(1f).clickable { selectedLesson = title to body }, borderColor = theme.accent.copy(alpha = 0.35f)) {
+                              Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                               Text("اضغط للتعلم ←", color = theme.accent, fontSize = 11.sp)
                           }
                       }
                   }
               }
-          }
 
-          @Composable
-          fun AccountIconsAndThemesTab(
-              theme: CyberTheme,
-              themeIdx: Int,
-              onThemeChange: (Int) -> Unit,
-              userName: String,
-              onNameChange: (String) -> Unit,
-              noorPoints: Int,
-              shields: Int,
-              onBuyShield: () -> Unit,
-              activeAlias: String,
-              onAliasChange: (String) -> Unit
-          ) {
-              val context = LocalContext.current
-              val prefs = remember { context.getSharedPreferences("salati_prefs", Context.MODE_PRIVATE) }
-              val syncCode = remember { prefs.getString("sync_code", "SL-849201") ?: "SL-849201" }
-              var friendCodeInput by remember { mutableStateOf("") }
-              var friendStatus by remember { mutableStateOf("") }
-
-              Text("حسابي، الأيقونات (12) والسمات", fontSize = 21.sp, fontWeight = FontWeight.Black, color = Color.White)
-
-              GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = theme.accent.copy(alpha = 0.5f)) {
-                  Text("الملف الشخصي والمزامنة السحابية", color = theme.accent, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                  Spacer(modifier = Modifier.height(6.dp))
-                  OutlinedTextField(
-                      value = userName,
-                      onValueChange = onNameChange,
-                      label = { Text("الاسم المعروض") },
-                      singleLine = true,
-                      modifier = Modifier.fillMaxWidth()
-                  )
-                  Spacer(modifier = Modifier.height(8.dp))
-                  Text("رمز حسابك الشخصي ومشاركة الأصدقاء: $syncCode", color = theme.accentAlt, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                  Spacer(modifier = Modifier.height(8.dp))
-                  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                      OutlinedTextField(
-                          value = friendCodeInput,
-                          onValueChange = { friendCodeInput = it },
-                          placeholder = { Text("أدخل رمز صديقك...") },
-                          singleLine = true,
-                          modifier = Modifier.weight(1f)
-                      )
-                      Button(
-                          onClick = {
-                              if (friendCodeInput.isNotBlank()) {
-                                  friendStatus = "تم ربط الصديق (${friendCodeInput.trim()}) بنجاح! ستظهر منافستكم في الفجر."
-                                  friendCodeInput = ""
-                              }
-                          },
-                          colors = ButtonDefaults.buttonColors(containerColor = theme.accent),
-                          shape = CircleShape
-                      ) {
-                          Text("إضافة", color = Color.Black, fontWeight = FontWeight.Bold)
-                      }
-                  }
-                  if (friendStatus.isNotEmpty()) {
-                      Text(friendStatus, color = theme.accent, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
-                  }
-              }
-
+              // 4. دروع الحماية
               GlassCard(modifier = Modifier.fillMaxWidth(), borderColor = Color(0xFF38BDF8).copy(alpha = 0.45f)) {
                   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                       Column {
@@ -2163,20 +3298,21 @@ jobs:
                   }
               }
 
-              Text("أيقونات التطبيق (12 ستايل Snapchat+):", color = theme.accentAlt, fontWeight = FontWeight.Bold)
+              // 5. الأيقونات الـ 12 الجديدة المصممة بأسلوب معماري فاخر
+              Text("أيقونات التطبيق الجديدة (12 تصميماً فاخراً):", color = theme.accentAlt, fontWeight = FontWeight.Bold)
               val iconList = listOf(
-                  Triple("الزمرد الملكي", "com.salati.app.Icon01", R.drawable.ic_salati_bg_01 to R.drawable.ic_salati_fg_01),
-                  Triple("الذهب السائل", "com.salati.app.Icon02", R.drawable.ic_salati_bg_02 to R.drawable.ic_salati_fg_02),
-                  Triple("السديم النيوني", "com.salati.app.Icon03", R.drawable.ic_salati_bg_03 to R.drawable.ic_salati_fg_03),
-                  Triple("الأبيض الزجاجي", "com.salati.app.Icon04", R.drawable.ic_salati_bg_04 to R.drawable.ic_salati_fg_04),
-                  Triple("الياقوت القرمزي", "com.salati.app.Icon05", R.drawable.ic_salati_bg_05 to R.drawable.ic_salati_fg_05),
-                  Triple("الفيروزي المشع", "com.salati.app.Icon06", R.drawable.ic_salati_bg_06 to R.drawable.ic_salati_fg_06),
-                  Triple("الغروب الذهبي", "com.salati.app.Icon07", R.drawable.ic_salati_bg_07 to R.drawable.ic_salati_fg_07),
-                  Triple("الكروم المعدني", "com.salati.app.Icon08", R.drawable.ic_salati_bg_08 to R.drawable.ic_salati_fg_08),
-                  Triple("الأرجواني الفاخر", "com.salati.app.Icon09", R.drawable.ic_salati_bg_09 to R.drawable.ic_salati_fg_09),
-                  Triple("النعناع المضيء", "com.salati.app.Icon10", R.drawable.ic_salati_bg_10 to R.drawable.ic_salati_fg_10),
-                  Triple("الأزرق السماوي", "com.salati.app.Icon11", R.drawable.ic_salati_bg_11 to R.drawable.ic_salati_fg_11),
-                  Triple("الأسود الخفي", "com.salati.app.Icon12", R.drawable.ic_salati_bg_12 to R.drawable.ic_salati_fg_12)
+                  Triple("محراب الزمرد", "com.salati.app.Icon01", R.drawable.ic_salati_bg_01 to R.drawable.ic_salati_fg_01),
+                  Triple("القبة الملكية", "com.salati.app.Icon02", R.drawable.ic_salati_bg_02 to R.drawable.ic_salati_fg_02),
+                  Triple("الكعبة المدارية", "com.salati.app.Icon03", R.drawable.ic_salati_bg_03 to R.drawable.ic_salati_fg_03),
+                  Triple("الختم الأندلسي", "com.salati.app.Icon04", R.drawable.ic_salati_bg_04 to R.drawable.ic_salati_fg_04),
+                  Triple("محراب الياقوت", "com.salati.app.Icon05", R.drawable.ic_salati_bg_05 to R.drawable.ic_salati_fg_05),
+                  Triple("قبة الفيروز", "com.salati.app.Icon06", R.drawable.ic_salati_bg_06 to R.drawable.ic_salati_fg_06),
+                  Triple("الكعبة الذهبية", "com.salati.app.Icon07", R.drawable.ic_salati_bg_07 to R.drawable.ic_salati_fg_07),
+                  Triple("نجمة التيتانيوم", "com.salati.app.Icon08", R.drawable.ic_salati_bg_08 to R.drawable.ic_salati_fg_08),
+                  Triple("محراب الأرجوان", "com.salati.app.Icon09", R.drawable.ic_salati_bg_09 to R.drawable.ic_salati_fg_09),
+                  Triple("قبة النعناع", "com.salati.app.Icon10", R.drawable.ic_salati_bg_10 to R.drawable.ic_salati_fg_10),
+                  Triple("الكعبة السماوية", "com.salati.app.Icon11", R.drawable.ic_salati_bg_11 to R.drawable.ic_salati_fg_11),
+                  Triple("الأندلس الخفي", "com.salati.app.Icon12", R.drawable.ic_salati_bg_12 to R.drawable.ic_salati_fg_12)
               )
 
               iconList.chunked(3).forEach { rowItems ->
@@ -2194,7 +3330,7 @@ jobs:
                               horizontalAlignment = Alignment.CenterHorizontally,
                               verticalArrangement = Arrangement.spacedBy(6.dp)
                           ) {
-                              Box(modifier = Modifier.size(56.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
+                              Box(modifier = Modifier.size(58.dp).clip(RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
                                   Image(painter = painterResource(id = resPair.first), contentDescription = null, modifier = Modifier.fillMaxSize())
                                   Image(painter = painterResource(id = resPair.second), contentDescription = null, modifier = Modifier.fillMaxSize())
                               }
